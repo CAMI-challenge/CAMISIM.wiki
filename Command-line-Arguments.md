@@ -8,7 +8,8 @@ All other arguments are optional but some can be used to overwrite some of the c
     -h, --help            show this help message and exit  
     -v, --version         show program's version number and exit  
     -verbose, --verbose   display more information  
-    -debug, --debug_mode  more information, also temporary data will not be deleted  
+    -debug, --debug_mode  more information,
+                          also temporary data will not be deleted  
     -log LOGFILE, --logfile LOGFILE  
                           output will also be written to this log file  
 
@@ -20,6 +21,7 @@ All other arguments are optional but some can be used to overwrite some of the c
                           1 -> Only Comunity creation,  
                           2 -> Only Readsimulator  
     -id DATA_SET_ID, --data_set_id DATA_SET_ID  
-                          id of the dataset, part of prefix of read/contig sequence ids  
+                          id of the dataset,
+                          part of prefix of read/contig sequence ids  
     -p MAX_PROCESSORS, --max_processors MAX_PROCESSORS  
                           maximum number of processors available  
