@@ -43,10 +43,12 @@ seed=
 
 ###[ReadSimulator]
 samtools=
+- Path to executable
 - Samtools (http://www.htslib.org/) takes care of sam/bam files.
 - Version 1.0 or higher required!
 
 art_illumina=
+- Path to executable
 - ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
 - Version 2.3.6 recommended!
 
