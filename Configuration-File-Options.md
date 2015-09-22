@@ -4,10 +4,10 @@ Some options can be overruled by alternative command line arguments.
 ###[Main]
 
 phase=
-- Starting point of the simulation
-  0: Do it all
-  1: Only community design
-  2: Start with read simulation
+- Starting point of the simulation  
+  0: Do it all  
+  1: Only community design  
+  2: Start with read simulation  
 
 max_processors=
 - Maximum number of available processors
@@ -54,17 +54,17 @@ art_error_profiles=
 - Directory containing error profiles for ART_Illumina
 
 profile=
-- Supported ART Illumina profiles: 
-  'mi': EmpMiSeq250R, 
-  'hi': EmpHiSeq2kR, 
-  'hi150': HiSeq2500L150R
+- Supported ART Illumina profiles:  
+  'mi': EmpMiSeq250R  
+  'hi': EmpHiSeq2kR  
+  'hi150': HiSeq2500L150R  
 
 size=
 - Simulated samples size in giga base pairs
 
 type=
 - Read simulator type (only ART is currently supported)
-- The simulator to be used for the read simulation
+- The simulator to be used for the read simulation  
   'pacbio', 'art' (Illumina) or 'pirs' (Illumina).
 
 fragments_size_mean=
@@ -85,7 +85,7 @@ number_of_samples=
 
 number_of_communities=
 - The amount of (sub)communities used for a sample.
-- A sample can be made from several (sub)communities.
+- A sample can be made from several (sub)communities.  
   For example: Eukaryote / Bacteria / Archaea / Virus / Plasmid
 
 ###[community0]
@@ -125,11 +125,11 @@ ratio=
 
 mode=
 - Simulated kind of distribution
-- Avaiable options:
-  replicates:
-  timeseries_lognormal:
-  timeseries_normal:
-  differential:
+- Avaiable options:  
+  replicates:  
+  timeseries_lognormal:  
+  timeseries_normal:  
+  differential:  
 
 log_mu=1
 - mu of a log distribution
