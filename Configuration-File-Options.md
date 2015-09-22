@@ -5,9 +5,9 @@ Some options can be overruled by alternative command line arguments.
 
 phase=
 - Starting point of the simulation
--  0: Do it all
--  1: Only community design
--  2: Start with read simulation
+  0: Do it all
+  1: Only community design
+  2: Start with read simulation
 
 max_processors=
 - Maximum number of available processors
