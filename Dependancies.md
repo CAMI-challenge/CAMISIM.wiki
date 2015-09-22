@@ -1,3 +1,8 @@
+##Operation system
+
+The pipeline runs only on [UNIX](https://en.wikipedia.org/wiki/Unix).
+
+##Software
 The following software is required for the simulation pipeline to run:
 
 ####[python 2.7.10](https://www.python.org/)
@@ -23,3 +28,26 @@ ART is a set of simulation tools to generate synthetic next-generation sequencin
 ####[SAMtools 1.0](http://www.htslib.org/)
 
 Microbial ecology software.
+
+##Hardware
+
+The simulation will be conducted primarily in the temporary folder declared in the [[configuration file|Configuration-File-Options]] or system tmp location by default.
+The results will then be moved to the output directory. Be sure to have enough space at both locations.
+
+##References
+
+Several references are required to be set in the [[configuration file|Configuration-File-Options]].
+
+###Genomes
+Genomes in [fasta](https://en.wikipedia.org/wiki/FASTA) format to be sampled from are needed.
+
+The pipeline needs three files relevant to these genomes. 
+
+- A file containing, tab separated, a genome identifier and that path to the file of the genome.
+- A file containing, tab separated, a genome identifier and that path to the gen annotation of genome.
+  This one is uses in case strains are simulated based on a genome
+
+- A [[meta data file|meta-data-file-format] that contains, tab separated and with header, genome identifier, novelty categorization, otu assignment and a taxonomic classification.
+
+###[NCBI taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
+At a minimum the following files are required: "nodes.dmp", "merged.dmp", "names.dmp"
