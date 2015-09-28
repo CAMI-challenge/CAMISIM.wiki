@@ -23,3 +23,15 @@ After it is known how many strains are required, strains are selected.
 
 ####[[Distribution of strains|Strain Distribution]]
 For every strain, including artificial strains, abundances are drawn for every sample.
+
+####Prepare genomes
+A copy of each genome is made and placed into the project folder, but with their description removed.
+The description was removed, because they  seem to cause Art Illumina to create corrupt [sam](http://genome.sph.umich.edu/wiki/SAM) files.
+More importantly, if a sequence is not unique it is renamed.
+A file with a list of all changed sequences is created and also placed into the folder.
+
+####[[Read simulation|Read simulation]]
+
+####[[Assembly to contigs|Gold standard assembly]]
+
+####[[Anonymization]]
