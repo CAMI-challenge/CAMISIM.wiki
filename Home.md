@@ -18,7 +18,7 @@ Also, artificial strains are generated if required.
 ####[[Strain-Simulation|Strain-Simulation]]
 In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.
 
-####[[Selecting of strains|Strain Selection]]
+####[[Selection of strains|Strain Selection]]
 After it is known how many strains are required, strains are selected.
 
 ####[[Distribution of strains|Strain Distribution]]
