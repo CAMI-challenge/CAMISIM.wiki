@@ -1,6 +1,6 @@
 In the [[configuration file|Configuration-File-Options]] every community has the options _genomes_total_ and _genomes_real_. The difference of both is the number of artificial strains that will be generated.
 
-##Example output
+##Example of drawn amounts
 genomes_total=75  
 genomes_real=30
 
@@ -15,7 +15,7 @@ genomes_real=30
 In this example a total of 30 genomes would be used. 17 of them will have simulated strains made from them.  
 The 13 '1' means, that 13 will have no strains simulated.
 
-##Drawing the amount of artificial strains
+##Amount of artificial strains
 The aim is to have up to 10 artificial strains for one strain, geometrically drawn.
 This is done for each real strain, until the number of total strains is reached.
 
