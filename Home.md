@@ -24,16 +24,25 @@ After it is known how many strains are required, strains are selected.
 ####[[Distribution of strains|Strain Distribution]]
 For every strain, including artificial strains, abundances are drawn for every sample.
 
-####[[Taxonomic Profile|Taxonomic Profile]]
+####Taxonomic Profile
+Based on the abundances, files with the [taxonomic profile](https://github.com/bioboxes/rfc/blob/60263f34c57bc4137deeceec4c68a7f9f810f6a5/data-format/profiling.mkd) are made.
 
 ###Prepare genomes
 A copy of each genome is made and placed into the project folder, but with their description removed.
-The description was removed, because they  seem to cause Art Illumina to create corrupt [sam](http://genome.sph.umich.edu/wiki/SAM) files.
-More importantly, if a sequence is not unique it is renamed.
-A file with a list of all changed sequences is created and also placed into the folder.
+The description was removed, because they  seem to cause [ART Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) to create corrupt [sam](http://genome.sph.umich.edu/wiki/SAM) files.
+More importantly, if a sequence name is not unique it is renamed.
+A file with a list of all changed sequence names is created and also placed into the folder.
 
 ###[[Read simulation|Read simulation]]
+Currently only [ART Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) is fully implemented.
+It creates simulated (pair end) reads based on error profiles and also [sam](https://samtools.github.io/hts-specs/SAMv1.pdf) files.
+The [pIRS](https://code.google.com/p/pirs/) read simulator still requires manual steps and is not fully implemented. [pIRS](https://code.google.com/p/pirs/) requires a configuration file generated dynamically for each strain.
+The same goes for [PBSIM](https://code.google.com/p/pbsim/). [PBSIM](https://code.google.com/p/pbsim/) does not output [sam](http://genome.sph.umich.edu/wiki/SAM) files. Those are created by script afterwards.
 
 ###[[Assembly to contigs|Gold standard assembly]]
+Based on the position information contained in the [sam](https://samtools.github.io/hts-specs/SAMv1.pdf) files, contigs are made resembling a perfect assembly of all simulated reads.
 
-###[[Anonymization]]
+###Anonymization
+First all sequences are shuffled using the unix command [shuf](https://en.wikipedia.org/wiki/Shuf).
+It has been ensured that paired end reads that belong to another stay together in that process.
+The sequences are then labeled with a new name with an increasing index. 
