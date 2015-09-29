@@ -39,9 +39,10 @@ It creates simulated (pair end) reads based on error profiles and also [sam](htt
 The [pIRS](https://code.google.com/p/pirs/) read simulator still requires manual steps and is not fully implemented. [pIRS](https://code.google.com/p/pirs/) requires a configuration file generated dynamically for each strain.
 The same goes for [PBSIM](https://code.google.com/p/pbsim/). [PBSIM](https://code.google.com/p/pbsim/) does not output [sam](http://genome.sph.umich.edu/wiki/SAM) files. Those are created by script afterwards.
 
-###[[Assembly to contigs|Gold standard assembly]]
-Based on the position information contained in the [sam](https://samtools.github.io/hts-specs/SAMv1.pdf) files, contigs are made resembling a perfect assembly of all simulated reads.
-
+###Assembly to contigs|Gold standard assembly
+A gold standard assembly refers to the ideal assembly of reads.
+Since reads are simulated the position of those reads in relation to the raw sequence is known and can be assembled to flawless contigs.
+This is done using [SAMtools](http://www.htslib.org/) and its mpileup on the generated [sam](https://samtools.github.io/hts-specs/SAMv1.pdf)/bam files.
 ###Anonymization
 First all sequences are shuffled using the unix command [shuf](https://en.wikipedia.org/wiki/Shuf).
 It has been ensured that paired end reads that belong to another stay together in that process.
