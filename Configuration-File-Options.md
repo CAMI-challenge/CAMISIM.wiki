@@ -133,15 +133,17 @@ mode=
   timeseries_normal:  
   differential:  
 
-log_mu=
-- mu of a log distribution
+log_mu=  
+- mu of a log distribution  
+
 log_sigma=  
 - sigma of a log distribution
 - sigma > 0
 - influences shape (higher sigma -> smaller peak and longer tail)
 
-gauss_mu=
+gauss_mu=  
 - mu of a gauss distribution
+
 gauss_sigma=  
 - sigma of a gauss distribution
 
