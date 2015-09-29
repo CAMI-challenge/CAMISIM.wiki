@@ -40,7 +40,7 @@ A file with a list of all changed sequence names is created and also placed into
 Currently only [ART Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) is fully implemented.
 It creates simulated (pair end) reads based on error profiles and also [sam](https://samtools.github.io/hts-specs/SAMv1.pdf) files.  
 The [pIRS](https://code.google.com/p/pirs/) read simulator still requires manual steps and is not fully implemented. [pIRS](https://code.google.com/p/pirs/) requires a configuration file generated dynamically for each strain.
-[PBSIM](https://code.google.com/p/pbsim/) does not output [sam](http://genome.sph.umich.edu/wiki/SAM) files. Those are created by a script afterwards.
+[PBSIM](https://code.google.com/p/pbsim/) generates maf files that need to be converted, in combination with the sequence files, to [sam](http://genome.sph.umich.edu/wiki/SAM) files. Those are created by a script afterwards.
 
 ###Assembly to contigs (Gold standard assembly)
 A gold standard assembly refers to the ideal assembly of reads.
