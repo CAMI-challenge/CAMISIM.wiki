@@ -135,14 +135,14 @@ mode=
 
 log_mu=
 - mu of a log distribution
-log_sigma=
+log_sigma=  
 - sigma of a log distribution
 - sigma > 0
 - influences shape (higher sigma -> smaller peak and longer tail)
 
 gauss_mu=
 - mu of a gauss distribution
-gauss_sigma=
+gauss_sigma=  
 - sigma of a gauss distribution
 
 view=
