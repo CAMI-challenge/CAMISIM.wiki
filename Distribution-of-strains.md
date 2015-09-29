@@ -9,7 +9,10 @@ The [[configuration file|Configuration-File-Options]] of the pipeline has five o
 
 ##Mode
 There are four possible options for **mode**:  
-'replicates', 'timeseries_normal', 'timeseries_lognormal', 'differential'  
+'differential', 'replicates', 'timeseries_normal', 'timeseries_lognormal'  
+
+####Differential:
+The distribution for each sample is independently drawn from a log normal distribution.
 
 ####Replicates:
 Using the values of the initial log normal distribution as basis, each consecutive sample will have a gauss distribution added to this initial distribution.
@@ -22,9 +25,6 @@ Using the distribution of the previous sample, a gauss distribution is added to 
 The initial samples distribution is drawn from a log normal distribution.
 Using the distribution of the previous sample, a log normal distribution is added and the sum divided by 2 for each consecutive sample.
 The division by two is done to archive a smoother transition from one sample to another.
-
-####Differential:
-The distribution for each sample is independently drawn from a log normal distribution.
 
 ##Extinction
 Since the initial values are drawn from log normal, there are many strains with a low abundance.
