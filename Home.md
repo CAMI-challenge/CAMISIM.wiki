@@ -21,7 +21,7 @@ In case more genomes are wanted than are available, [[artificial strains|Strain-
 ####[[Selection of strains|Strain Selection]]
 After it is known how many strains are required, strains are selected.
 
-####[[Distribution of strains|Strain Distribution]]
+####[[Distribution of strains|Distribution of strains]]
 For every strain, including artificial strains, abundances are drawn for every sample.
 
 ####Taxonomic Profile
