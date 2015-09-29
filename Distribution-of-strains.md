@@ -11,20 +11,23 @@ The [[configuration file|Configuration-File-Options]] of the pipeline has five o
 There are four possible options for **mode**:  
 'replicates', 'timeseries_normal', 'timeseries_lognormal', 'differential'  
 
-####replicates:
+####Replicates:
 Using the values of the initial log normal distribution as basis, each consecutive sample will have a gauss distribution added to this initial distribution.
 
-####timeseries normal:
-Using the distribution of the previous sample, a gauss distribution is added to each consecutive sample.
+####Timeseries normal:
 The initial samples distribution is drawn from a log normal distribution.
+Using the distribution of the previous sample, a gauss distribution is added to each consecutive sample.
 
-####timeseries lognormal:
+####Timeseries lognormal:
+The initial samples distribution is drawn from a log normal distribution.
+Using the distribution of the previous sample, a log normal distribution is added and the sum divided by 2 for each consecutive sample.
+The division by two is done to archive a smoother transition from one sample to another.
 
-
-####differential:
+####Differential:
+The distribution for each sample is independently drawn from a log normal distribution.
 
 ##Extinction
 Since the initial values are drawn from log normal, there are many strains with a low abundance.
 There is a chance, if a gauss distribution is added, that a strain will have a negative abundance.
-This would mean many strains die off over time and the last sample in a time series to have far fewer strains.
-This is why extinction is prevented by setting it to a low number close to 0 if a abundance turns negative.
+This would mean many strains die off over time and the last sample in a time series using gauss to have far fewer strains.
+This is why extinction is prevented by setting it to a low number close to zero if a abundance turns negative.
