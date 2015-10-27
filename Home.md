@@ -11,8 +11,8 @@ Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into 
 
 ###[[Alignment and clustering|Alignment and clustering]]
 
-[Mothur 1.33.3](http://www.mothur.org/) then finds the best alignment to a [silva](http://www.arb-silva.de/) reference alignment of marker genes.  
-After that [Mothur 1.33.3](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
+[Mothur](http://www.mothur.org/) is used to find the best alignment to a [silva](http://www.arb-silva.de/) reference alignment of marker genes.  
+After that [Mothur](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
 
 ###[[Annotation|Annotation]]
 Based on the clustering of marker genes, genomes are taxonomically classified, organised in [otus](https://en.wikipedia.org/wiki/Operational_taxonomic_unit) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible using [MUMmer](http://mummer.sourceforge.net/).
