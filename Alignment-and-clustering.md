@@ -9,7 +9,7 @@ The original sequence names are replaced with shorter identifier to reduce the h
 Then, the genetic distances between all reference genes is calculated (onegap, not counting ends) as to not recalculate them every time the pipeline is run. This is very compute intensive and can take weeks.
 
 ##Alignment with [Mothur](http://www.mothur.org/)
-Found marker genes are aligned to the [silva](http://www.arb-silva.de/) reference and the genetic distance of them to each other and the references is calculated.
+Found marker genes are aligned to the [silva](http://www.arb-silva.de/) reference and the genetic distance of them to each other and the references is calculated. Distances are calculated using a global pairwise alignment, [gotoh](ftp://statgen.ncsu.edu/pub/thorne/bioinf2/gotoh.pdf) (onegap, not counting ends).
 
 ##Clustering with [Mothur](http://www.mothur.org/)
 Based on the genetic distance all marker genes, including the reference genes, are clustered.
