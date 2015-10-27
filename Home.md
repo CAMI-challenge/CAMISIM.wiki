@@ -15,7 +15,7 @@ Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into 
 After that [Mothur](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
 
 ###[[Annotation|Annotation]]
-Based on the clustering of marker genes, genomes are taxonomically classified, organised in [otus](https://en.wikipedia.org/wiki/Operational_taxonomic_unit) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible using [MUMmer](http://mummer.sourceforge.net/).
+Based on the clustering of marker genes, genomes are taxonomically classified, organised in [otus](https://en.wikipedia.org/wiki/Operational_taxonomic_unit) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible, using [MUMmer](http://mummer.sourceforge.net/).
 
 ##Metagenome simulation
 After genomes are annotated, a simulated metagenome can be generated.
