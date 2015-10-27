@@ -21,7 +21,7 @@ Based on the clustering of marker genes, genomes are taxonomically classified, o
 After genomes are annotated, a simulated metagenome can be generated.
 
 ###Validation
-As preparation the format of all sequence files is validated to be [fasta](https://en.wikipedia.org/wiki/FASTA_format) formatted and contain nucleotides, not amino acids.
+The format of all sequence files is required to be [fasta](https://en.wikipedia.org/wiki/FASTA_format) formatted and contain nucleotides, not amino acids.
 Since fully known genomes are hard to come by, not only '[GATC](https://en.wikipedia.org/wiki/FASTA_format#Sequence_representation)' but ambiguous representations of nucleotides '[RYWSMKHBVDN](https://en.wikipedia.org/wiki/FASTA_format#Sequence_representation)' are also accepted.
 
 ###Community Design
