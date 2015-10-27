@@ -3,7 +3,7 @@
 
 [Mothur](http://www.mothur.org/) is used to alignment found marker genes to a silva reference alignment of marker genes. After that, [Mothur](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
 
-##[silva](http://www.arb-silva.de/) reference preparation
+##[Silva](http://www.arb-silva.de/) reference preparation
 A [silva](http://www.arb-silva.de/) reference of aligned marker genes is reduced by removing artificial sequences, and sequences from eukaryotes.
 The original sequence names are replaced with shorter identifier to reduce the hard drive space requirement.
 Then, the genetic distances between all reference genes is calculated (onegap, not counting ends) as to not recalculate them every time the pipeline is run. This is very compute intensive and can take weeks.
