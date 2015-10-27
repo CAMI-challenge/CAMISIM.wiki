@@ -3,10 +3,22 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
 ##GenomeAnnotation
-N/A
+Annotates genomes based on marker genes
+
+###[[Find and extract marker genes|Find and extract marker genes]]
+
+Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into a separate file.
+
+###[[Alignment and clustering|Alignment and clustering]]
+
+[Mothur 1.33.3](http://www.mothur.org/) then finds the best alignment to a [silva](http://www.arb-silva.de/) reference alignment of marker genes.  
+After that [Mothur 1.33.3](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
+
+###[[Annotation|Annotation]]
+Based on the clustering of marker genes, genomes are taxonomically classified, organised in [otus](https://en.wikipedia.org/wiki/Operational_taxonomic_unit) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible using [MUMmer](http://mummer.sourceforge.net/).
 
 ##Metagenome simulation
-After all meta data of genomes are gathered, the simulated metagenome can be generated.
+After genomes are annotated, a simulated metagenome can be generated.
 
 ###Validation
 As preparation the format of all sequence files is validated to be [fasta](https://en.wikipedia.org/wiki/FASTA_format) formatted and contain nucleotides, not amino acids.
