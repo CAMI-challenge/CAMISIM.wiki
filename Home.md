@@ -2,7 +2,7 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
-##Taxonomic classification and novelty categorisation
+##GenomeAnnotation
 N/A
 
 ##Metagenome simulation
