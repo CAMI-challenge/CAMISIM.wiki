@@ -12,6 +12,9 @@ Then, the genetic distances between all reference genes is calculated (onegap, n
 Found marker genes are aligned to the [silva](http://www.arb-silva.de/) reference and the genetic distance of them to each other and the references is calculated. Distances are calculated using a global pairwise alignment, [gotoh](ftp://statgen.ncsu.edu/pub/thorne/bioinf2/gotoh.pdf) (onegap, not counting ends).
 
 ##Clustering with [Mothur](http://www.mothur.org/)
-Based on the genetic distance all marker genes, including the reference genes, are clustered.
+Based on the genetic distance all marker genes, including the reference genes, are clustered using a furthest neighbour algorithm. Others methods are also available to be used and can be set in the configuration file.
 This step takes a lot of time. A multi core option is available, but the code splitting the data to be processed separately was further modified to significantly increase speed.
 An original version of [Mothur 1.34.0](http://www.mothur.org/) does work, but it might take several days of calculation to get results even with ~50 cores.
+
+##[Mothur](http://www.mothur.org/) clustering output
+The output file of Mothur offers cluster at different distances up to a specific distance set in the configuration file. The difference between each distance is set to 0.001.
