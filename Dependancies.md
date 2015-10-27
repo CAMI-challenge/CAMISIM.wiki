@@ -23,7 +23,7 @@ Python package offering methods for scientific computing.
 RNAmmer is a wrapper using [Hmmer2](http://hmmer.janelia.org/). 
 Hmmer uses hidden markov profiles to search marker genes in sequences.
 
-####[Mothur 1.33.3](http://www.mothur.org/)
+####[Mothur](http://www.mothur.org/)
 
 A multi tool program. Alignment of sequences and clustering.
 
