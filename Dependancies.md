@@ -16,7 +16,22 @@ Python package used in the Pipeline for reading/writing sequence files.
 ####[NumPy](http://www.numpy.org/)
 
 Python package offering methods for scientific computing.
+  
+#####Genome annotation:
+####[Hmmer3](http://hmmer.janelia.org/) or [RNAmmer 1.2](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)
 
+RNAmmer is a wrapper using [Hmmer2](http://hmmer.janelia.org/). 
+Hmmer uses hidden markov profiles to search marker genes in sequences.
+
+####[Mothur 1.33.3](http://www.mothur.org/)
+
+A multi tool program. Alignment of sequences and clustering.
+
+####[MUMmer](http://mummer.sourceforge.net/)
+
+A genome alignment software
+  
+#####Metagenome simulation:
 ####[Perl 5](https://www.perl.org/)
 
 Perl 5 is a programming language, used in the script that generates a perfect assembly from bam files.
