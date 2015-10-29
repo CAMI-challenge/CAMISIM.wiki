@@ -17,8 +17,8 @@ After that [Mothur](http://www.mothur.org/) calculates the genetic distances bet
 ###[[Annotation|Annotation]]
 Based on the clustering of marker genes, genomes are taxonomically classified, organised in [otus](https://en.wikipedia.org/wiki/Operational_taxonomic_unit) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible, using [MUMmer](http://mummer.sourceforge.net/).
 
-##Manual evaluation of genomes for CAMI
-
+##Manual evaluation of genomes for CAMI-challange
+Text
 
 ##Metagenome simulation
 After genomes are annotated, a simulated metagenome can be generated.
