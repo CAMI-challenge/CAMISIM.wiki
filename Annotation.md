@@ -1,4 +1,3 @@
-[MUMmer](http://mummer.sourceforge.net/).
 ###[[Annotation|Annotation]]
 Based on the clustering of marker genes, genomes are taxonomically classified, organised in operational taxonomic unit's ([OTU](https://en.wikipedia.org/wiki/Operational_taxonomic_unit)) and put in novelty categories. Their average nucleotide identity to reference genomes is also calculated if possible, using [MUMmer](http://mummer.sourceforge.net/).
 
