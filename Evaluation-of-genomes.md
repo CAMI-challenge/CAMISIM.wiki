@@ -11,7 +11,7 @@ In order to not give an unfair advantage to tools using one or the other, these 
 
 #MGI
 Data received from MGI included unassembled 463 genomes, but no classification.
-Of those some ~45 had several 16S marker genes that got conflicting classifications.
-A kmer analysis of the genomes revealed anomalies in 74 genomes indicating contaminations.
+Of those, 48 genomes had several 16S marker genes with inconsistent classifications.
+A kmer analysis of the genomes revealed anomalies in 74 genomes indicating contamination.
 Those with conflicting marker gene classifications were a subset of those 74 genomes.
-All 74 were removed from the metagenome simulation.
+All 74 were excluded from the metagenome simulation.
