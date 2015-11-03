@@ -25,7 +25,7 @@ Hmmer uses hidden markov profiles to search marker genes in sequences.
 
 ####[Mothur](http://www.mothur.org/)
 
-A multi tool program. Alignment of sequences and clustering.
+A multi tool program. Alignment of sequences and clustering.  
 Schloss, P.D., et al., Introducing mothur: Open-source, platform-independent, community-supported software for describing and comparing microbial communities. Appl Environ Microbiol, 2009. 75(23):7537-41.
 
 ####[MUMmer](http://mummer.sourceforge.net/)
