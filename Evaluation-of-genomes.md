@@ -19,3 +19,7 @@ Of those, 48 genomes had several 16S marker genes with inconsistent classificati
 A kmer analysis of the genomes revealed anomalies in 74 genomes indicating contamination.
 Those with conflicting marker gene classifications were a subset of those 74 genomes.
 All 74 were excluded from the metagenome simulation.
+
+##Confirmation of taxonomic classification
+
+text
