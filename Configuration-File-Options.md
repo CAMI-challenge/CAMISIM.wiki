@@ -1,7 +1,11 @@
 These is a list of all configuration options that are required for the pipeline to run.
+The genome annotation and metagenome simulation require both a configuration file.
 Some options can be overruled by alternative command line arguments.
 
-##Genome Annotation
+* [Genome Annotation Config](#annotation)
+* [Metagenome Simulation Config](#simulation)
+
+##<a name="annotation">Genome Annotation</a>
 
 ###[Main]
 
@@ -142,7 +146,7 @@ ani=
 - Default: True
 - Calculate average nucleotide identity
 
-##Metagenome Simulation
+##<a name="simulation">Metagenome Simulation</a>
 
 ###[Main]
 
