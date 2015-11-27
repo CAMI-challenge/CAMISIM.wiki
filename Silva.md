@@ -27,7 +27,7 @@ In further processing, the sequence names were replaced with short internal ids 
 Replacing the names drastically reduced the memory and hard drive space requirement.
 Pre-calculating the distances prevents them from being calculated every time a new set of marker genes is to be clustered with the references. Calculating the distances between the reference sequences alone took a little more than a week using ~50 cores.
 
-##EMBL
+##[EMBL](http://www.ebi.ac.uk/)
 AYZX01115664 classified as "3555", a Eukaryota  
 DQ257424 classified as "124798", a Bacteria  
 The alignment of the SSU results in a 100% match, in that the DQ257424 is a perfect 1379 long subset of the 1505 long AYZX01115664 SSU.
