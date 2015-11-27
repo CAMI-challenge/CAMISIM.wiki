@@ -35,7 +35,7 @@ Here, the prediction will fall back to family level 'Enterobacteriaceae'. 'uncul
 ###Mitochondria and Chloroplast
 While both are part of cells considered part of Eukaryota, they are related to bacteria and classified as such.
 Silva groups mitochondria as 'mitochondria', in the order of 'Rickettsiales'.
-'mitochondria' which is unknown to NCBI as name and is mapped to 'Rickettsiales'
-CBTL0108600854
+'mitochondria' which is unknown to NCBI as name and is mapped to 'Rickettsiales'  
+CBTL0108600854:
 
     Bacteria;Proteobacteria;Alphaproteobacteria;Rickettsiales;mitochondria;Triticum aestivum (bread wheat)
