@@ -3,7 +3,7 @@ The genome annotation used an extraction, the N99 SILVA SSU 119 dataset of fully
 While the database offers ncbi taxonomic identifiers ([EMBL](http://www.ebi.ac.uk/)), encountered taxonomic inconsistencies caused high level classifications.
 The genome annotation by clustering marker genes relies heavily on taxonomic consistency.
 The taxonomy used by [Sivla](http://www.arb-silva.de/) on the other hand is based on their own clustering and is manually curated, too.
-For that reason were the taxonomic classification by silver mapped back to the ncbi taxonomy [\[X\]](find reference!).
+For that reason were the taxonomic classification by silver mapped back to the ncbi taxonomy [(Mitra et al., BMC Genomics 2011, Analysis of 16S rRNA)](http://www.biomedcentral.com/1471-2164/12/S3/S17).
 The N99 dataset includes representative sequences that are maximally 99% identical to others, reducing the calculation burden.
 Furthermore it was reduced to Archaea and Bacteria, excluding eucaryote, artificial and unidentified sequences.
 This reduced the silva reference dataset from 534968 sequences down to 482974 sequences.
