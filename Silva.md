@@ -11,3 +11,23 @@ This reduced the silva reference dataset from 534968 sequences down to 480531 se
 In further processing, the sequence names were replaced with short internal ids and the relative pairwise distance of each sequence, calculated up to 10%.
 Replacing the names drastically reduced the memory and hard drive space requirement.
 Pre-calculating the distances prevents them from being calculated every time a new set of marker genes is to be clustered with the references. Calculating the distances between the reference sequences alone took a little more than a week using ~50 cores.
+
+##EMBL
+AYZX01115664 classified as "3555", a Eukaryota  
+DQ257424 classified as "124798", a Bacteria  
+The alignment of the SSU results in a 100% match, in that the DQ257424 is a perfect 1379 long subset of the 1505 long AYZX01115664 SSU.
+This would cause trouble in a cluster based classification.
+The silva taxonomy classifies both DQ257424 and AYZX01115664 as Microbacterium, resolving the inconsistency.
+
+##Silva mapping
+A perfect mapping is impossible as for example specific groups in NCBI might be a merged group in the silva taxonomy.  
+AB004755 of the group Escherichia-Shigella:  
+
+    Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;Raoultella planticola
+
+In this case, since all but 'Escherichia-Shigella' is known and part of a consistent lineage. Therefore tha mapping will result in '575', Raoultella planticola.
+FJ268997:  
+
+    Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;uncultured Stenotrophomonas sp.
+
+Here, the prediction will fall back to family level 'Enterobacteriaceae'. 'uncultured Stenotrophomonas sp.' can be mapped, but belongs to the 'Xanthomonadales' order which is inconsistent with the rest of the silva lineage.
