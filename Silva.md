@@ -10,7 +10,21 @@ This reduced the silva reference dataset from 534968 sequences down to 480531 se
 
 In further processing, the sequence names were replaced with short internal ids and the relative pairwise distance of each sequence, calculated up to 10%.
 Replacing the names drastically reduced the memory and hard drive space requirement.
-Pre-calculating the distances prevents them from being calculated every time a new set of marker genes is to be clustered with the references. Calculating the distances between the reference sequences alone took a little more than a week using ~50 cores.
+Pre-calculating the distances prevents them from being calculated every time a new set of marker genes is to be clustered with the references. Calculating the distances between the reference sequences alone took a little more than a week using ~50 cores.  
+
+The mapping results in taxonomic ids of the following ranks:  
+
+    superkingdom: 938
+    phylum: 20770
+    class: 22602
+    order: 28459
+    family: 82789
+    genus: 199909
+    species: 127507
+    
+    total: 482974
+
+Of those 18797 are of Archea and 464177 Bacteria
 
 ##EMBL
 AYZX01115664 classified as "3555", a Eukaryota  
