@@ -31,3 +31,11 @@ FJ268997:
     Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;uncultured Stenotrophomonas sp.
 
 Here, the prediction will fall back to family level 'Enterobacteriaceae'. 'uncultured Stenotrophomonas sp.' can be mapped, but belongs to the 'Xanthomonadales' order which is inconsistent with the rest of the silva lineage.
+
+###Mitochondria and Chloroplast
+While both are part of cells considered part of Eukaryota, they are related to bacteria and classified as such.
+Silva groups mitochondria as 'mitochondria', in the order of 'Rickettsiales'.
+'mitochondria' which is unknown to NCBI as name and is mapped to 'Rickettsiales'
+CBTL0108600854
+
+    Bacteria;Proteobacteria;Alphaproteobacteria;Rickettsiales;mitochondria;Triticum aestivum (bread wheat)
