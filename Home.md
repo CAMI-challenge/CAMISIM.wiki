@@ -3,7 +3,7 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
 ##Genome Annotation
-Annotates genomes based on marker genes
+Annotation of genomes based on marker genes. This step can be skipped if known genomes are to be used for the simulation.
 
 ###[[Find and extract marker genes|Find and extract marker genes]]
 
