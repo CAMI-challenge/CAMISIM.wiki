@@ -11,7 +11,7 @@ Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into 
 
 ###[[Alignment and clustering|Alignment and clustering]]
 
-[Mothur](http://www.mothur.org/) is used to find the best alignment to a [silva](http://www.arb-silva.de/) reference alignment of marker genes.  
+[Mothur](http://www.mothur.org/) is used to find the best alignment to a [[silva|Silva]] reference alignment of marker genes.  
 After that [Mothur](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
 
 ###[[Annotation|Annotation]]
