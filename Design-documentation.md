@@ -3,23 +3,26 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
 * [[Genome Annotation|Design-documentation#genome-annotation]]
-	1. [[Find and extract marker genes|Design-documentation#find-and-extract-marker-genes]]
-	2. [[Alignment and clustering|Design-documentation#alignment-and-clustering]]
-	3. [[Annotation|Design-documentation#annotation]]
+	1. [[Reference data generation]Design-documentation#reference-data-generation]
+	2. [[Find and extract marker genes|Design-documentation#find-and-extract-marker-genes]]
+	3. [[Alignment and clustering|Design-documentation#alignment-and-clustering]]
+	4. [[Annotation|Design-documentation#annotation]]
 
 * [[Metagenome simulation|Design-documentation#metagenome-simulation]]
-	4. [[Community Design|Design-documentation#community-design]]
+	5. [[Community Design|Design-documentation#community-design]]
 		- [[Strain-Simulation|Design-documentation#strain-simulation]]
 		- [[Selection of strains|Design-documentation#selection-of-strains]]
 		- [[Strain distribution|Design-documentation#distribution-of-strains]]
 		- [[Taxonomic Profile|Design-documentation#taxonomic-profile]]
-	5. [[Prepare genomes|Design-documentation#prepare-genomes]]
 	6. [[Read simulation|Design-documentation#read-simulation]]
 	7. [[Assembly to contigs|Design-documentation#assembly-to-contigs-gold-standard-assembly]]
 	8. [[Anonymization|Design-documentation#anonymization]]
 
 ##Genome Annotation
 Annotation of genomes based on marker genes. This step can be skipped if known genomes are to be used for the simulation.
+
+###[[Reference data generation|Silva]]
+References based on an extracted alignment of SSU out of a arb-silva database is the basis of the taxonomic classification later.
 
 ###[[Find and extract marker genes|Find and extract marker genes]]
 
