@@ -9,9 +9,9 @@ This repository contains all the individual steps to simulate metagenomic shotgu
 
 * [[Metagenome simulation|Design-documentation#metagenome-simulation]]
 	4. [Community Design](#step4)
-		[Strain-Simulation](#step4a)
-		[Selection of strains](#step4b)
-		[Taxonomic Profile](#step4c)
+		- [Strain-Simulation](#step4a)
+		- [Selection of strains](#step4b)
+		- [Taxonomic Profile](#step4c)
 	5. [Prepare genomes](#step5)
 	6. [Read simulation](#step6)
 	7. [Assembly to contigs](#step7)
