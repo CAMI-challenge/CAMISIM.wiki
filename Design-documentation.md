@@ -20,7 +20,7 @@ This repository contains all the individual steps to simulate metagenomic shotgu
 ##Genome Annotation
 Annotation of genomes based on marker genes. This step can be skipped if known genomes are to be used for the simulation.
 
-###[[Find and extract marker genes|Find and extract marker genes]]
+###<a name="step1">[[Find and extract marker genes|Find and extract marker genes]]</a>
 
 Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into a separate file.
 
