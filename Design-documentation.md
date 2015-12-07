@@ -3,29 +3,29 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
 * [[Genome Annotation|Design-documentation#genome-annotation]]
-	1. [Find and extract marker genes](#step1)
-	2. [Alignment and clustering](#step2)
-	3. [Annotation](#step3)
+	1. [[Find and extract marker genes|Design-documentation#find-and-extract-marker-genes]]
+	2. [[Alignment and clustering|Design-documentation#alignment-and-clustering]]
+	3. [[Annotation|Design-documentation#annotation]]
 
 * [[Metagenome simulation|Design-documentation#metagenome-simulation]]
-	4. [Community Design](#step4)
-		- [Strain-Simulation](#step4a)
-		- [Selection of strains](#step4b)
-		- [Taxonomic Profile](#step4c)
-	5. [Prepare genomes](#step5)
-	6. [Read simulation](#step6)
-	7. [Assembly to contigs](#step7)
-	8. [Anonymization](#step8)
+	4. [[Community Design|Design-documentation#community-design]]
+		- [[Strain-Simulation|Design-documentation#strain-simulation]]
+		- [[Selection of strains|Design-documentation#selection-of-strains]]
+		- [[Strain distribution|Design-documentation#distribution-of-strains]]
+		- [[Taxonomic Profile|Design-documentation#taxonomic-profile]]
+	5. [[Prepare genomes|Design-documentation#prepare-genomes]]
+	6. [[Read simulation|Design-documentation#read-simulation]]
+	7. [[Assembly to contigs|Design-documentation#assembly-to-contigs-gold-standard-assembly]]
+	8. [[Anonymization|Design-documentation#anonymization]]
 
 ##Genome Annotation
 Annotation of genomes based on marker genes. This step can be skipped if known genomes are to be used for the simulation.
 
-###<a name="step1">[[Find and extract marker genes|Find and extract marker genes]]</a>
+###[[Find and extract marker genes|Find and extract marker genes]]
 
 Using [Hmmer](http://hmmer.janelia.org/) marker genes are found and copied into a separate file.
 
 ###[[Alignment and clustering|Alignment and clustering]]
-
 [Mothur](http://www.mothur.org/) is used to find the best alignment to a [[silva|Silva]] reference alignment of marker genes.  
 After that [Mothur](http://www.mothur.org/) calculates the genetic distances between all sequences and creates a clustering based on these distances.
 
@@ -40,7 +40,6 @@ The format of all sequence files is required to be [fasta](https://en.wikipedia.
 Since fully known genomes are hard to come by, not only '[GATC](https://en.wikipedia.org/wiki/FASTA_format#Sequence_representation)' but ambiguous representations of nucleotides '[RYWSMKHBVDN](https://en.wikipedia.org/wiki/FASTA_format#Sequence_representation)' are also accepted.
 
 ###Community Design
-
 To design a community for all samples, abundances are drawn based on a chosen distribution.
 Strains are selected with the goal of diversity.
 Also, artificial strains are generated if required.
