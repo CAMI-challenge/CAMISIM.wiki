@@ -80,6 +80,12 @@ List of genomes paths to the copies in the output directory in the 'source_genom
 * Column 1: genome_ID
 * Column 2: file path
 
+####{out}/internal/meta_data.tsv
+Merged [[meta data|File-Formats#meta_datatsv]] of genomes of each community that are actually used for the simulation.
+
+####{out}/internal/unused_c{i}_{original_name}.tsv
+Unused [[meta data|File-Formats#meta_datatsv]] of genomes of every community.
+
 ####{out}/sample_{i}/bam/{genome_id}.bam
 bam files generated based on reads generated from the read simulator
 
@@ -127,3 +133,5 @@ Mapping of contigs from pooled reads for evaluation.
 
 ####{out}/taxonomic_profile_{i}.txt
 Taxonomic profile for each sample
+
+####{out}/taxonomic_profile_{i}.txt
