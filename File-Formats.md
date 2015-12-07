@@ -1,9 +1,11 @@
 The following file format definitions are used in data exchange between stages of the CAMI pipeline.
 
 ##Genome annotation
-###Input
+###\#Input
+####[[Configuration File|Configuration-File-Options#annotation]]
+This [[file|Configuration-File-Options#annotation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 
-###Output
+###\#Output
 Files available when finished.
 
 ####16S_rRNA.fna
@@ -49,6 +51,18 @@ Example:
 
 
 ##Metagenome Simulation
-###Input
+###\#Input
+####[[Configuration File|Configuration-File-Options#annotation]]
+This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 
-###Output
+###\#Output
+####distributions/distribution_{i}.txt
+'{i}' is the index for each sample that is to be generated.
+* Column 1: genome_ID
+* Column 2: abundance
+
+'genome_ID' is the identifier of the genomes used.  
+'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
+In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
+
+####internal/genome_locations.tsv
