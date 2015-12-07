@@ -56,7 +56,7 @@ Example:
 This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 
 ###\#Output
-####distributions/distribution_{i}.txt
+####{out}/distributions/distribution_{i}.txt
 '{i}' is the index for each sample that is to be generated.
 * Column 1: genome_ID
 * Column 2: abundance
@@ -65,4 +65,65 @@ This [[file|Configuration-File-Options#simulation]] contains the options and val
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
-####internal/genome_locations.tsv
+####{out}/source_genomes/*.fna
+All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed.
+
+####{out}/source_genomes/sequence_id_map.txt
+This file contains a list of replaced sequence ids.
+
+* Column 1: genome_ID
+* Column 2: original sequence id
+* Column 3: new sequence id
+
+####{out}/internal/genome_locations.tsv
+List of genomes paths to the copies in the output directory in the 'source_genomes' folder.
+* Column 1: genome_ID
+* Column 2: file path
+
+####{out}/sample_{i}/bam/{genome_id}.bam
+bam files generated based on reads generated from the read simulator
+
+####{out}/sample_{i}/fastq/*.fq
+If no anonymization is not done in which case the original fastq files will be here.
+
+####{out}/sample_{i}/fastq/anonymous_reads.fq
+If anonymization is done, this will be the only fastq file.
+
+####{out}/sample_{i}/fastq/reads_mapping.tsv
+Mapping of reads for evaluation
+
+* Column 1: anonymous read id
+* Column 2: genome id
+* Column 3: taxonomic id
+* Column 4: read id
+
+####{out}/sample_{i}/anonymous_gsa.fasta
+Fasta file with perfect assembly of reads of this sample
+
+####{out}/sample_{i}/gsa_mapping.tsv
+Mapping of contigs for evaluation
+
+* Column 1: anonymous contig id
+* Column 2: genome id
+* Column 3: taxonomic id
+* Column 4: sequence id of the original genome (in 'source_genomes' folder)
+* Column 5: number of reads used in the contig
+* Column 6: start position
+* Column 7: end position
+
+####{out}/anonymous_gsa_pooled.fasta
+Fasta file with perfect assembly of reads from all samples
+
+####{out}/gsa_pooled_mapping.tsv
+Mapping of contigs from pooled reads for evaluation.
+
+* Column 1: anonymous_contig_id
+* Column 2: genome id
+* Column 3: taxonomic id
+* Column 4: sequence id of the original genome (in 'source_genomes' folder)
+* Column 5: number of reads used in the contig
+* Column 6: start position
+* Column 7: end position
+
+####{out}/taxonomic_profile_{i}.txt
+Taxonomic profile for each sample
