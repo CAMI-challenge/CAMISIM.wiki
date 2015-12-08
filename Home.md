@@ -9,6 +9,5 @@ This repository contains all the individual steps to simulate metagenomic shotgu
 [[Software and hardware dependancies|Dependancies]]
 
 ####TODO
-[[Setting up the simulator|installation-instructions]]  
 [[User manual|user-manual]]  
 [[Simulated data generation (example)|example]]  
