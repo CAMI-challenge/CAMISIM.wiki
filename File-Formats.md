@@ -8,23 +8,8 @@ This [[file|Configuration-File-Options#annotation]] contains the options and val
 ###\#Output
 Files available when finished.
 
-####16S_rRNA.fna
-Contains accepted marker genes.
-Fasta formated file. Sequence ids are internal ids found in the 'id_mapping.tsv' file.
-
-####16S_rRNA.fna.rejected.fna
-Contains rejected marker genes.
-Fasta formated file. Sequence ids are internal ids found in the 'id_mapping.tsv' file.
-
-####id_mapping.tsv
-Tab separated data table.
-* Column 1: Internal id
-* Column 2: Original id
-* Column 3: NCBI taxnonomic ID (Silva), if known
-* Column 4: NCBI taxnonomic ID (EMBL), if known
-
 ####meta_data.tsv
-Tab separated data table.
+Tab separated data table with the annotation of genomes. It is the only file later used for the metagenome simulation.  
 Column have no fixed order. First row must have column names.
 * genome_ID: Original genome id
 * prediction_threshold: A relative genome distance threshold a taxonomic classification was made of.
@@ -37,8 +22,23 @@ Column have no fixed order. First row must have column names.
 * ANI_TAXONOMIC_COMPARE: Taxonomic id of closest reference genome
 * ANI_SCIENTIFIC_NAME: Scientific name of closest reference genome
 
+####16S_rRNA.fna
+Fasta formated file. Contains accepted marker genes.  
+Sequence ids are internal ids found in the 'id_mapping.tsv' file.
+
+####16S_rRNA.fna.rejected.fna
+Fasta formated file. Contains rejected marker genes.  
+Sequence ids are internal ids found in the 'id_mapping.tsv' file.
+
+####id_mapping.tsv
+Tab separated data table. It maps internal ids with original sequence ids and taxonomic ids if available.
+* Column 1: Internal id
+* Column 2: Original id
+* Column 3: NCBI taxnonomic ID (Silva), if known
+* Column 4: NCBI taxnonomic ID (EMBL), if known
+
 ####mothur_cluster_16S_rRNA.list
-Tab separated data table.
+Tab separated data table. This is a output of [mothur](http://www.mothur.org/).
 First row must have column names.
 * Column 1 'label': Relative genome distance thresholds. Example: unique, 0.01, 0.02, 0.03
 * Column 2 'numOtus': Number of groups (otu)
