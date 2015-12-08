@@ -38,7 +38,7 @@ The Pipeline is split into two parts. The annotation of genomes, and the simulat
 * metagenomesimulation.py
 * genomeannotation.py
 
-Both require an extensive [[configuration file|Configuration-File-Options]] as first argument. The file is described [[here|Configuration-File-Options]].
+Both require an extensive [[configuration file|Configuration-File-Options]] as first argument. The files are described [[here|Configuration-File-Options]].
 All [[command line arguments|Command-line-Arguments]] are described [[here|Command-line-Arguments]].
 
 --------------------------------------------------------------------------------
