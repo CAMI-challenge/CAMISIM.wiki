@@ -8,11 +8,14 @@ For the community design the program draws from different taxonomic ranks genome
 Then the ART readsimulator generates paired-end reads which get anonymized.
 
 This software can generate four types of simulated metagenome samples:
-- Individual simulate metagenome sample (using a taxonomic profile sampled from a log-normal distribution with parameters X)
-- A time series of simulated metagenome samples(using a taxonomic profile sampled from a log-normal distribution with parameters X, with Gaussian noise, a normal distribution with parameters X and Z, added to successively generated samples)
-- A set of replicate simulated metagenome samples (using a taxonomic profile sampled from a log-normal distribution with parameters X, with Gaussian noise repeatedly added to a centroid profile)
-- Two differential abundance metagenome samples (using a taxonomic profile sampled
-  from a log-normal distribution with parameters X)
+- Individual simulate metagenome sample.  
+  Uses a taxonomic profile sampled from a log-normal distribution
+- A time series of simulated metagenome samples.  
+  Uses a taxonomic profile sampled from a log-normal distribution with Gaussian noise, a normal distribution added to successively generated samples.
+- A set of replicate simulated metagenome samples.  
+  Uses a taxonomic profile sampled from a log-normal distribution, with Gaussian noise repeatedly added to the original log-normal values.
+- Differential abundance metagenome samples.  
+  Uses a taxonomic profile sampled from a log-normal distribution.
 
 
 --------------------------------------------------------------------------------
@@ -20,7 +23,7 @@ This software can generate four types of simulated metagenome samples:
 OUTPUT:
 ======
 
-All outfiles that will be placed in the specified [[output folder|Configuration-File-Options]] are described [[here|File-Formats#output-1]]:
+All files will be placed in the specified [[output folder|Configuration-File-Options]] are described [[here|File-Formats#output-1]].
 
 --------------------------------------------------------------------------------
 
@@ -54,7 +57,7 @@ USAGE:
 
 --------------------------------------------------------------------------------
 
-Basic Concept
+Basic Concept:
 ======
 
 The Pipeline connects several steps:  
@@ -190,8 +193,15 @@ not yet
 ACKNOWLEDGEMENTS/CONTACT
 ========================
 
-We acknowledge the work done by the contributors and author(s) of the mothur, 
-hmmsearch and art projects as well as all the other anonymous contributors.
+We acknowledge the work done by the contributors and author(s) of the 
+[Mothur](http://www.mothur.org/), 
+[Hmmer](http://hmmer.janelia.org/), 
+[ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/), 
+[MUMmer](http://mummer.sourceforge.net/) 
+[sgEvolver](http://darlinglab.org/)
+and 
+[SAMtools](http://www.htslib.org/) 
+projects as well as all the other anonymous contributors.
 Please tell us about any errors you encounter, problems with the installation, 
 or suggestions how to make the release better.
 
