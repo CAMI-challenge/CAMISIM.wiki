@@ -226,6 +226,7 @@ fragment_size_standard_deviation=
 ###[CommunityDesign]
 ncbi_taxdump=
 - Directory with files of a [ncbi taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
+- 'merged.dmp', 'names.dmp' and 'nodes.dmp'
 
 strain_simulation_template=  
 - Directory of strain simulation template  
