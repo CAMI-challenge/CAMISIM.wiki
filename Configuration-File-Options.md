@@ -91,7 +91,7 @@ minSeqLen=900
 - Path to file containing tab separated list of query genomes
 - At a minimum metadata_table_in should contain a single column of genome ids with the column head 'genome_ID'
 
-silva_reference_directory=~/projects/python/MetagenomeSimulationPipeline/unittest_input/SILVA/
+silva_reference_directory=
 - Directory must contain:  
   "mothur_ref_distances": Silva reference distances in column format  
   "mothur_alignment_ref.fasta":  Silva marker gene sequence alignment (unique)  
