@@ -2,6 +2,10 @@ MetagenomeSimulationPipeline is a pipeline for the simulation of a metagenome.
 
 This repository contains all the individual steps to simulate metagenomic shotgun samples.
 
+The pipeline is split into two parts, Genome Annotation and Metagenome simulation.
+This was done so annotation can be replaced with any tool of choice, as long as the format of the [[meta data file|File-Formats#meta_datatsv]] is kept the same.
+Also, the annotation is resource intensive and should be done only once, while the simulation of metagenomes is repeated any number of times, usually.
+
 * [[Genome Annotation|Design-documentation#genome-annotation]]
 	1. [[Reference data generation|Design-documentation#reference-data-generation]]
 	2. [[Find and extract marker genes|Design-documentation#find-and-extract-marker-genes]]
