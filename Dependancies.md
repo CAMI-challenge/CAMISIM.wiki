@@ -50,7 +50,7 @@ Microbial ecology software.
 
 The simulation will be conducted primarily in the temporary folder declared in the [[configuration file|Configuration-File-Options]] or system tmp location by default.
 The results will then be moved to the output directory. Be sure to have enough space at both locations.
-Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can require several hundreds of gigabyte of both RAM and HD space.
+Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can require several hundreds of gigabyte of both RAM and HD space, the chosen metagenome size being the relevant factor.
 
 ##References
 
