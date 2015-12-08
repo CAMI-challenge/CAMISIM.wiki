@@ -2,10 +2,10 @@ These is a list of all configuration options that are required for the pipeline 
 The genome annotation and metagenome simulation require both a configuration file.
 Some options can be overruled by alternative [[command line arguments|Command-line-Arguments]].
 
-* [Genome Annotation Config](#annotation)
-* [Metagenome Simulation Config](#simulation)
+* [[Genome Annotation Config|Configuration-File-Options#genome-annotation]]
+* [[Metagenome Simulation Config|Configuration-File-Options#metagenome-simulation]]
 
-##<a name="annotation">Genome Annotation</a>
+##Genome Annotation
 
 ###[Main]
 
@@ -26,6 +26,7 @@ output_directory=
 
 temp_directory=
 - Directory for temporary data
+- left empty, system default it used
 
 validate_genomes=
 - Set True if the file format of genomes should be validated before running the pipeline.  
@@ -33,19 +34,19 @@ validate_genomes=
 
 ###[MarkerGeneExtraction]
 
-hmmer=
+[hmmer](http://hmmer.janelia.org/)=
 - available choices:  
-  2: rnammer (HMMER 2.x). Recommended, but slow.  
-  3: HMMER 3.0. Faster, but not as sensitive!  
+  2: [RNAmmer 1.2](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer) (HMMER 2.x). Recommended, but slow.  
+  3: [Hmmer3](http://hmmer.janelia.org/). Faster, but not as sensitive!  
 
-rnammer=
+[rnammer](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)=
 - Required if hmmer=2
-- Path the the RNAmmer binary file
-- RNAmmer is using hmmer2
+- Path the the [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer) binary file
+- [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer) is using [hmmer2](http://hmmer.janelia.org/)
 
 hmmerBinDir=
 - Required if hmmer=3
-- Directory containing the HMMER 3.0 binaries
+- Directory containing the [HMMER 3.0](http://hmmer.janelia.org/) binaries
 - 'hmmsearch' is expected to be in this directory
 
 rnaHmmInstallDir=
@@ -81,12 +82,12 @@ minSeqLen=900
 
 ###[MarkerGeneClustering]
 
-mothur=
-- Path to the mothur binary file
+[mothur](http://www.mothur.org/)=
+- Path to the [mothur](http://www.mothur.org/) binary file
 - Version >= 1.33.3 recommended
 - WARNING: Do not use Mothur 1.34.0, contains bug!
 
-metadata_table_in=~/projects/python/MetagenomeSimulationPipeline/unittest_input/meta_data.tsv
+[[metadata_table_in|File-Formats#meta_datatsv]]=
 - Path to file containing tab separated list of query genomes
 - At a minimum metadata_table_in should contain a single column of genome ids with the column head 'genome_ID'
 
@@ -146,7 +147,7 @@ ani=
 - Default: True
 - Calculate average nucleotide identity
 
-##<a name="simulation">Metagenome Simulation</a>
+##Metagenome Simulation
 
 ###[Main]
 
@@ -191,12 +192,12 @@ seed=
 ###[ReadSimulator]
 samtools=
 - Path to executable
-- Samtools (http://www.htslib.org/) takes care of sam/bam files.
+- [Samtools](http://www.htslib.org/) takes care of sam/bam files.
 - Version 1.0 or higher required!
 
 art_illumina=
 - Path to executable
-- ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
+- [ART_Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) (2008-2015) (Weichun Huang at whduke@gmail.com).
 - Version 2.3.6 recommended!
 
 art_error_profiles=
@@ -224,7 +225,7 @@ fragment_size_standard_deviation=
 
 ###[CommunityDesign]
 ncbi_taxdump=
-- Directory with files of a ncbi taxdump
+- Directory with files of a [ncbi taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
 
 strain_simulation_template=
 - Directory of strain simulation template (optional, required if trains are to be simulated)
@@ -240,7 +241,7 @@ number_of_communities=
 ###[community0]
 Has to start with 0. Increment number to define more communities, but 'number_of_communities' has to be incremented , too.
 
-metadata=
+[[metadata|File-Formats#meta_datatsv]]=
 - Path to a meta data file
 - Metadata table, required tab separated columns: genome_ID, OTU, NCBI_ID, novelty_category
 - the order of the columns is not fixed!
