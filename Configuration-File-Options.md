@@ -99,7 +99,7 @@ silva_reference_directory=~/projects/python/MetagenomeSimulationPipeline/unittes
   "map.tsv": Mapping of original sequence identifier to a shorter space saving one.  
 - All files but the alignment were made using [Mothur](http://www.mothur.org/) on a [[Silva|Silva]] reference file.
 
-cluster_method=
+cluster_method=  
 Default: furthest
 - method used for clustering
 - available:
