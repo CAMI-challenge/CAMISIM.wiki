@@ -36,7 +36,7 @@ The MetagenomeSimulationPipeline can be downloaded using git:
     git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
 
 Or downloaded directly from [github](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline)
-The pipeline requires the availability of several [tools](/Dependancies#software), which can be found following the links [here](/Dependancies#software).
+The pipeline requires the availability of several [[tools|Dependancies#software]], which can be found following the links [[here|Dependancies#software]].
 Please make sure that the software is of the required version. Outdated software can easily be the cause of unneeded frustration. In the required [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
 
 --------------------------------------------------------------------------------
