@@ -23,7 +23,7 @@ This software can generate four types of simulated metagenome samples:
 OUTPUT:
 ======
 
-All files will be placed in the specified [[output folder|Configuration-File-Options]] are described [[here|File-Formats#output-1]].
+All files will be placed in the specified [[output folder|Configuration-File-Options]] and are described [[here|File-Formats#output-1]].
 
 --------------------------------------------------------------------------------
 
