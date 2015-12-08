@@ -39,7 +39,8 @@ Perl 5 is a programming language, used in the script that generates a perfect as
 
 ####[ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
 
-ART is a set of simulation tools to generate synthetic next-generation sequencing reads.
+ART is a set of simulation tools to generate synthetic next-generation sequencing reads.  
+ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
 
 ####[SAMtools 1.0](http://www.htslib.org/)
 
