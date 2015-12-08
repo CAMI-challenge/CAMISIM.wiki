@@ -227,8 +227,9 @@ fragment_size_standard_deviation=
 ncbi_taxdump=
 - Directory with files of a [ncbi taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
 
-strain_simulation_template=
-- Directory of strain simulation template (optional, required if trains are to be simulated)
+strain_simulation_template=  
+- Directory of strain simulation template  
+- optional and required if strains are to be simulated
 
 number_of_samples=
 - The amount of samples to be simulated.
