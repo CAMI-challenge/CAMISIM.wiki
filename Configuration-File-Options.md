@@ -100,7 +100,7 @@ silva_reference_directory=
 - All files but the alignment were made using [Mothur](http://www.mothur.org/) on a [[Silva|Silva]] reference file.
 
 cluster_method=  
-Default: furthest
+- Default: furthest
 - method used for clustering
 - available:
   'average', 'furthest', 'nearest'
