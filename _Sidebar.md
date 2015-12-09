@@ -1,3 +1,4 @@
+* [[Home|Home]]
 * [[Design documentation|Design-documentation]]
 	- [[Genome Annotation|Design-documentation#genome-annotation]]
 	- [[Metagenome simulation|Design-documentation#metagenome-simulation]]
