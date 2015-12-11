@@ -23,8 +23,9 @@ The mapping results in taxonomic ids of the following ranks:
 Of those 18797 are of Archea and 464177 Bacteria
 
 
-In further processing, the sequence names were replaced with short internal ids and the relative pairwise distance of each sequence, calculated up to 10%.
+In further processing, the sequence names were replaced with short internal ids and the relative pairwise distance of each sequence, calculated up to 6% relative distances to save space.
 Replacing the names drastically reduced the memory and hard drive space requirement.
+Keeping the distances between all sequences would still require more then terabyte of space uncompressed in the currently required format using mothur.
 Pre-calculating the distances prevents them from being calculated every time a new set of marker genes is to be clustered with the references. Calculating the distances between the reference sequences alone took a little more than a week using ~50 cores.
 
 ##[EMBL](http://www.ebi.ac.uk/)
