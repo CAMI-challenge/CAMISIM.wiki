@@ -203,6 +203,7 @@ ACKNOWLEDGEMENTS/CONTACT
 We acknowledge the work done by the contributors and author(s) of the 
 [Mothur](http://www.mothur.org/), 
 [Hmmer](http://hmmer.janelia.org/), 
+[rna_hmm](http://tools.camera.calit2.net/camera/meta_rna/index.htm),
 [ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/), 
 [MUMmer](http://mummer.sourceforge.net/) 
 [sgEvolver](http://darlinglab.org/)
