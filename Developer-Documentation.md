@@ -1,4 +1,4 @@
-* Core  
+* General  
    General Modules that make life more easy.
    - Archive  
      Reading and writing compressed files.
@@ -53,8 +53,7 @@
        Select strains for the metagenome.
 
      - StrainSimulationWrapper  
-       Simulation of strains.
-       - sgEvolver  
+       Simulation of strains.  
 
      - PopulationDistribution  
        Draw abundances for selected and simulated strains.
