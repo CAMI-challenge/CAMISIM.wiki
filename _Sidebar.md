@@ -11,12 +11,4 @@
 
 * [[Developer Documentation|Developer-Documentation]]
 	- [[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
-	   - [[MGExtract|DevDoc-MGExtract]]  
-	   - [[MGCluster|DevDoc-MGCluster]]  
-	   - [[MGAnnotate|DevDoc-MGAnnotate]]  
-
 	- [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
-	   - [[CommunityDesign|DevDoc-CommunityDesign]]  
-	   - [[ReadSimulationWrapper|DevDoc-ReadSimulationWrapper]]  
-	   - [[GoldSdandardAssembly|DevDoc-GoldSdandardAssembly]]  
-	   - [[FastaAnonymizer|DevDoc-FastaAnonymizer]]  
