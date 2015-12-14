@@ -1,41 +1,41 @@
-* [[GenomeAnnotation]]  
+* [[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
    Annotation of genomes
 
-   - [[MGExtract]]  
+   - [[MGExtract|DevDoc-MGExtract]]  
      Extracting SSU from a fasta formated file
 
-   - [[MGCluster]]  
+   - [[MGCluster|DevDoc-MGCluster]]  
      Alignment to reference SSU and clustering.
 
-   - [[MGAnnotate]]  
+   - [[MGAnnotate|DevDoc-MGAnnotate]]  
      Annotation of SSU based on a clustering.
 
-* [[MetagenomeSimulation]]  
+* [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
   Simulation of metagenomes
 
-   - [[CommunityDesign]]  
+   - [[CommunityDesign|DevDoc-CommunityDesign]]  
      Design of a artificial community.
 
-     - [[GenomePreperation]]  
+     - [[GenomePreperation|DevDoc-GenomePreperation]]  
        Moving, cleaning and validating of genomes.
 
-     - [[StrainSelector]]  
+     - [[StrainSelector|DevDoc-StrainSelector]]  
        Select strains for the metagenome.
 
-     - [[StrainSimulationWrapper]]  
+     - [[StrainSimulationWrapper|DevDoc-StrainSimulationWrapper]]  
        Simulation of strains.  
 
-     - [[PopulationDistribution]]  
+     - [[PopulationDistribution|DevDoc-PopulationDistribution]]  
        Draw abundances for selected and simulated strains.
 
-   - [[ReadSimulationWrapper]]  
+   - [[ReadSimulationWrapper|DevDoc-ReadSimulationWrapper]]  
      Wrapper for ART_Illumina read simulator.
 
-   - [[GoldSdandardAssembly]]  
+   - [[GoldSdandardAssembly|DevDoc-GoldSdandardAssembly]]  
      Combine simulated reads to contigs.
      - bamToGold.pl  
 
-   - [[FastaAnonymizer]]  
+   - [[FastaAnonymizer|DevDoc-FastaAnonymizer]]  
      Anonymization of sequences.
      - fastastreamer.py  
      - anonymizer.py  
