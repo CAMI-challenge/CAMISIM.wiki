@@ -10,3 +10,17 @@
 	- [[File Formats|File-Formats]]
 
 * [[Developer Documentation|Developer-Documentation]]
+	- [[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
+	   - [[MGExtract|DevDoc-MGExtract]]  
+	   - [[MGCluster|DevDoc-MGCluster]]  
+	   - [[MGAnnotate|DevDoc-MGAnnotate]]  
+
+	- [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
+	   - [[CommunityDesign|DevDoc-CommunityDesign]]  
+		 - [[GenomePreperation|DevDoc-GenomePreperation]]  
+		 - [[StrainSelector|DevDoc-StrainSelector]]  
+		 - [[StrainSimulationWrapper|DevDoc-StrainSimulationWrapper]]  
+		 - [[PopulationDistribution|DevDoc-PopulationDistribution]]  
+	   - [[ReadSimulationWrapper|DevDoc-ReadSimulationWrapper]]  
+	   - [[GoldSdandardAssembly|DevDoc-GoldSdandardAssembly]]  
+	   - [[FastaAnonymizer|DevDoc-FastaAnonymizer]]  
