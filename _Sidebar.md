@@ -17,10 +17,6 @@
 
 	- [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
 	   - [[CommunityDesign|DevDoc-CommunityDesign]]  
-		 - [[GenomePreperation|DevDoc-GenomePreperation]]  
-		 - [[StrainSelector|DevDoc-StrainSelector]]  
-		 - [[StrainSimulationWrapper|DevDoc-StrainSimulationWrapper]]  
-		 - [[PopulationDistribution|DevDoc-PopulationDistribution]]  
 	   - [[ReadSimulationWrapper|DevDoc-ReadSimulationWrapper]]  
 	   - [[GoldSdandardAssembly|DevDoc-GoldSdandardAssembly]]  
 	   - [[FastaAnonymizer|DevDoc-FastaAnonymizer]]  
