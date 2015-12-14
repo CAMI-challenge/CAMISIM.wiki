@@ -41,7 +41,7 @@
      - anonymizer.py  
 
 * General  
-   General Modules that make life more easy.
+   Python modules that make life more easy.
    - Archive  
      Reading and writing compressed files.
 
