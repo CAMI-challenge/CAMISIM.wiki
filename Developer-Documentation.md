@@ -11,9 +11,9 @@ List of Python Modules:
 
    - [[MGAnnotate|DevDoc-MGAnnotate]]  
      Annotation of SSU based on a clustering.
-     - MothurCluster
-     - TaxonomicCluster
-     - Novelty
+     - [[MothurCluster|DevDoc-MGAnnotate#mothurcluster]]
+     - [[TaxonomicCluster|DevDoc-MGAnnotate#taxonomicCluster]]
+     - [[Novelty|DevDoc-MGAnnotate#novelty]]
 
 ##[[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
   Simulation of metagenomes
