@@ -10,5 +10,5 @@
 	- [[File Formats|File-Formats]]
 
 * [[Developer Documentation|Developer-Documentation]]
-	- [[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
-	- [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
+	- [[GenomeAnnotation|Developer-Documentation#genomeannotation]]  
+	- [[MetagenomeSimulation|Developer-Documentation#metagenomesimulation]]  
