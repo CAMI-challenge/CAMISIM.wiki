@@ -40,7 +40,7 @@
      - fastastreamer.py  
      - anonymizer.py  
 
-##General  
+##generic modules  
    Python modules that make life more easy.
    - Archive  
      Reading and writing compressed files.
