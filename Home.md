@@ -4,8 +4,8 @@ This repository contains all the individual steps to simulate metagenomic shotgu
 
 ##Documentation 
 [[Design documentation|Design-documentation]]  
+[[Developer Documentation|Developer-Documentation]]  
 [[User manual|user-manual]]  
-[[File Formats|File-Formats]]  
 
 ##Dependancies
 [[Software and hardware dependancies|Dependancies]]
