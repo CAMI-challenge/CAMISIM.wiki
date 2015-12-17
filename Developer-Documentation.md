@@ -1,4 +1,4 @@
-* [[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
+##[[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
    Annotation of genomes
 
    - [[MGExtract|DevDoc-MGExtract]]  
@@ -10,7 +10,7 @@
    - [[MGAnnotate|DevDoc-MGAnnotate]]  
      Annotation of SSU based on a clustering.
 
-* [[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
+##[[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
   Simulation of metagenomes
 
    - [[CommunityDesign|DevDoc-CommunityDesign]]  
@@ -40,7 +40,7 @@
      - fastastreamer.py  
      - anonymizer.py  
 
-* General  
+##General  
    Python modules that make life more easy.
    - Archive  
      Reading and writing compressed files.
