@@ -1,3 +1,5 @@
+List of Python Modules:
+
 ##[[GenomeAnnotation|DevDoc-GenomeAnnotation]]  
    Annotation of genomes
 
@@ -9,6 +11,9 @@
 
    - [[MGAnnotate|DevDoc-MGAnnotate]]  
      Annotation of SSU based on a clustering.
+     - MothurCluster
+     - TaxonomicCluster
+     - Novelty
 
 ##[[MetagenomeSimulation|DevDoc-MetagenomeSimulation]]  
   Simulation of metagenomes
