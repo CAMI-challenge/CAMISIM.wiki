@@ -12,3 +12,5 @@
 * [[Developer Documentation|Developer-Documentation]]
 	- [[GenomeAnnotation|Developer-Documentation#genomeannotation]]  
 	- [[MetagenomeSimulation|Developer-Documentation#metagenomesimulation]]  
+	- [[Generic Modules|Developer-Documentation#generic-modules]]  
+
