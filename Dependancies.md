@@ -9,14 +9,18 @@ The following software is required for the simulation pipeline to run:
 
 Python is the programming language most scripts were written in.
 
-####[Biopython](http://biopython.org/wiki/Main_Page)
+#####[Biopython](http://biopython.org/wiki/Main_Page)
 
 Python package used in the Pipeline for reading/writing sequence files.
 
-####[NumPy](http://www.numpy.org/)
+#####[NumPy](http://www.numpy.org/)
 
 Python package offering methods for scientific computing.
+
+#####[Matplotlib](http://matplotlib.org/)
   
+Python package offering methods for plotting graphs.
+
 #####Genome annotation:
 ####[Hmmer3](http://hmmer.janelia.org/) or [RNAmmer 1.2](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)
 
