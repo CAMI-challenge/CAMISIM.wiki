@@ -9,3 +9,8 @@
 Format: \<genome_id\> \t \<sequence_name\> \t \<unique_sequence_name\> \n
 * Clean genomes files in output folder.
 * Dictionary genome_id to file path mapping is overwritten with the new file paths.
+
+##Notes
+* Genome file format is assumed to be fasta.
+* Sequence descriptions are removed.
+* Renamed sequenced keep their original name but with an index added.
