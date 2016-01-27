@@ -36,7 +36,7 @@ List of Python Modules:
    - [[ReadSimulationWrapper|DevDoc-ReadSimulationWrapper]]  
      Wrapper for ART_Illumina read simulator.
 
-   - [[GoldSdandardAssembly|DevDoc-GoldSdandardAssembly]]  
+   - [[GoldStandardAssembly|DevDoc-GoldStandardAssembly]]  
      Combine simulated reads to contigs.
      - bamToGold.pl  
 
