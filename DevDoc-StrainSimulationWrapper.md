@@ -1,11 +1,11 @@
 Generates additional substrain-level diversity around a genome.
 #Class GenomeOrganizer
 Calculates how many strains of genomes are to be made.
-#Input
+##Input
 * Maximum number of genomes, real genomes + simulated ones.
 * Number of real genomes
 
-#Output
+##Output
 * List of strain amounts that in sum equals 'Maximum number of genomes'
 
 #Class StrainSimulationWrapper
