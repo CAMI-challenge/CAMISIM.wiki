@@ -1,3 +1,4 @@
+Selects strains for the metagenome using given metadata of genomes.
 ##Input
 * Metadata with available strains
   - genome id
