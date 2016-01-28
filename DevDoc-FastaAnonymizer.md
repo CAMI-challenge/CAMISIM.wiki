@@ -25,7 +25,7 @@ This is done so shuffling works for groups of multiple lines.
 * Stream of sequences
 
 #Module FastaAnonymizer
-A wrapper for the streaming with FastaStreamer, shuffling with 'shuf' (unix) and the anonymization with Anonymizer, of sequences.
+A wrapper for the streaming with [[FastaStreamer|DevDoc-FastaAnonymizer#module-fastastreamer]], shuffling with ['shuf' (unix)](http://linux.die.net/man/1/shuf) and the anonymization with [[Anonymizer|DevDoc-FastaAnonymizer#module-anonymizer]], of sequences.
 
 ##Input
 * Fasta File path, or directory
