@@ -1,22 +1,32 @@
-#MothurCluster
-Modul for reading cluster file from Mothur.
+#Module MGAnnotate 
+For the annotation of marker genes.
 
-#TaxonomicCluster
-Module for taxonomic classification using cluster.
+##Class MothurCluster
+Reading [cluster file](http://www.mothur.org/wiki/Cluster) from Mothur.
 
-#Novelty
-Module for Novelty categorization.
+##Class TaxonomicCluster
+Taxonomic classification using cluster.
 
-#Input
-##NCBI taxonomy
-##Nucmer
+##Class Novelty
+For Novelty categorization.
 
-##Genomes
-###Query
-###Reference
-###Internal ID map
-##Clustered Marker genes
-Clustering using format of Mothur
+##Input
+* NCBI taxonomy  
+  Mysql database dump from the NCBI website.
 
-#Output
-##Meta data table
+* Nucmer  
+  From [MUMmer](http://mummer.sourceforge.net/), a genome alignment tool.
+
+* Genomes
+  - Query  
+    File with the location of genomes
+  - Reference  
+    File with the location of genomes
+  - Internal ID map
+    File with the internal ids of query genomes, reference genomes and silva references.  
+    It contains the taxonomic classification of the references.
+* Clustered Marker genes  
+  Clustering file using [format of Mothur](http://www.mothur.org/wiki/Cluster).
+
+##Output
+* Meta data table with annotated query genomes.
