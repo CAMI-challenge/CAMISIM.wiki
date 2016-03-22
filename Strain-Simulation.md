@@ -8,7 +8,7 @@ In a rare case that more than a 9 is drawn, it will be lowered to 9.
 This way a total number of strains can be 10, the original strain included.
 
 ##Simulation of artificial strains
-To generate artificial strains the tool [sgEvolver](http://darlinglab.org/) developed by Aaron Daring is used.
+To generate artificial strains the tool [sgEvolver](http://darlinglab.org/) developed by Aaron Darling is used.
 For any given strain, artificial strains are simulated based on a distance tree in newick format.
 The file given in the _strain_simulation_template_ option of the [[configuration file|Configuration-File-Options]]. The number of leaves determine the number of strains simulated. The distance to the root determines how strongly a artificial strain will be evolved. The default template simulates 40 artificial strains for each given strain.  
 A [gff](https://en.wikipedia.org/wiki/General_feature_format) formatted file with annotated genes is required so genes regions can be handled different from other regions.
