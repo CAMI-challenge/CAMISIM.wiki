@@ -4,7 +4,7 @@ Part of the meta data of genomes must be the novelty category and [OTU](https://
 ##Novelty Category
 The novelty category should be groups based on how close they are related to known strains in reference databases.
 An equal amount of strains is drawn from each category. In case
-If an category has insufficient strains to draw from, more are drawn from the remaining categories.
+a category has insufficient strains to draw from, more are drawn from the remaining categories.
 
 ##[OTU](https://en.wikipedia.org/wiki/Operational_taxonomic_unit)
 Closely related strains are grouped into [OTU](https://en.wikipedia.org/wiki/Operational_taxonomic_unit).
