@@ -1,4 +1,4 @@
-If more genomes are requested that are available, artificial strains that will be generated.
+If more genomes are requested that are available, artificial strains that will be generated using [sgEvolver](http://darlinglab.org/).
 In the [[configuration file|Configuration-File-Options]] every community has the options _genomes_total_ and _genomes_real_. The difference of both is the number of artificial strains that will be generated.
 
 ##Example of drawn amounts
