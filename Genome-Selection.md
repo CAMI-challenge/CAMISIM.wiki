@@ -1,4 +1,4 @@
-The strain selection tries to maximize variation by various methods.
+When genomes are selected, various methods are used to maximize variation.
 Part of the meta data of genomes must be the novelty category and [OTU](https://en.wikipedia.org/wiki/Operational_taxonomic_unit).
 
 ##Novelty Category
