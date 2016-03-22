@@ -55,7 +55,7 @@ Also, artificial strains are generated if required.
 In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.  
 For this [sgEvolver](http://darlinglab.org/) by [Aaron Darling](http://darlinglab.org/) is used.
 
-####[[Selection of Genomes|Genome Selection]]
+####[[Selection of genomes|Genome Selection]]
 After it is known how many genomes are required, genomes are selected.
 
 ####[[Distribution of genomes|Distribution of genomes]]
