@@ -12,7 +12,7 @@ There are four possible options for **mode**:
 'differential', 'replicates', 'timeseries_normal', 'timeseries_lognormal'  
 
 ####Differential:
-The distribution for each sample is independently drawn from a log normal distribution.
+With a mean and a standard deviation given, a distribution for each sample is independently drawn from a log normal distribution.
 
 ####Replicates:
 Using the values of the initial log normal distribution as basis, each consecutive sample will have a gauss distribution added to this initial distribution.
@@ -22,7 +22,7 @@ The initial samples distribution is drawn from a log normal distribution.
 Using the distribution of the previous sample, a gauss distribution is added to each consecutive sample.
 
 ####Timeseries lognormal:
-The initial samples distribution is drawn from a log normal distribution.
+With a mean and a standard deviation given, initial samples distribution is drawn from a log normal distribution.
 Using the distribution of the previous sample, a log normal distribution is added and the sum divided by 2 for each consecutive sample.
 The division by two is done to archive a smoother transition from one sample to another.
 
