@@ -15,8 +15,8 @@ Also, the annotation is resource intensive and should be done only once, while t
 * [[Metagenome simulation|Design-documentation#metagenome-simulation]]
 	5. [[Community Design|Design-documentation#community-design]]
 		- [[Strain-Simulation|Design-documentation#strain-simulation]]
-		- [[Selection of strains|Design-documentation#selection-of-strains]]
-		- [[Strain distribution|Design-documentation#distribution-of-strains]]
+		- [[Selection of genomes|Design-documentation#selection-of-genomes]]
+		- [[Genome distribution|Design-documentation#distribution-of-genome]]
 		- [[Taxonomic Profile|Design-documentation#taxonomic-profile]]
 	6. [[Read simulation|Design-documentation#read-simulation]]
 	7. [[Assembly to contigs|Design-documentation#assembly-to-contigs-gold-standard-assembly]]
@@ -48,18 +48,18 @@ Since fully known genomes are hard to come by, not only '[GATC](https://en.wikip
 
 ###Community Design
 To design a community for all samples, abundances are drawn based on a chosen distribution.
-Strains are selected with the goal of diversity.
+Genomes are selected with the goal of diversity.
 Also, artificial strains are generated if required.
 
 ####[[Strain-Simulation|Strain-Simulation]]
 In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.  
 For this [sgEvolver](http://darlinglab.org/) by [Aaron Darling](http://darlinglab.org/) is used.
 
-####[[Selection of strains|Strain Selection]]
-After it is known how many strains are required, strains are selected.
+####[[Selection of Genomes|Genome Selection]]
+After it is known how many genomes are required, genomes are selected.
 
-####[[Distribution of strains|Distribution of strains]]
-For every strain, including artificial strains, abundances are drawn for every sample.
+####[[Distribution of genomes|Distribution of genomes]]
+For every genome, including artificial strains, abundances are drawn for every sample.
 
 ####Taxonomic Profile
 Based on the abundances, files with the [taxonomic profile](https://github.com/bioboxes/rfc/blob/60263f34c57bc4137deeceec4c68a7f9f810f6a5/data-format/profiling.mkd) are made.
@@ -73,7 +73,7 @@ A file with a list of all changed sequence names is created and also placed into
 ###[[Read simulation|Read simulation]]
 Currently only [ART Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) is fully implemented.
 It creates simulated (pair end) reads based on error profiles and also [sam](https://samtools.github.io/hts-specs/SAMv1.pdf) files.  
-The [pIRS](https://code.google.com/p/pirs/) read simulator still requires manual steps and is not fully implemented. [pIRS](https://code.google.com/p/pirs/) requires a configuration file generated dynamically for each strain.
+The [pIRS](https://code.google.com/p/pirs/) read simulator still requires manual steps and is not fully implemented. [pIRS](https://code.google.com/p/pirs/) requires a configuration file generated dynamically for each genome.
 [PBSIM](https://code.google.com/p/pbsim/) generates maf files that need to be converted, in combination with the sequence files, to [sam](http://genome.sph.umich.edu/wiki/SAM) files. Those are created by a script afterwards.
 
 ###Assembly to contigs (Gold standard assembly)
