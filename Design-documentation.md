@@ -52,7 +52,8 @@ Strains are selected with the goal of diversity.
 Also, artificial strains are generated if required.
 
 ####[[Strain-Simulation|Strain-Simulation]]
-In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.
+In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.  
+For this [sgEvolver](http://darlinglab.org/) by [Aaron Darling](http://darlinglab.org/) is used.
 
 ####[[Selection of strains|Strain Selection]]
 After it is known how many strains are required, strains are selected.
