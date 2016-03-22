@@ -1,4 +1,4 @@
-The distribution will reflect the relative amount of genomes a strain will have in a sample.
+The distribution will reflect the relative amount genomes will have in a sample.
 A log normal distribution is always used to drawn genome abundances for the first sample.
 The [[configuration file|Configuration-File-Options]] of the pipeline has five options that influence the distribution.
 **log_mu** is the mean used for a log normal distribution.
@@ -27,7 +27,7 @@ Using the distribution of the previous sample, a log normal distribution is adde
 The division by two is done to archive a smoother transition from one sample to another.
 
 ##Extinction
-Since the initial values are drawn from log normal, there are many strains with a low abundance.
-There is a chance, if a gauss distribution is added, that a strain will have a negative abundance.
-This would mean many strains die off over time and the last sample in a time series using gauss to have far fewer strains.
+Since the initial values are drawn from log normal, there are many genomes with a low abundance.
+There is a chance, if a gauss distribution is added, that a genome will have a negative abundance.
+This would mean many genomes die off over time and the last sample in a time series using gauss to have far fewer genomes.
 This is why extinction is prevented by setting it to a low number close to zero if a abundance turns negative.
