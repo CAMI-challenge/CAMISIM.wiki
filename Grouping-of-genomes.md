@@ -4,7 +4,7 @@ This allows to set a specific genome abundance ratio.
 One possibility would be to split data into archaea and bacteria and have a one to one ratio.
 This would ensure that the total abundance of one group is identical to the other group.
 In the CAMI-challenge microorganisms were used as one group and circular elements as a second group.
-The ratio of 1 to 10 was used to reflect the fact that there are far more circular elements than genomes.
+The ratio of 1 to 15 was used to reflect the fact that there are far more circular elements than genomes.
 
 ###Abundances
 The abundances of all groups are drawn independently of each other from a distribution that can be set for each group individually.
