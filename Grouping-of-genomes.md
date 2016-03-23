@@ -20,4 +20,4 @@ For the CAMI-challenge circular elements were not classified based on their host
     32644	unidentified
     45202	unidentified plasmid
 
-Is a genome id given, circular elements can be identified with the information contained in the metadata file.
+By genome id circular elements can be identified with the information contained in the metadata file.
