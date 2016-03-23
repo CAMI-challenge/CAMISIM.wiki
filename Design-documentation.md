@@ -14,7 +14,8 @@ Also, the annotation is resource intensive and should be done only once, while t
 
 * [[Metagenome simulation|Design-documentation#metagenome-simulation]]
 	5. [[Community Design|Design-documentation#community-design]]
-		- [[Strain-Simulation|Design-documentation#strain-simulation]]
+		- [[Grouping of genomes|Design-documentation#grouping-of-genomes]]
+		- [[Strain Simulation|Design-documentation#strain-simulation]]
 		- [[Selection of genomes|Design-documentation#selection-of-genomes]]
 		- [[Genome distribution|Design-documentation#distribution-of-genome]]
 		- [[Taxonomic Profile|Design-documentation#taxonomic-profile]]
@@ -50,6 +51,9 @@ Since fully known genomes are hard to come by, not only '[GATC](https://en.wikip
 To design a community for all samples, abundances are drawn based on a chosen distribution.
 Genomes are selected with the goal of diversity.
 Also, artificial strains are generated if required.
+
+####[[Grouping of genomes|Grouping-of-genomes]]
+It is possible to split genomes into groups and handle those groups individually.
 
 ####[[Strain-Simulation|Strain-Simulation]]
 In case more genomes are wanted than are available, [[artificial strains|Strain-Simulation]] are generated to compensate.  
