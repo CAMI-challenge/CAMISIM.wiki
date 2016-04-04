@@ -7,7 +7,7 @@ Starting with a distance **classification_distance** given in the configuration 
 If a marker gene of a genome is in a cluster together with reference genes, a taxonomy that 90% of sequences agree with will be the predicted classification of a cluster and for all marker genes in it.  
 The 90% is arbitrary chosen. It is required because of taxonomic inconsistencies, else one wrongly classified reference can easily cause classifications of high ranks.
 
-##Novelty categorization
+##[[Novelty categorization|Genome-Selection#novelty-category]]
 Novelty categorization is based on the rank of the predicted taxonomic id. 
 In practice, a high rank (phylum, order, class) in a cluster of low genetic distance can be a strong indicator for taxonomic inconsistencies and must be checked manually.
 
