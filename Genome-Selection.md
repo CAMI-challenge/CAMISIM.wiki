@@ -1,4 +1,4 @@
-When genomes are selected, various methods are used to maximize variation.
+When genomes are selected, various methods are used to maximize diversity.
 Part of the meta data of genomes must be the novelty category and [OTU](https://en.wikipedia.org/wiki/Operational_taxonomic_unit).
 
 ##[[Novelty Category|Novelty Category]]
