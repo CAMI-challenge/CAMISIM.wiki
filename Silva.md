@@ -1,4 +1,4 @@
-[Sivla](http://www.arb-silva.de/) offers a high quality ribosomal RNA database.
+[Silva](http://www.arb-silva.de/) offers a high quality ribosomal RNA database.
 The genome annotation used an extraction, the N99 SILVA SSU 119 dataset of fully align sequences.
 While the database offers ncbi taxonomic identifiers ([EMBL](http://www.ebi.ac.uk/)), encountered taxonomic inconsistencies caused high level classifications.
 The genome annotation by clustering marker genes relies heavily on taxonomic consistency.
