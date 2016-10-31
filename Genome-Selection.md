@@ -14,5 +14,4 @@ Only if no other genomes are available is the maximum is exceeded.
 In such a case, genomes are drawn at random from the pool of previously excluded genomes.
 
 ##Strains
-There is so far no way to guaranty strains of the same species will be out together, unless both are in the same novelty category and the category has no excess amount of genomes.  
-The only way to make sure multiple strains of a species are available is to simulate [[artificial strains|Strain-Simulation]] using [sgEvolver](http://darlinglab.org/).
+To increase the chance of getting closely related, genomes within an OTU are drawn at random until a given OTU maximum is reached. Alternatively multiple strains of a species can be simulate [[artificial strains|Strain-Simulation]] using [sgEvolver](http://darlinglab.org/).
