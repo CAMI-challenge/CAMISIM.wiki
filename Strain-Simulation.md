@@ -2,7 +2,7 @@ If more genomes are requested than are available, artificial strains will be gen
 In the [[configuration file|Configuration-File-Options]] every community has the options _genomes_total_ and _genomes_real_. The difference of both is the number of artificial strains that will be generated.
 
 ##Amount of artificial strains
-The aim is to have up to 9 artificial strains of a genome, geometrically drawn (p=0.3).
+The aim is to have up to ~10 artificial strains of a genome, geometrically drawn (p=0.3).
 This is done for random genomes, until the given maximum number of genomes of a sample is reached.
 In a rare case that more than a 9 is drawn, it will be lowered to 9.  
 This way a total number of strains can be 10, the original strain included.
