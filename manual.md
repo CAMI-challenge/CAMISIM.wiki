@@ -1,3 +1,19 @@
+# Documentation
+
+* [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|manual]]
+	1. [[Reference data preparation|manual#step-1-reference-data-preparation]]
+	2. [[Finding and extracting marker genes|manual#step-2-finding-and-extracting-marker-genes]]
+	3. [[Alignment and clustering|manual#step-3-alignment-and-clustering]]
+	4. [[Annotation|manual#step-4-annotation]]
+
+* [[Metagenome simulation|manual#metagenome-simulation]]
+	1. [[Data preprocessing and validation|manual#step-1-data-preprocessing-and-validation]]
+	2. [[Community Design|manual#step-2-community-design]]
+		- [[Genome selection|manual#genome-selection]]
+		- [[Creating the community abundances|manual#creating-the-community-abundances]]
+	3. [[Metagenome sample simulation|manual#step-3-metagenome-sample-simulation]]
+	4. [[Creation of the gold standards and anonymization|manual#step-4-creation-of-the-gold-standards-and-anonymization]]
+
 #Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes
 For assignment of OTU membership and taxonomic novelty relative to sequenced genomes (novelty category) all genomes were analysed as described in the following. For the 310 genome sequences of isolates from culture collections, the already assigned taxonomic IDs were used. For 488 newly sequenced isolate genomes without taxonomic IDs assigned (all genomes isolated from the environment), taxonomic annotation was done using 16S marker genes, as described in the following.
 
@@ -23,21 +39,20 @@ in SILVA. This sequence belongs to the 'Xanthomonadales' order in the NCBI taxon
 
 Overall, the back mapping generated NCBI taxonomic IDs for the following ranks: superkingdom: 938, phylum: 20770, class: 22602, order: 28459, family: 82789, genus: 199909, species: 127507.  In total, 482974 IDs were assigned.
 
-* Preparing the reference sequence collection for mothur 6 analysis
-
+* Preparing the reference sequence collection for mothur 6 analysis  
 A distance matrix holding the distances between all pairs of reference sequences was created using the following mother commands:  
 
     'unique.seqs(fasta=<SILVA alignment file path>)'
 
-The 'unique.seqs' command generates a names file that maps identical sequences to a single sequence id.
+    The 'unique.seqs' command generates a names file that maps identical sequences to a single sequence id.
 
     'remove.seqs(fasta=current, name=current)'
 
-Then, 'remove.seqs' is used to remove duplicate sequences.
+    Then, 'remove.seqs' is used to remove duplicate sequences.
 
     'dist.seqs(cutoff=0.06, processors=<available processors>, calc=onegap, countends=F)' 
 
-Finally 'dist.seqs' calculates the distance between all reference sequences, so that at a later time, these distances do not have to be calculated all over again every time new genomes are submitted and annotated. The pairwise relative distances of all sequences to each other were only saved in the distance matrix for pairs of sequences with no more than 6% sequence divergence, to save space (parameter cutoff). Testing different values, we found that those being higher than 8% required substantially larger amounts of disk space, while for our benchmark data sets (comprising 1,000 sequenced genomes with marker genes found) and newly generated genome collection it was highly unlikely that any new marker gene sequence was less similar than that to a sequence of the reference collection. Keeping the distances between all sequences would require more than a terabyte of space uncompressed in the format used by mothur. Calculating the distances between the reference sequences took a little more than a week using ~50 cores. This process generated a mothur alignment file, a mothur name file, a mothur distances file and a mapping file that maps the sequence IDs to NCBI IDs.
+    Finally 'dist.seqs' calculates the distance between all reference sequences, so that at a later time, these distances do not have to be calculated all over again every time new genomes are submitted and annotated. The pairwise relative distances of all sequences to each other were only saved in the distance matrix for pairs of sequences with no more than 6% sequence divergence, to save space (parameter cutoff). Testing different values, we found that those being higher than 8% required substantially larger amounts of disk space, while for our benchmark data sets (comprising 1,000 sequenced genomes with marker genes found) and newly generated genome collection it was highly unlikely that any new marker gene sequence was less similar than that to a sequence of the reference collection. Keeping the distances between all sequences would require more than a terabyte of space uncompressed in the format used by mothur. Calculating the distances between the reference sequences took a little more than a week using ~50 cores. This process generated a mothur alignment file, a mothur name file, a mothur distances file and a mapping file that maps the sequence IDs to NCBI IDs.
 
 ##Step 2. Finding and extracting marker genes
 This is the first automated step in the taxonomic annotation pipeline (https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) which was applied to the newly sequenced microbial genomes.
@@ -49,15 +64,15 @@ The alignment of the identified marker genes to the SILVA reference sequences (s
 
 * Mothur Commands:  
 
-    'unique.seqs(fasta={fasta file path with unaligned marker genes})',
-    'align.seqs(candidate=current, template={aligned silva reference fasta file path}, align=gotoh, flip=t, processors=<processors>)',
-    'remove.seqs(accnos={filename}.unique.flip.accnos, fasta=current, name=current)',
-    'merge.files(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)',
-    'merge.files(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)',
-    'set.current(name={filename}.merged.names, column={local copy of silva reference distance file path})',
-    'dist.seqs(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)',
-    'set.current(column={local copy of silva reference distance file path})',
-    'cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)'
+    'unique.seqs(fasta={fasta file path with unaligned marker genes})'  
+    'align.seqs(candidate=current, template={aligned silva reference fasta file path}, align=gotoh, flip=t, processors=<processors>)'  
+    'remove.seqs(accnos={filename}.unique.flip.accnos, fasta=current, name=current)'  
+    'merge.files(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)'  
+    'merge.files(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)'  
+    'set.current(name={filename}.merged.names, column={local copy of silva reference distance file path})'  
+    'dist.seqs(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)'  
+    'set.current(column={local copy of silva reference distance file path})'  
+    'cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)'  
 
 The outputs of this procedure are clusters of 16S genes at multiple distances thresholds, up to the cutoff value. The precision parameter (set to 1000) specifies the distance steps that are considered, which meant that clusters were generated for every 0.001 increase in distance.
 
