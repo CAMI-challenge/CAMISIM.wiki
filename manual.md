@@ -23,7 +23,17 @@ For each genome sequence, extracted marker genes were aligned (step 2) versus a 
 This is a manual step. An alignment of marker genes is required and one as such is available from the ARB-SILVA database, which is a high quality ribosomal RNA database 4. As the focus is on bacteria and archaea, the data were reduced to small subunit (SSU, corresponding to 16S + 18S) only, the N99 SILVA SSU 119 dataset of fully aligned sequences. The N99 subset of the ARB-SILVA database includes representative sequences that are maximally 99% identical to others, which reduces the calculation burden for compute-intensive applications such as clustering. Furthermore, we reduced it to 16S genes of archaea and bacteria, excluding eukaryotic, artificial and unidentified sequences. This reduced the dataset from 534,968 sequences to 482,974 sequences. Of those, 18,797 are archaea and 464,177 bacteria.
 
 ###SILVA taxonomy to NCBI taxonomy mapping  
-The ARB-SILVA database offers its own taxonomic classification, along with NCBI taxonomic identifiers. Analysis of these found a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers were assigned to closely related sequences, in conflict with the SILVA taxonomic assignments. For that reason, we performed another mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in 5, where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned in SILVA and NCBI, respectively. Missing taxon IDs on otherwise consistent taxonomic paths are ignored. 
+The ARB-SILVA database offers its own taxonomic classification, along with NCBI taxonomic identifiers.
+Analysis of these found a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers were assigned to closely related sequences, in conflict with the SILVA taxonomic assignments.
+
+Taxonomic inconsistency example (EMBL classification):  
+
+    AYZX01115664 classified as "3555", a eukaryote, called Beta vulgaris subsp. vulgaris
+    DQ257424 classified as "124798", a bacterium called Microbacterium phyllosphaerae.
+
+The alignment of the SSU results in a 100% match, in that the DQ257424 is a perfect 1379 long subset of the 1505 long AYZX01115664 SSU. A conservative classification would end up being 'root'. The silva taxonomy classifies both DQ257424 and AYZX01115664 as Microbacterium, resolving the inconsistency.
+
+For that reason, we performed another mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in 5, where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned in SILVA and NCBI, respectively. Missing taxon IDs on otherwise consistent taxonomic paths are ignored. 
 
 For example, AB004755 is of the group Escherichia-Shigella in SILVA, specifically of the lineage
 
@@ -54,10 +64,16 @@ A distance matrix holding the distances between all pairs of reference sequences
 
     Finally 'dist.seqs' calculates the distance between all reference sequences, so that at a later time, these distances do not have to be calculated all over again every time new genomes are submitted and annotated. The pairwise relative distances of all sequences to each other were only saved in the distance matrix for pairs of sequences with no more than 6% sequence divergence, to save space (parameter cutoff). Testing different values, we found that those being higher than 8% required substantially larger amounts of disk space, while for our benchmark data sets (comprising 1,000 sequenced genomes with marker genes found) and newly generated genome collection it was highly unlikely that any new marker gene sequence was less similar than that to a sequence of the reference collection. Keeping the distances between all sequences would require more than a terabyte of space uncompressed in the format used by mothur. Calculating the distances between the reference sequences took a little more than a week using ~50 cores. This process generated a mothur alignment file, a mothur name file, a mothur distances file and a mapping file that maps the sequence IDs to NCBI IDs.
 
+Recommended processing:  
+Sequence names should be replaced with short unique ids before using mothur. Replacing the names drastically reduced the memory and hard drive space requirement.  
+
 ##Step 2. Finding and extracting marker genes
 This is the first automated step in the taxonomic annotation pipeline (https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) which was applied to the newly sequenced microbial genomes.
 Marker genes were detected in the input genome sequences using HMMER (www.hmmer.org) and extracted based on the found locations within a genome.
 Here, 'RNAmmer 1.2' (www.cbs.dtu.dk/services/RNAmmer) using HMMER2.0 7,8 with 16S profiles from 2006 was used, which we found to be more sensitive than using HMMER 3.0 9 10 11 with a reference collection from 2010. A minimum sequence length for further analysis of identified 16S sequences was set to 900 base pairs. Any sequence shorter than this was discarded, as highly conserved regions within a marker gene can get very high alignment scores, even for very distant relatives. The output of this step is a single FASTA formatted file containing all marker gene sequences. 
+
+Practical advice:  
+While it is possible to search for marker genes in reference genomes and use these for classification, too. It is likely unnecessary and substantially increases calculation time (alignment/clustering). The silva reference database is likely to already contain the majority of marker genes.
 
 ##Step 3. Alignment and clustering 
 The alignment of the identified marker genes to the SILVA reference sequences (step 1.) was performed with mothur. Distances were calculated from global pairwise alignments generated with the parameter 'gotoh', and the onegap penalty for indel gaps, not counting ends. Mothur was then used to update the existing distance matrix with the values for the identified marker genes, as outlined above. The cutoff was the same as in step 1, which in our case is 0.06. Based on the genetic distance obtained for all marker genes, including the reference genes, an agglomerative clustering using the furthest neighbor algorithm was performed using 0.06 as cut-off for cluster determination.
@@ -74,13 +90,24 @@ The alignment of the identified marker genes to the SILVA reference sequences (s
     'set.current(column={local copy of silva reference distance file path})'  
     'cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)'  
 
+The 'merge.files' command is used twice on purpose.
+The 'remove.seqs' might or might not execute which cannot be predicted.
+This will influence the file path of the names file.
+If 'remove.seqs' is not executed, then the second merge will fail but will continue as intended.
+All files are copied to local before run, 
+not only because some are overwritten, but also giving file paths not in the local directory sometimes cause bugs.
+
+The 'method' can be 'average', 'furthest' and 'nearest'. The 'average' algorithm seems to only work with a cutoff of 1.0, which is why the 'furthest' method is used as default.
+
 The outputs of this procedure are clusters of 16S genes at multiple distances thresholds, up to the cutoff value. The precision parameter (set to 1000) specifies the distance steps that are considered, which meant that clusters were generated for every 0.001 increase in distance.
 
 ##Step 4. Annotation
 Based on the clustering of marker genes, input genomes were then taxonomically classified, organized in OTUs and placed in novelty categories as follows: 
 
 * Taxonomic classification  
-Genomes were taxonomically classified based on the clusters they were placed in based on their 16S gene. As clusters are available for multiple distances, the classification is performed using the first cluster distance setting in which the cluster allows an informative assignment, defined as following: Starting from a minimum distance of 0.02, a given cluster is inspected for the taxonomic labels of the included reference gene sequences. Then, the lowest ranking taxon on the respective taxon paths on which at least 90% of cluster reference sequences agree on, is assigned. If, for a given threshold and cluster, there is less agreement even at the rank of domain, the cluster at the next distance threshold is inspected, until a taxon assignment has been made.  
+Genomes were taxonomically classified based on the clusters they were placed in based on their 16S gene.
+As clusters are available for multiple distances, the classification is performed using the first cluster distance setting in which the cluster allows an informative assignment, defined as following: 
+Starting from a minimum distance of 0.02, a given cluster is inspected for the taxonomic labels of the included reference gene sequences. Then, the lowest ranking taxon on the respective taxon paths on which at least 90% of cluster reference sequences agree on, is assigned. If, for a given threshold and cluster, there is less agreement even at the rank of domain, the cluster at the next distance threshold is inspected, until a taxon assignment has been made.  
 
 * Novelty category  
 A novelty category reflects how closely a query genome is related to sequenced entire genomes in a reference database (as opposed to the depth of the taxonomic classification assigned). To this end, for every one of the newly sequenced genomes that were used for generation of the challenge data sets, we tested how many sequenced genomes were available in the assigned taxon from a reference collection of 14,957 draft and complete genomes that we compiled from NCBI RefSeq (microbial part), NCBI whole bacterial genomes, NCBI draft bacterial genomes and NCBI Human Microbiome Project. The search was started from the taxon assignment at the lowest assigned rank, e.g. the species rank, and by successively moving up the taxonomic path, e.g. to the ranks of genus, family, order, class, phylum and domain, respectively, in case no reference genome was found. If a genome was found, the novelty category assignment was to “new” rank visited below. For example, if a genome was classified on species level and a whole genome in the reference of the same species exists, the novelty was declared as 'new_strain'. If no reference genome of the same species was found, but there was a reference genome of a different species of the same genus, the novelty category will be 'new_species' and so on. 
