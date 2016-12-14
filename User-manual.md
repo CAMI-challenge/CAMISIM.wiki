@@ -30,13 +30,13 @@ All files will be placed in the specified [[output folder|Configuration-File-Opt
 INSTALLATION FROM SOURCE:
 =========================
 
-Download the MetagenomeSimulationPipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependancies|Dependancies]] are fullfiled.
+Download the MetagenomeSimulationPipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfiled.
 The MetagenomeSimulationPipeline can be downloaded using git:
 
     git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
 
 Or downloaded directly from [github](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline)
-The pipeline requires the availability of several [[tools|Dependancies#software]], which can be found following the links [[here|Dependancies#software]].
+The pipeline requires the availability of several [[tools|Dependencies#software]], which can be found following the links [[here|Dependencies#software]].
 Please make sure that the software is of the required version. Outdated software can easily be the cause of unneeded frustration. In the required [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
 
 --------------------------------------------------------------------------------
