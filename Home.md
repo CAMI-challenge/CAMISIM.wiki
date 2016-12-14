@@ -7,7 +7,7 @@ With this Metagenome-Simulation Pipeline you can create a simulated metagenome d
 	- [[Installation from source|User-manual#installation-from-source]]
 	- [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|User-manual#taxonomic-annotation-otu-inference-and-novelty-category-assignment-for-bacterial-and-archaeal-genomes]]
 	- [[Metagenome simulation|User-manual#metagenome-simulation]]
-	- [[ACKNOWLEDGEMENTS/CONTACT|User-manual#acknowledgementscontact]]
+	- [[Acknowledgements/Contact|User-manual#acknowledgementscontact]]
 
 * [[Software and hardware dependencies|Dependencies]]
 * [[Command line Arguments|Command-line-Arguments]]
