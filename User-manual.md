@@ -77,19 +77,19 @@ Basic Concept:
 
 The Pipeline connects several steps:  
 
-* [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|manual]]
-	1. [[Reference data preparation|manual#step-1-reference-data-preparation]]
-	2. [[Finding and extracting marker genes|manual#step-2-finding-and-extracting-marker-genes]]
-	3. [[Alignment and clustering|manual#step-3-alignment-and-clustering]]
-	4. [[Annotation|manual#step-4-annotation]]
+* [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|User-manual#taxonomic-annotation-otu-inference-and-novelty-category-assignment-for-bacterial-and-archaeal-genomes]]
+	1. [[Reference data preparation|User-manual#step-1-reference-data-preparation]]
+	2. [[Finding and extracting marker genes|User-manual#step-2-finding-and-extracting-marker-genes]]
+	3. [[Alignment and clustering|User-manual#step-3-alignment-and-clustering]]
+	4. [[Annotation|User-manual#step-4-annotation]]
 
-* [[Metagenome simulation|manual#metagenome-simulation]]
-	1. [[Data preprocessing and validation|manual#step-1-data-preprocessing-and-validation]]
-	2. [[Community Design|manual#step-2-community-design]]
-		- [[Genome selection|manual#genome-selection]]
-		- [[Creating the community abundances|manual#creating-the-community-abundances]]
-	3. [[Metagenome sample simulation|manual#step-3-metagenome-sample-simulation]]
-	4. [[Creation of the gold standards and anonymization|manual#step-4-creation-of-the-gold-standards-and-anonymization]]
+* [[Metagenome simulation|User-manual#metagenome-simulation]]
+	1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]
+	2. [[Community Design|User-manual#step-2-community-design]]
+		- [[Genome selection|User-manual#genome-selection]]
+		- [[Creating the community abundances|User-manual#creating-the-community-abundances]]
+	3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]
+	4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]]
 
 #Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes
 For assignment of OTU membership and taxonomic novelty relative to sequenced genomes (novelty category) all genomes are analysed as described in the following.
