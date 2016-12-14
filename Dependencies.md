@@ -37,9 +37,10 @@ Schloss, P.D., et al., Introducing mothur: Open-source, platform-independent, co
 A genome alignment software
   
 #####Metagenome simulation:
-####[Perl 5](https://www.perl.org/)
+####[Perl 5](https://www.perl.org/) and the library XML::Simple
 
 Perl 5 is a programming language, used in the script that generates a perfect assembly from bam files.
+The perl library XML::Simple can be installed from the unix package 'libxml-simple-perl'
 
 ####[ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
 
