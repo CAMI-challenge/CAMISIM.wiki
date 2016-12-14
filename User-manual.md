@@ -23,7 +23,9 @@ This software can generate four types of simulated metagenome samples:
 OUTPUT:
 ======
 
-All files will be placed in the specified [[output folder|Configuration-File-Options]] and are described [[here|File-Formats#output-1]].
+The 'genomeannotation.py' script produces taxonomically annotated genomes that are placed into novelty categories.
+Fasta formated paired reads files, idealized contig files as simulated metagenome and Bam files to enable reproduction, are produced by the 'metagenomesimulation.py' script.
+All files are described [[here|File-Formats#output-1]].
 
 --------------------------------------------------------------------------------
 
