@@ -1,4 +1,3 @@
-* [[Contents|User-manual#contents]]  
 * [[Introduction|User-manual#introduction]]  
 * [[Installation|User-manual#installation]]  
 	* [[Dependencies|User-manual#dependencies]]
