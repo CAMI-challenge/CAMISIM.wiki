@@ -1,6 +1,31 @@
 Contents
 ===========
 
+* [[Introduction|User-manual#introduction]]  
+* [[Intsallation|User-manual#installation]]  
+* [[Usage|User-manual#usage]]  
+* [[Overview|User-manual#overview]]  
+	* [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|User-manual#taxonomic-annotation-otu-inference-and-novelty-category-assignment-for-bacterial-and-archaeal-genomes]]
+		1. [[Reference data preparation|User-manual#step-1-reference-data-preparation]]  
+		2. [[Finding and extracting marker genes|User-manual#step-2-finding-and-extracting-marker-genes]]  
+		3. [[Alignment and clustering|User-manual#step-3-alignment-and-clustering]]  
+		4. [[Annotation|User-manual#step-4-annotation]]  
+	* [[Metagenome simulation|User-manual#metagenome-simulation]]  
+		1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]  
+		2. [[Community Design|User-manual#step-2-community-design]]  
+			- [[Genome selection|User-manual#genome-selection]]  
+			- [[Creating the community abundances|User-manual#creating-the-community-abundances]]  
+		3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]  
+		4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]]  
+* [[Command line Arguments|User-manual#command-line-arguments]]  
+* [[Configuration File Options|User-manual#configuration-file-options]]  
+	* [[Genome annotation|User-manual#genome-annotation]]  
+	* [[Metagenome Simulation|User-manual#metagenome-simulation-1]]  
+* [[File Formats|User-manual#file-formats]]  
+	* [[Genome annotation|User-manual#genome-annotation-1]]  
+	* [[Metagenome Simulation|User-manual#metagenome-simulation-2]]  
+* [[Acknowledgments/Contact|User-manual#acknowledgmentscontact]]
+
 Introduction
 ===========
 With this Metagenome-Simulation Pipeline you can create a simulated metagenome dataset out of a
