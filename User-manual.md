@@ -1,6 +1,8 @@
-﻿OVERVIEW:
+Contents
 ===========
 
+Introduction
+===========
 With this Metagenome-Simulation Pipeline you can create a simulated metagenome dataset out of a
 list with genomes. It uses 16S Marker gene comparison to classify these genomes
 and predict a novelty category to improve the generation of a simulated community. 
@@ -18,20 +20,17 @@ This software can generate four types of simulated metagenome samples:
   Uses a taxonomic profile sampled from a log-normal distribution.
 
 
---------------------------------------------------------------------------------
-
-OUTPUT:
-======
+###Output:
 
 The 'genomeannotation.py' script produces taxonomically annotated genomes that are placed into novelty categories.
 Fasta formated paired reads files, idealized contig files as simulated metagenome and Bam files to enable reproduction, are produced by the 'metagenomesimulation.py' script.
 All files are described [[here|File-Formats#output-1]].
 
---------------------------------------------------------------------------------
 
-INSTALLATION FROM SOURCE:
-=========================
 
+Installation:
+===========
+###From Source
 Download the MetagenomeSimulationPipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfiled.
 The MetagenomeSimulationPipeline can be downloaded using git:
 
@@ -41,39 +40,24 @@ Or downloaded directly from [github](https://github.com/CAMI-challenge/Metagenom
 The pipeline requires the availability of several [[tools|Dependencies#software]], which can be found following the links [[here|Dependencies#software]].
 Please make sure that a software is of the required version. Outdated software can cause errors. In the [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
 
+###As docker
 Alternatively a docker is available with everything installed as required:
 
     docker pull cami/emsep
 
 Or from the Docker Hub [repository](https://hub.docker.com/r/cami/emsep/).
 
---------------------------------------------------------------------------------
-
-PARAMETERS:
-==========
-
-The Pipeline is split into two parts. The annotation of genomes, and the simulation of a metagenome.
-* metagenomesimulation.py
-* genomeannotation.py
-
-Both require an extensive [[configuration file|Configuration-File-Options]] as first argument. The files are described [[here|Configuration-File-Options]].
-All [[command line arguments|Command-line-Arguments]] are described [[here|Command-line-Arguments]].
-
---------------------------------------------------------------------------------
-
 
 USAGE:
-======
+===========
 
     >> python genomeannotation.py configuration/gneome_annotation
 
     >> python metagenomesimulation.py configuration/metagenome_simulation
  
 
---------------------------------------------------------------------------------
-
-Basic Concept:
-======
+Overview
+===========
 
 The Pipeline connects several steps:  
 
@@ -282,21 +266,58 @@ Sequences are then broken into gold standard contig sequences at zero coverage s
 The contig sequences are then labeled with a unique dataset and sample identifying prefix and an increasing index as suffix. 
 In the last step, sequences of the simulated data sets are shuffled using the unix command 'shuf' and anonymized, thus creating the challenge data sets. 
 
-<!--
---------------------------------------------------------------------------------
+File Formats
+===========
 
+Command line Arguments
+===========
+The Pipeline is split into two parts. The annotation of genomes, and the simulation of a metagenome.
+* metagenomesimulation.py
+* genomeannotation.py
+
+Both require an extensive [[configuration file|User-manual#Configuration-File-Options]].
+The first argument must be a path to such a [[file|User-manual#Configuration-File-Options]].
+All other arguments are optional but some can be used to overwrite some of the configuration file options.
+
+###required:
+    config_file           path to the configuration file
+
+###optional arguments:  
+    -h, --help            show this help message and exit  
+    -v, --version         show program's version number and exit  
+    -verbose, --verbose   display more information  
+    -debug, --debug_mode  more information,
+                          temporary data will not be deleted  
+    -log LOGFILE, --logfile LOGFILE  
+                          output will also be written to this log file  
+
+###optional config arguments:  
+    -seed SEED            seed for random number generators  
+    -s {0,1,2}, --phase {0,1,2}  
+                          available options: 0,1,2
+                          0 -> Full run,  
+                          1 -> Only Comunity creation,  
+                          2 -> Only Readsimulator  
+    -id DATA_SET_ID, --data_set_id DATA_SET_ID  
+                          id of the dataset,
+                          part of prefix of read/contig sequence ids  
+    -p MAX_PROCESSORS, --max_processors MAX_PROCESSORS  
+                          maximum number of processors available  
+
+
+Configuration File Options
+===========
+
+<!--
 TIPS:
 =====
 
 not yet
 
---------------------------------------------------------------------------------
 -->
 
 
---------------------------------------------------------------------------------
-
-ACKNOWLEDGEMENTS/CONTACT
+Acknowledgments/Contact
 ========================
 
 We acknowledge the work done by the contributors and author(s) of the 
