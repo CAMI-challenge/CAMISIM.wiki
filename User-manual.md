@@ -45,7 +45,7 @@ Alternatively a docker is available with everything installed as required:
 
     docker pull cami/emsep
 
-Or from the [repository](https://hub.docker.com/r/cami/emsep/).
+Or from the Docker Hub [repository](https://hub.docker.com/r/cami/emsep/).
 
 --------------------------------------------------------------------------------
 
