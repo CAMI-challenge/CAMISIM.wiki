@@ -1,4 +1,4 @@
-With the emSEP metagenome simulation pipeline you can create a simulated metagenome dataset from bacterial and archaeal genomes and including viral and plasmid data sets.
+With the emSEP metagenome simulation pipeline you can create different kinds of metagenome datasets (single sample, differential abundance, time series) from bacterial and archaeal genomes, including viral and plasmid data sets.
 
 ##[[User Manual|User-manual]]
 
