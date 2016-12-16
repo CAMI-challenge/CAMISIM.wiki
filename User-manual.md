@@ -57,17 +57,17 @@ All files are described [[here|User-manual#File-Formats]].
 Installation:
 ===========
 ###From Source
-Download the MetagenomeSimulationPipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfiled.
-The MetagenomeSimulationPipeline can be downloaded using git:
+Download the emSEP metagenome simulation pipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfilled.
+The metagenome simulation pipeline can be downloaded using git:
 
     git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
 
 Or downloaded directly from [github](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline)
-The pipeline requires the availability of several [[tools|Dependencies#software]], which can be found following the links [[here|Dependencies#software]].
-Please make sure that a software is of the required version. Outdated software can cause errors. In the [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
+The pipeline requires several [[tools|Dependencies#software]], which can be found under following the links [[here|Dependencies#software]].
+Please make sure that a software is of the specified version, as outdated software can cause errors. In the [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
 
-###As docker
-Alternatively a docker is available with everything installed as required:
+###As a Docker container
+Alternatively a Docker container is available with everything installed that is required:
 
     docker pull cami/emsep
 
