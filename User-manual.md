@@ -277,40 +277,38 @@ mothur is then used to update the existing distance matrix with the values for t
 The cutoff is the same as in step 1, which is around 0.06. 
 Based on the genetic distance obtained for all marker genes, including the reference genes, an agglomerative clustering using the furthest neighbor algorithm ([12](#references)) is performed using 0.06 as cut-off for cluster determination.
 
-#### mothur Commands:  
-* unique.seqs(fasta={fasta file path with unaligned marker genes}) 
+#### mothur commands used internally:  
+* __unique.seqs__(fasta={fasta file path with unaligned marker genes}) 
 align.seqs(candidate=current, template={aligned silva reference fasta file path}, align=gotoh, flip=t, processors=<processors>)
-* remove.seqs(accnos={filename}.unique.flip.accnos, fasta=current, name=current)
-* merge.files(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)
-* merge.files(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)
-* set.current(name={filename}.merged.names, column={local copy of silva reference distance file path})  
-* dist.seqs(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)
-* set.current(column={local copy of silva reference distance file path})
-* cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)
+* __remove.seqs__(accnos={filename}.unique.flip.accnos, fasta=current, name=current)
+* __merge.files__(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)
+* __merge.files__(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)
+* __set.current__(name={filename}.merged.names, column={local copy of silva reference distance file path})  
+* __dist.seqs__(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)
+* __set.current__(column={local copy of silva reference distance file path})
+* __cluster.split__(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)
 
-The 'merge.files' command is used twice on purpose.
-The 'remove.seqs' might or might not execute which cannot be predicted.
-This will influence the file path of the names file.
-If 'remove.seqs' is not executed, then the second merge will fail but will continue as intended.
+The 'merge.files' command is used twice on purpose, since the 'remove.seqs' might or might not execute which cannot be predicted but will will influence the file path of the names file.
+If 'remove.seqs' is not executed, then the second merge will fail but commands will continue as intended.
 All files are copied to local before run, 
 not only because some are overwritten, but also giving file paths not in the local directory sometimes cause bugs.
 
-The 'method' can be 'average', 'furthest' and 'nearest'. The 'average' algorithm seems to only work with a cutoff of 1.0, which is why the 'furthest' method is used as default.
+The 'method' paramter can be 'average', 'furthest' and 'nearest'. The 'average' algorithm seems to only work with a cutoff value of 1.0, which is why the 'furthest' method is used as default.
 
 The outputs of this procedure are clusters of 16S genes at multiple distances thresholds, up to the cutoff value. 
 The precision parameter (set to 1000) specifies the distance steps that are considered, which meant that clusters are generated for every 0.001 increase in distance.
 
-##Step 4. Annotation
-Based on the clustering of marker genes, input genomes are then taxonomically classified, organized in OTUs and placed in novelty categories as follows: 
+## Step 4. Annotation
+Based on the clustering of marker genes, input genomes are then taxonomically classified, organized in OTUs and placed in novelty categories.
 
-* Taxonomic classification  
+### _Taxonomic classification_
 Genomes are taxonomically classified based on the clusters they are placed in based on their 16S gene.
 As clusters are available for multiple distances, the classification is performed using the first cluster distance setting in which the cluster allows an informative assignment, defined as following:  
-Starting from a minimum distance of 0.02, a given cluster is inspected for the taxonomic labels of the included reference gene sequences.
+Starting from a minimum distance of 0.02 (default parameter), a given cluster is inspected for the taxonomic labels of the included reference gene sequences.
 Then, the lowest ranking taxon on the respective taxon paths on which at least 90% of cluster reference sequences agree on, is assigned.
 If, for a given threshold and cluster, there is less agreement even at the rank of domain, the cluster at the next distance threshold is inspected, until a taxon assignment has been made.  
 
-* Novelty category  
+### _Novelty category_
 A novelty category reflects how closely a query genome is related to sequenced entire genomes in a reference database (as opposed to the depth of the taxonomic classification assigned). 
 To this end, for every one of the sequenced genomes that are used for generating a data sets, it is tested how many sequenced genomes are available in the assigned taxon from a reference collection of draft and complete genomes that can be compiled from NCBI RefSeq (microbial part), NCBI whole bacterial genomes, NCBI draft bacterial genomes and NCBI Human Microbiome Project.
 The search is started from the taxon assignment at the lowest assigned rank, e.g. the species rank, and by successively moving up the taxonomic path, e.g. to the ranks of genus, family, order, class, phylum and domain, respectively, in case no reference genome is found.
@@ -318,14 +316,14 @@ If a genome is found, the novelty category assignment is set to “new” rank v
 For example, if a genome is classified on species level and a whole genome in the reference of the same species exists, the novelty is declared as 'new_strain'.
 If no reference genome of the same species is found, but there is a reference genome of a different species of the same genus, the novelty category will be 'new_species' and so on. 
 
-* OTU inference  
+### _OTU inference_
 The OTU assigned to each marker gene is simply the clustered group at the distance threshold of 3%, which is later used in the metagenome sample simulation.
 
-* Output  
+### _Output_
 The output of the taxonomic classification pipeline is a metadata table mapping each genome to a numeric NCBI ID, a novelty category and an OTU membership. 
 
 * Quality control  
-Genome entries with multiple 16S marker gene assignments are later ignored.
+Genome entries with multiple 16S marker gene assignments are an indication that a genome is not pure but rather a combination of two or more genomes and are ignored in the further processing.
 
 #Metagenome simulation 
 Multiple kinds of simulated metagenome data sets can be created, 
