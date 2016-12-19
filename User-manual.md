@@ -250,7 +250,7 @@ generates a names file that maps identical sequences to a single sequence id;
 2. __remove.seqs__(fasta=current, name=current)  
 removes any duplicate sequence;
 
-3. __dist.seqs__(cutoff=0.06, processors=<available processors>, calc=onegap, countends=F)  
+3. __dist.seqs__(cutoff=0.06, processors=\<available processors\>, calc=onegap, countends=F)  
 calculates the distance between all reference sequences, so that later on they can be reused when  new genomes are submitted and annotated.
 It is recommended, that the pairwise relative distances of all sequences to each other is only saved in the distance matrix for pairs of sequences with no more than 6-8% sequence divergence, to save space (parameter cutoff).
 Testing different values, we found that those being higher than 8% required substantially larger amounts of disk space, while for our benchmark data sets (comprising 1,000 sequenced genomes with marker genes found) and newly generated genome collection it was highly unlikely that any new marker gene sequence was less similar than that to a sequence of the reference collection.
