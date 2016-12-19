@@ -191,7 +191,7 @@ This analysis is partly automated with codes available at https://github.com/CAM
 
 ## Step 1. Reference data preparation
 This is a manual step.
-An alignment of marker genes is required and one as such is available from the [ARB-SILVA](https://www.arb-silva.de/) database, which is a high quality ribosomal RNA database.
+An alignment of marker genes is required and one as such is available from the [ARB-SILVA](https://www.arb-silva.de/) database ([1](#references)), which is a high quality ribosomal RNA database.
 As the focus is on bacteria and archaea, we recommend the N99 SILVA small subunit (SSU) dataset of fully aligned sequences, and the removed all 18S rRNA sequences from it.
 The N99 subset of the ARB-SILVA database includes representative sequences that are maximally 99% identical to others, which reduces the calculation burden for compute-intensive applications such as clustering. 
 Furthermore, we recommend excluding eukaryotic, artificial and unidentified sequences.
@@ -214,7 +214,7 @@ A conservative classification would end up being 'root'. The silva taxonomy clas
 This is reasonable, since an archae/bacteria origin is suspected.
 This is an extreme case that is avoided by removing eukaryote sequences.
 
-For that reason, we recommend a mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in [2](#References), where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned by SILVA and NCBI, respectively. 
+For that reason, we recommend a mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in [2](#references), where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned by SILVA and NCBI, respectively. 
 The missing taxon IDs on otherwise consistent taxonomic paths were ignored. 
 
 For example, AB004755 is of the group Escherichia-Shigella in SILVA, specifically of the lineage
