@@ -20,4 +20,5 @@
 * [[File Formats|User-manual#file-formats]]  
 	* [[Genome annotation|User-manual#genome-annotation-1]]  
 	* [[Metagenome Simulation|User-manual#metagenome-simulation-2]]  
+* [[References|User-manual#references]]
 * [[Acknowledgments and Contact|User-manual#acknowledgmentscontact]]
