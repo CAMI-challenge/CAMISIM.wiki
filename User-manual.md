@@ -191,7 +191,7 @@ This analysis is partly automated with codes available at https://github.com/CAM
 
 ## Step 1. Reference data preparation
 This is a manual step.
-An alignment of marker genes is required and one as such is available from the [ARB-SILVA](https://www.arb-silva.de/) database ([1](#references)), which is a high quality ribosomal RNA database.
+An alignment of marker genes is required and one as such is available from the [ARB-SILVA](https://www.arb-silva.de/) database ([7](#references)), which is a high quality ribosomal RNA database.
 As the focus is on bacteria and archaea, we recommend the N99 SILVA small subunit (SSU) dataset of fully aligned sequences, and the removed all 18S rRNA sequences from it.
 The N99 subset of the ARB-SILVA database includes representative sequences that are maximally 99% identical to others, which reduces the calculation burden for compute-intensive applications such as clustering. 
 Furthermore, we recommend excluding eukaryotic, artificial and unidentified sequences.
@@ -241,7 +241,7 @@ In total, 482974 IDs are assigned.
 
 #### _Preparing the reference sequence collection for mothur 6 analysis_  
 
-mothur ([3](#references)) is an open-source, platform-independent, community-supported software for describing and comparing microbial communities.
+mothur ([9](#references)) is an open-source, platform-independent, community-supported software for describing and comparing microbial communities.
 A distance matrix holding the distances between all pairs of reference sequences is created using the following mothur commands:
 
 1. __unique.seqs__(fasta=\<SILVA alignment file path\>)  
@@ -265,29 +265,28 @@ Replacing the names drastically reduced the memory and hard drive space requirem
 ##Step 2. Finding and extracting marker genes
 This is the first automated step in the [taxonomic annotation pipeline](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) which is applied to newly sequenced microbial genomes.
 Marker genes are detected in the input genome sequences using [HMMER](www.hmmer.org) and extracted based on the found locations within a genome.
-'[RNAmmer 1.2](www.cbs.dtu.dk/services/RNAmmer)' using HMMER2.0 7,8 with 16S profiles from 2006 can be used, which we found to be more sensitive than using HMMER 3.0 9 10 11 with a reference collection from 2010.
-A minimum sequence length for further analysis of identified 16S sequences is set to 900 base pairs by default.
-Any sequence shorter than this is discarded, as highly conserved regions within a marker gene can get very high alignment scores, even for very distant relatives.
+'[RNAmmer 1.2](www.cbs.dtu.dk/services/RNAmmer)' using HMMER2.0 ([10,11](#references)) with 16S profiles from 2006 can be used, which we found to be more sensitive than using HMMER 3.0 ([9,10,11](#references)) with a reference collection from 2010.
+Both options can be set in the configurations.
+A minimum sequence length for further analyses of the identified 16S sequences was set to 900 base pairs, meaning that any shorter sequence was discarded, as highly conserved regions within a marker gene can get very high alignment scores, even for very distant relatives. 
 The output of this step is a single FASTA formatted file containing all marker gene sequences. 
 
-##Step 3. Alignment and clustering 
-The alignment of the identified marker genes to the SILVA reference sequences (step 1.) is performed with mothur.
-Distances are calculated from global pairwise alignments generated with the parameter 'gotoh', and the onegap penalty for indel gaps, not counting ends. 
-Mothur is then used to update the existing distance matrix with the values for the identified marker genes, as outlined above. 
+## Step 3. Alignment and clustering 
+The alignment of the identified marker genes to the SILVA reference sequences (step 1.) is performed with [mothur](http://www.mothur.org/).
+Distances are calculated from global pairwise alignments generated with the align-parameter 'gotoh', and the onegap penalty for indel gaps, not counting ends. 
+mothur is then used to update the existing distance matrix with the values for the identified marker genes, as outlined above. 
 The cutoff is the same as in step 1, which is around 0.06. 
-Based on the genetic distance obtained for all marker genes, including the reference genes, an agglomerative clustering using the furthest neighbor algorithm is performed using 0.06 as cut-off for cluster determination.
+Based on the genetic distance obtained for all marker genes, including the reference genes, an agglomerative clustering using the furthest neighbor algorithm ([12](#references)) is performed using 0.06 as cut-off for cluster determination.
 
-* Mothur Commands:  
-
-    'unique.seqs(fasta={fasta file path with unaligned marker genes})'  
-    'align.seqs(candidate=current, template={aligned silva reference fasta file path}, align=gotoh, flip=t, processors=<processors>)'  
-    'remove.seqs(accnos={filename}.unique.flip.accnos, fasta=current, name=current)'  
-    'merge.files(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)'  
-    'merge.files(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)'  
-    'set.current(name={filename}.merged.names, column={local copy of silva reference distance file path})'  
-    'dist.seqs(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)'  
-    'set.current(column={local copy of silva reference distance file path})'  
-    'cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)'  
+#### mothur Commands:  
+* unique.seqs(fasta={fasta file path with unaligned marker genes}) 
+align.seqs(candidate=current, template={aligned silva reference fasta file path}, align=gotoh, flip=t, processors=<processors>)
+* remove.seqs(accnos={filename}.unique.flip.accnos, fasta=current, name=current)
+* merge.files(input={filename}.names-<silva referene names file path>, output={filename}.merged.names)
+* merge.files(input={filename}.pick.names-<silva referene names file path>, output={filename}.merged.names)
+* set.current(name={filename}.merged.names, column={local copy of silva reference distance file path})  
+* dist.seqs(oldfasta={aligned silva reference fasta file path}, column=current, cutoff={cutoff}, processors={processors}, calc=onegap, countends=F)
+* set.current(column={local copy of silva reference distance file path})
+* cluster.split(cutoff={cutoff}, method={method}, precision={precision}, column={local copy of silva reference distance file path}, name={filename}.merged.names)
 
 The 'merge.files' command is used twice on purpose.
 The 'remove.seqs' might or might not execute which cannot be predicted.
@@ -941,9 +940,19 @@ not yet
 -->
 References
 =====
-1. Pruesse, E. et al. SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB. Nucleic Acids Res 35, 7188-7196, doi:10.1093/nar/gkm864 (2007).
-2. Mitra, S., Stark, M. & Huson, D. H. Analysis of 16S rRNA environmental sequences using MEGAN. BMC Genomics 12 Suppl 3, S17, doi:10.1186/1471-2164-12-S3-S17 (2011).
-
+3	Eddy, S. R. A new generation of homology search tools based on probabilistic inference. Genome Inform 23, 205-211 (2009).
+4	Finn, R. D., Clements, J. & Eddy, S. R. HMMER web server: interactive sequence similarity searching. Nucleic Acids Res 39, W29-37, doi:10.1093/nar/gkr367 (2011).
+5	Eddy, S. R. Accelerated Profile HMM Searches. PLoS Comput Biol 7, e1002195, doi:10.1371/journal.pcbi.1002195 (2011).
+6	Clark, K., Karsch-Mizrachi, I., Lipman, D. J., Ostell, J. & Sayers, E. W. GenBank. Nucleic Acids Res 44, D67-72, doi:10.1093/nar/gkv1276 (2016).
+7	Pruesse, E. et al. SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB. Nucleic Acids Res 35, 7188-7196, doi:10.1093/nar/gkm864 (2007).
+8	Mitra, S., Stark, M. & Huson, D. H. Analysis of 16S rRNA environmental sequences using MEGAN. BMC Genomics 12 Suppl 3, S17, doi:10.1186/1471-2164-12-S3-S17 (2011).
+9	Schloss, P. D. et al. Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Appl Environ Microbiol 75, 7537-7541, doi:10.1128/AEM.01541-09 (2009).
+10	Eddy, S. R. Profile hidden Markov models. Bioinformatics 14, 755-763 (1998).
+11	Lagesen, K. et al. RNAmmer: consistent and rapid annotation of ribosomal RNA genes. Nucleic Acids Res 35, 3100-3108, doi:10.1093/nar/gkm160 (2007).
+12	Duda, R. O., Hart, P. E. & Stork, D. G. Pattern Classification. Second edn,  680.
+13	Darling, A. C., Mau, B., Blattner, F. R. & Perna, N. T. Mauve: multiple alignment of conserved genomic sequence with rearrangements. Genome Res 14, 1394-1403, doi:10.1101/gr.2289704 (2004).
+14	Huang, W., Li, L., Myers, J. R. & Marth, G. T. ART: a next-generation sequencing read simulator. Bioinformatics 28, 593-594, doi:10.1093/bioinformatics/btr708 (2012).
+15	Li, H. et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics 25, 2078-2079, doi:10.1093/bioinformatics/btp352 (2009).
 Acknowledgments/Contact
 ========================
 
