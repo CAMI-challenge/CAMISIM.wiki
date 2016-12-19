@@ -939,19 +939,19 @@ not yet
 -->
 References
 =====
-3	Eddy, S. R. A new generation of homology search tools based on probabilistic inference. Genome Inform 23, 205-211 (2009).
-4	Finn, R. D., Clements, J. & Eddy, S. R. HMMER web server: interactive sequence similarity searching. Nucleic Acids Res 39, W29-37, doi:10.1093/nar/gkr367 (2011).
-5	Eddy, S. R. Accelerated Profile HMM Searches. PLoS Comput Biol 7, e1002195, doi:10.1371/journal.pcbi.1002195 (2011).
-6	Clark, K., Karsch-Mizrachi, I., Lipman, D. J., Ostell, J. & Sayers, E. W. GenBank. Nucleic Acids Res 44, D67-72, doi:10.1093/nar/gkv1276 (2016).
-7	Pruesse, E. et al. SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB. Nucleic Acids Res 35, 7188-7196, doi:10.1093/nar/gkm864 (2007).
-8	Mitra, S., Stark, M. & Huson, D. H. Analysis of 16S rRNA environmental sequences using MEGAN. BMC Genomics 12 Suppl 3, S17, doi:10.1186/1471-2164-12-S3-S17 (2011).
-9	Schloss, P. D. et al. Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Appl Environ Microbiol 75, 7537-7541, doi:10.1128/AEM.01541-09 (2009).
-10	Eddy, S. R. Profile hidden Markov models. Bioinformatics 14, 755-763 (1998).
-11	Lagesen, K. et al. RNAmmer: consistent and rapid annotation of ribosomal RNA genes. Nucleic Acids Res 35, 3100-3108, doi:10.1093/nar/gkm160 (2007).
-12	Duda, R. O., Hart, P. E. & Stork, D. G. Pattern Classification. Second edn,  680.
-13	Darling, A. C., Mau, B., Blattner, F. R. & Perna, N. T. Mauve: multiple alignment of conserved genomic sequence with rearrangements. Genome Res 14, 1394-1403, doi:10.1101/gr.2289704 (2004).
-14	Huang, W., Li, L., Myers, J. R. & Marth, G. T. ART: a next-generation sequencing read simulator. Bioinformatics 28, 593-594, doi:10.1093/bioinformatics/btr708 (2012).
-15	Li, H. et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics 25, 2078-2079, doi:10.1093/bioinformatics/btp352 (2009).
+3.	Eddy, S. R. A new generation of homology search tools based on probabilistic inference. Genome Inform 23, 205-211 (2009).
+4.	Finn, R. D., Clements, J. & Eddy, S. R. HMMER web server: interactive sequence similarity searching. Nucleic Acids Res 39, W29-37, doi:10.1093/nar/gkr367 (2011).
+5.	Eddy, S. R. Accelerated Profile HMM Searches. PLoS Comput Biol 7, e1002195, doi:10.1371/journal.pcbi.1002195 (2011).
+6.	Clark, K., Karsch-Mizrachi, I., Lipman, D. J., Ostell, J. & Sayers, E. W. GenBank. Nucleic Acids Res 44, D67-72, doi:10.1093/nar/gkv1276 (2016).
+7.	Pruesse, E. et al. SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB. Nucleic Acids Res 35, 7188-7196, doi:10.1093/nar/gkm864 (2007).
+8.	Mitra, S., Stark, M. & Huson, D. H. Analysis of 16S rRNA environmental sequences using MEGAN. BMC Genomics 12 Suppl 3, S17, doi:10.1186/1471-2164-12-S3-S17 (2011).
+9.	Schloss, P. D. et al. Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Appl Environ Microbiol 75, 7537-7541, doi:10.1128/AEM.01541-09 (2009).
+10.	Eddy, S. R. Profile hidden Markov models. Bioinformatics 14, 755-763 (1998).
+11.	Lagesen, K. et al. RNAmmer: consistent and rapid annotation of ribosomal RNA genes. Nucleic Acids Res 35, 3100-3108, doi:10.1093/nar/gkm160 (2007).
+12.	Duda, R. O., Hart, P. E. & Stork, D. G. Pattern Classification. Second edn,  680.
+13.	Darling, A. C., Mau, B., Blattner, F. R. & Perna, N. T. Mauve: multiple alignment of conserved genomic sequence with rearrangements. Genome Res 14, 1394-1403, doi:10.1101/gr.2289704 (2004).
+14.	Huang, W., Li, L., Myers, J. R. & Marth, G. T. ART: a next-generation sequencing read simulator. Bioinformatics 28, 593-594, doi:10.1093/bioinformatics/btr708 (2012).
+15.	Li, H. et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics 25, 2078-2079, doi:10.1093/bioinformatics/btp352 (2009).
 Acknowledgments/Contact
 ========================
 
