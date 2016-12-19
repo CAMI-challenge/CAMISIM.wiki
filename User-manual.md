@@ -181,67 +181,80 @@ The Pipeline connects several steps:
 	4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]]
 
 #Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes
-For assignment of OTU membership and taxonomic novelty relative to sequenced genomes (novelty category) all genomes are analysed as described in the following.
-For newly sequenced isolate genomes without taxonomic IDs assigned, taxonomic annotation can be done using 16S marker genes, as described in the following.
 
-For each genome sequence, extracted marker genes are aligned (step 2) versus a manually prepared reference alignment of 16S marker genes (step 1) and then clustered (step 3). The genome is then taxonomically classified based on that clustering and assigned a taxonomic novelty category (step 4). This analysis is partly automated with codes available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline.
+For assignment of OTU membership and taxonomic novelty relative to sequenced genomes (novelty category) all genomes are analysed, as follows.
+For newly sequenced genomes without taxonomic IDs assigned, taxonomic annotation is performed using 16S marker genes, as described below.
 
-##Step 1. Reference data preparation
+For each genome sequence, extracted marker genes are aligned (step 2) to a manually prepared reference alignment of 16S marker genes (step 1) and then clustered (step 3). 
+The genome is then taxonomically classified based on that clustering and assigned a taxonomic novelty category (step 4). 
+This analysis is partly automated with codes available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline. A dockerized version is available at https://hub.docker.com/r/cami/emsep/.
+
+## Step 1. Reference data preparation
 This is a manual step.
-An alignment of marker genes is required and one as such is available from the ARB-SILVA database, which is a high quality ribosomal RNA database 4. As the focus is on bacteria and archaea, the data are recommended to be reduced to small subunit (SSU, corresponding to 16S + 18S) only, a N99 SILVA SSU dataset of fully aligned sequences.
-The N99 subset of the ARB-SILVA database includes representative sequences that are maximally 99% identical to others, which reduces the calculation burden for compute-intensive applications such as clustering. Furthermore, we recommend reducing it to 16S genes of archaea and bacteria, excluding eukaryotic, artificial and unidentified sequences.
+An alignment of marker genes is required and one as such is available from the [ARB-SILVA](https://www.arb-silva.de/) database, which is a high quality ribosomal RNA database.
+As the focus is on bacteria and archaea, we recommend the N99 SILVA small subunit (SSU) dataset of fully aligned sequences, and the removed all 18S rRNA sequences from it.
+The N99 subset of the ARB-SILVA database includes representative sequences that are maximally 99% identical to others, which reduces the calculation burden for compute-intensive applications such as clustering. 
+Furthermore, we recommend excluding eukaryotic, artificial and unidentified sequences.
 
 Practical advice:  
 While it is possible to search for and use marker genes in reference genomes and use these for classification, too. It is likely unnecessary and substantially increases calculation time (alignment/clustering).
 A silva reference database is likely to already contain the majority of marker genes.
 
-###SILVA taxonomy to NCBI taxonomy mapping  
+#### _SILVA taxonomy to NCBI taxonomy mapping_  
 The ARB-SILVA database offers its own taxonomic classification, along with NCBI taxonomic identifiers.
-Analysis of these found a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers are assigned to closely related sequences, in conflict with the SILVA taxonomic assignments.
+Their analysis determined a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers are assigned to closely related sequences, in conflict with the SILVA taxonomic assignments.
 
 Taxonomic inconsistency example (EMBL classification):  
-
-    AYZX01115664 classified as "3555", a eukaryote, called Beta vulgaris subsp. vulgaris
-    DQ257424 classified as "124798", a bacterium called Microbacterium phyllosphaerae.
-
+```
+AYZX01115664 classified as "3555", a eukaryote, called Beta vulgaris subsp. vulgaris
+DQ257424 classified as "124798", a bacterium called Microbacterium phyllosphaerae.
+```
 The alignment of the SSU results in a 100% match, in that the DQ257424 is a perfect 1379 long subset of the 1505 long AYZX01115664 SSU.
 A conservative classification would end up being 'root'. The silva taxonomy classifies both DQ257424 and AYZX01115664 as Microbacterium.
 This is reasonable, since an archae/bacteria origin is suspected.
 This is an extreme case that is avoided by removing eukaryote sequences.
 
-To reduce these, we performed another mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in 5, where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned in SILVA and NCBI, respectively.
-Missing taxon IDs on otherwise consistent taxonomic paths are ignored. 
+For that reason, we recommend a mapping of the taxonomic classification by SILVA to the NCBI taxonomy, as in [2](#References), where the assigned taxon ID is the taxon corresponding to the lowest common ancestor of the two taxonomic paths assigned by SILVA and NCBI, respectively. 
+The missing taxon IDs on otherwise consistent taxonomic paths were ignored. 
 
 For example, AB004755 is of the group Escherichia-Shigella in SILVA, specifically of the lineage
-
-    Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;Raoultella planticola
-
+```
+Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;Raoultella planticola
+````
 The group 'Escherichia-Shigella' is not known in the NCBI taxonomy, but the lineages are otherwise consistent. Therefore the mapping will result in assignment of taxon ID '575', Raoultella planticola.
 
 If there are conflicts between taxonomies, higher level assignments, specifically to the taxon being the lowest common ancestor on the two taxonomic paths, are taken. For example, FJ268997 is assigned to 
-
+```
     Bacteria;Proteobacteria;Gammaproteobacteria;Enterobacteriales;Enterobacteriaceae;Escherichia-Shigella;uncultured Stenotrophomonas sp.
-
+```
 in SILVA. This sequence belongs to the 'Xanthomonadales' order in the NCBI taxonomy, which is inconsistent with the rest of the SILVA lineage up to Enterobacteriales. Therefore, assignment to the first consistent NCBI taxon (the lowest common ancestor in both taxonomic paths) will be made, specifically to the class “Gammaproteobacteria”.
 
-Done on the SILVA 119 dataset, the back mapping generated NCBI taxonomic IDs for the following ranks: superkingdom: 938, phylum: 20770, class: 22602, order: 28459, family: 82789, genus: 199909, species: 127507.  In total, 482974 IDs are assigned.
+Done on the SILVA 119 dataset, the back mapping generated NCBI taxonomic IDs for the following ranks: 
+* superkingdom: 938
+* phylum: 20770
+* class: 22602
+* order: 28459
+* family: 82789
+* genus: 199909
+* species: 127507  
+In total, 482974 IDs are assigned.
 
-* Preparing the reference sequence collection for mothur 6 analysis  
-A distance matrix holding the distances between all pairs of reference sequences is created using the following mother commands:  
+#### _Preparing the reference sequence collection for mothur 6 analysis_  
 
-    'unique.seqs(fasta=<SILVA alignment file path>)'
+mothur ([3](#references)) is an open-source, platform-independent, community-supported software for describing and comparing microbial communities.
+A distance matrix holding the distances between all pairs of reference sequences is created using the following mothur commands:
 
-    The 'unique.seqs' command generates a names file that maps identical sequences to a single sequence id.
+1. __unique.seqs__(fasta=\<SILVA alignment file path\>)  
+generates a names file that maps identical sequences to a single sequence id;
 
-    'remove.seqs(fasta=current, name=current)'
+2. __remove.seqs__(fasta=current, name=current)  
+removes any duplicate sequence;
 
-    Then, 'remove.seqs' is used to remove duplicate sequences.
-
-    'dist.seqs(cutoff=0.06, processors=<available processors>, calc=onegap, countends=F)' 
-
-Finally 'dist.seqs' calculates the distance between all reference sequences, so that at a later time, these distances do not have to be calculated all over again every time new genomes are submitted and annotated.
-It is recommended, that The pairwise relative distances of all sequences to each other is only saved in the distance matrix for pairs of sequences with no more than 6-8% sequence divergence, to save space (parameter cutoff).
+3. __dist.seqs__(cutoff=0.06, processors=<available processors>, calc=onegap, countends=F)  
+calculates the distance between all reference sequences, so that later on they can be reused when  new genomes are submitted and annotated.
+It is recommended, that the pairwise relative distances of all sequences to each other is only saved in the distance matrix for pairs of sequences with no more than 6-8% sequence divergence, to save space (parameter cutoff).
 Testing different values, we found that those being higher than 8% required substantially larger amounts of disk space, while for our benchmark data sets (comprising 1,000 sequenced genomes with marker genes found) and newly generated genome collection it was highly unlikely that any new marker gene sequence was less similar than that to a sequence of the reference collection.
+
 Calculating the distances between the reference sequences can take more than a week using ~50 cores.
 This process generated a mothur alignment file, a mothur name file, a mothur distances file and a mapping file that maps the sequence IDs to NCBI IDs.
 
@@ -926,7 +939,10 @@ TIPS:
 not yet
 
 -->
-
+References
+=====
+1. Pruesse, E. et al. SILVA: a comprehensive online resource for quality checked and aligned ribosomal RNA sequence data compatible with ARB. Nucleic Acids Res 35, 7188-7196, doi:10.1093/nar/gkm864 (2007).
+2. Mitra, S., Stark, M. & Huson, D. H. Analysis of 16S rRNA environmental sequences using MEGAN. BMC Genomics 12 Suppl 3, S17, doi:10.1186/1471-2164-12-S3-S17 (2011).
 
 Acknowledgments/Contact
 ========================
