@@ -953,7 +953,7 @@ References
 14.	Huang, W., Li, L., Myers, J. R. & Marth, G. T. ART: a next-generation sequencing read simulator. Bioinformatics 28, 593-594, doi:10.1093/bioinformatics/btr708 (2012).
 15.	Li, H. et al. The Sequence Alignment/Map format and SAMtools. Bioinformatics 25, 2078-2079, doi:10.1093/bioinformatics/btp352 (2009).
 
-Acknowledgments/Contact
+Acknowledgments
 ========================
 
 We acknowledge the work done by the contributors and author(s) of the 
@@ -966,8 +966,10 @@ We acknowledge the work done by the contributors and author(s) of the
 and 
 [SAMtools](http://www.htslib.org/) 
 projects as well as all the other anonymous contributors.
+<!--
 Please tell us about any errors you encounter, problems with the installation, 
 or suggestions how to make the release better.
 
 For any questions, feedback or complaints, contact
 CAMI_core@uni-duesseldorf.de
+-->
