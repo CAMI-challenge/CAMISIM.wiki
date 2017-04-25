@@ -1,8 +1,11 @@
 The following file format definitions are used in data exchange between stages of the CAMI pipeline.
 
-##Genome annotation
-###\#Input
-####[[Configuration File|Configuration-File-Options#annotation]]
+## Genome annotation
+
+#### Input
+
+#### [[Configuration File|Configuration-File-Options#annotation]]
+
 This [[file|Configuration-File-Options#annotation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 The following arguments from this file expect a file path.
 
@@ -50,10 +53,12 @@ It maps internal ids with original sequence ids and taxonomic ids if available.
   - Column 3: NCBI taxnonomic ID (Silva), if known
   - Column 4: NCBI taxnonomic ID (EMBL), if known
 
-###\#Output
+### Output
+
 Files available when finished.
 
-####meta_data.tsv
+#### meta_data.tsv
+
 Tab separated data table with the annotation of genomes. It is the only file later used for the metagenome simulation.  
 Column have no fixed order. First row must have column names.
 * genome_ID: Original genome id
@@ -67,22 +72,27 @@ Column have no fixed order. First row must have column names.
 * ANI_TAXONOMIC_COMPARE: Taxonomic id of closest reference genome
 * ANI_SCIENTIFIC_NAME: Scientific name of closest reference genome
 
-####16S_rRNA.fna
+#### 16S_rRNA.fna
+
 Fasta formated file. Contains accepted marker genes.  
 Sequence ids are internal ids found in the 'id_mapping.tsv' file.
 
-####16S_rRNA.fna.rejected.fna
+#### 16S_rRNA.fna.rejected.fna
+
 Fasta formated file. Contains rejected marker genes.  
 Sequence ids are internal ids found in the 'id_mapping.tsv' file.
 
-####id_mapping.tsv
+#### id_mapping.tsv
+
 Tab separated data table. It maps internal ids with original sequence ids and taxonomic ids if available.
+
 * Column 1: Internal id
 * Column 2: Original id
 * Column 3: NCBI taxnonomic ID (Silva), if known
 * Column 4: NCBI taxnonomic ID (EMBL), if known
 
-####mothur_cluster_16S_rRNA.list
+#### mothur_cluster_16S_rRNA.list
+
 Tab separated data table. This is a output of [mothur](http://www.mothur.org/).
 First row must have column names.
 * Column 1 'label': Relative genome distance thresholds. Example: unique, 0.01, 0.02, 0.03
@@ -95,9 +105,12 @@ Example:
 `0.001	469	SR_517,SR_518,SR_462  `  
 
 
-##Metagenome Simulation
-###\#Input
-####[[Configuration File|Configuration-File-Options#annotation]]
+## Metagenome Simulation
+
+### Input
+
+#### [[Configuration File|Configuration-File-Options#annotation]]
+
 This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 The following arguments from this file expect a file path.
 
@@ -117,9 +130,12 @@ It maps genome ids with the file path to the gene annotation of a genome.
   - Column 1: Genome id
   - Column 2: file path
 
-###\#Output
-####{out}/distributions/distribution_{i}.txt
+### Output
+
+#### {out}/distributions/distribution_{i}.txt
+
 '{i}' is the index for each sample that is to be generated.
+
 * Column 1: genome_ID
 * Column 2: abundance
 
@@ -127,37 +143,44 @@ It maps genome ids with the file path to the gene annotation of a genome.
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
-####{out}/source_genomes/*.fna
+#### {out}/source_genomes/*.fna
+
 All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed.
 
-####{out}/source_genomes/sequence_id_map.txt
+#### {out}/source_genomes/sequence_id_map.txt
 This file contains a list of replaced sequence ids.
 
 * Column 1: genome_ID
 * Column 2: original sequence id
 * Column 3: new sequence id
 
-####{out}/internal/genome_locations.tsv
+#### {out}/internal/genome_locations.tsv
 List of genomes paths to the copies in the output directory in the 'source_genomes' folder.
 * Column 1: genome_ID
 * Column 2: file path
 
-####{out}/internal/meta_data.tsv
+#### {out}/internal/meta_data.tsv
+
 Merged [[meta data|File-Formats#meta_datatsv]] of genomes of each community that are actually used for the simulation.
 
-####{out}/internal/unused_c{i}_{original_name}.tsv
+#### {out}/internal/unused_c{i}_{original_name}.tsv
+
 Unused [[meta data|File-Formats#meta_datatsv]] of genomes of every community.
 
-####{out}/sample_{i}/bam/{genome_id}.bam
+#### {out}/sample_{i}/bam/{genome_id}.bam
+
 bam files generated based on reads generated from the read simulator
 
-####{out}/sample_{i}/fastq/*.fq
+#### {out}/sample_{i}/fastq/*.fq
+
 If no anonymization is not done in which case the original fastq files will be here.
 
-####{out}/sample_{i}/fastq/anonymous_reads.fq
+#### {out}/sample_{i}/fastq/anonymous_reads.fq
+
 If anonymization is done, this will be the only fastq file.
 
-####{out}/sample_{i}/fastq/reads_mapping.tsv
+#### {out}/sample_{i}/fastq/reads_mapping.tsv
+
 Mapping of reads for evaluation
 
 * Column 1: anonymous read id
@@ -165,10 +188,12 @@ Mapping of reads for evaluation
 * Column 3: taxonomic id
 * Column 4: read id
 
-####{out}/sample_{i}/anonymous_gsa.fasta
+#### {out}/sample_{i}/anonymous_gsa.fasta
+
 Fasta file with perfect assembly of reads of this sample
 
-####{out}/sample_{i}/gsa_mapping.tsv
+#### {out}/sample_{i}/gsa_mapping.tsv
+
 Mapping of contigs for evaluation
 
 * Column 1: anonymous contig id
@@ -179,10 +204,12 @@ Mapping of contigs for evaluation
 * Column 6: start position
 * Column 7: end position
 
-####{out}/anonymous_gsa_pooled.fasta
+#### {out}/anonymous_gsa_pooled.fasta
+
 Fasta file with perfect assembly of reads from all samples
 
-####{out}/gsa_pooled_mapping.tsv
+#### {out}/gsa_pooled_mapping.tsv
+
 Mapping of contigs from pooled reads for evaluation.
 
 * Column 1: anonymous_contig_id
@@ -193,7 +220,8 @@ Mapping of contigs from pooled reads for evaluation.
 * Column 6: start position
 * Column 7: end position
 
-####{out}/taxonomic_profile_{i}.txt
+#### {out}/taxonomic_profile_{i}.txt
+
 Taxonomic profile for each sample
 
-####{out}/taxonomic_profile_{i}.txt
+#### {out}/taxonomic_profile_{i}.txt
