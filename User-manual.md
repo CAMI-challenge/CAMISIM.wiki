@@ -47,7 +47,7 @@ This software can generate four types of simulated metagenome samples:
   Uses a taxonomic profile sampled from a log-normal distribution.
 
 
-###Output:
+### Output:
 
 The 'genomeannotation.py' script produces taxonomically annotated genomes that are placed into novelty categories.
 Fasta formated paired reads files, idealized contig files as simulated metagenome and Bam files to enable reproduction, are produced by the 'metagenomesimulation.py' script.
@@ -57,90 +57,90 @@ All files are described [[here|User-manual#File-Formats]].
 
 Installation:
 ===========
-###From Source
+### From Source
 Download the emSEP metagenome simulation pipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfilled.
 The metagenome simulation pipeline can be downloaded using git:
 
     git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
 
 Or downloaded directly from [github](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline)
-The pipeline requires several [[tools|Dependencies#software]], which can be found under following the links [[here|Dependencies#software]].
-Please make sure that a software is of the specified version, as outdated software can cause errors. In the [[configuration file|Configuration-File-Options]] the path to the binaries of those tools can be set.
+The pipeline requires several [[tools|Dependencies#software]], which can be found under the following links [[here|Dependencies#software]].
+Please make sure that a software is of the specified version, as outdated software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
 
-###As a Docker container
+### As a Docker container
 Alternatively a Docker container is available with everything installed that is required:
 
     docker pull cami/emsep
 
 Or from the Docker Hub [repository](https://hub.docker.com/r/cami/emsep/).
 
-#Dependencies
-##Operation system
+# Dependencies
+## Operation system
 
-The pipeline runs only on [UNIX](https://en.wikipedia.org/wiki/Unix).
+The pipeline currently can only be run on [UNIX](https://en.wikipedia.org/wiki/Unix) systems.
 
-##Software
+## Software
 The following software is required for the simulation pipeline to run:
 
-####[python 2.7.10](https://www.python.org/)
+#### [python 2.7.10](https://www.python.org/)
 
 Python is the programming language most scripts were written in.
 
-#####[Biopython](http://biopython.org/wiki/Main_Page)
+##### [Biopython](http://biopython.org/wiki/Main_Page)
 
 Python package used in the Pipeline for reading/writing sequence files.
 
-#####[NumPy](http://www.numpy.org/)
+##### [NumPy](http://www.numpy.org/)
 
 Python package offering methods for scientific computing.
 
-#####[Matplotlib](http://matplotlib.org/)
+##### [Matplotlib](http://matplotlib.org/)
   
 Python package offering methods for plotting graphs.
 
-#####Genome annotation:
-####[Hmmer3](http://hmmer.janelia.org/) or [RNAmmer 1.2](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)
+##### Genome annotation:
+#### [Hmmer3](http://hmmer.janelia.org/) or [RNAmmer 1.2](http://www.cbs.dtu.dk/cgi-bin/sw_request?rnammer)
 
-RNAmmer is a wrapper using [Hmmer2](http://hmmer.janelia.org/). 
+RNAmmer is a wrapper of [Hmmer2](http://hmmer.janelia.org/). 
 Hmmer uses hidden markov profiles to search marker genes in sequences.
 
-####[Mothur](http://www.mothur.org/)
+#### [Mothur](http://www.mothur.org/)
 
 A multi tool program. Alignment of sequences and clustering.  
 Schloss, P.D., et al., Introducing mothur: Open-source, platform-independent, community-supported software for describing and comparing microbial communities. Appl Environ Microbiol, 2009. 75(23):7537-41.
 
-####[MUMmer](http://mummer.sourceforge.net/)
+#### [MUMmer](http://mummer.sourceforge.net/)
 
 A genome alignment software
   
-#####Metagenome simulation:
-####[Perl 5](https://www.perl.org/) and the library XML::Simple
+##### Metagenome simulation:
+#### [Perl 5](https://www.perl.org/) and the library XML::Simple
 
 Perl 5 is a programming language, used in the script that generates a perfect assembly from bam files.
 The perl library XML::Simple can be installed from the unix package 'libxml-simple-perl'
 
-####[ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
+#### [ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
 
 ART is a set of simulation tools to generate synthetic next-generation sequencing reads.  
 ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
 
-####[SAMtools 1.0](http://www.htslib.org/)
+#### [SAMtools 1.0](http://www.htslib.org/)
 
 Microbial ecology software.
 
-##Hardware
+## Hardware
 
 The simulation will be conducted primarily in the temporary folder declared in the [[configuration file|Configuration-File-Options]] or system tmp location by default.
 The results will then be moved to the output directory. Be sure to have enough space at both locations.
 Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can require several hundreds of gigabyte of both RAM and HD space, the chosen metagenome size being the relevant factor.
 
-##Resources
+## Resources
 
 A database dump of the [NCBI](http://www.ncbi.nlm.nih.gov/guide/taxonomy/) taxonomy is required and can be downloaded from the NCBI [FTP-Server](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/).
 Furthermore, the genome annotation requires a modified [[Arb-Silva|Silva]] SSU sequence alignment file.
 These resources are required to be set in the [[configuration files|Configuration-File-Options]].
 
-###Genomes
+### Genomes
 Genomes in [fasta](https://en.wikipedia.org/wiki/FASTA) format to be sampled from are needed.
 
 The pipeline needs three files relevant to these genomes. 
@@ -151,13 +151,15 @@ The pipeline needs three files relevant to these genomes.
 
 - A [[meta data file|meta-data-file-format] that contains, tab separated and with header, genome identifier, novelty categorization, otu assignment and a taxonomic classification.
 
-###[NCBI taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
-At a minimum the following files are required: "nodes.dmp", "merged.dmp", "names.dmp"
+### [NCBI taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
+At minimum the following files are required: "nodes.dmp", "merged.dmp", "names.dmp"
 
 USAGE:
 ===========
 
-    >> python genomeannotation.py configuration/gneome_annotation
+    >> python metagenome_from_profile.py path/to/16Sprofile
+
+    >> python genomeannotation.py configuration/genome_annotation
 
     >> python metagenomesimulation.py configuration/metagenome_simulation
  
@@ -181,14 +183,14 @@ The Pipeline connects several steps:
 	3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]
 	4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]]
 
-#Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes
+# Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes
 
 For assignment of OTU membership and taxonomic novelty relative to sequenced genomes (novelty category) all genomes are analysed, as follows.
 For newly sequenced genomes without taxonomic IDs assigned, taxonomic annotation is performed using 16S marker genes, as described below.
 
 For each genome sequence, extracted marker genes are aligned (step 2) to a manually prepared reference alignment of 16S marker genes (step 1) and then clustered (step 3). 
 The genome is then taxonomically classified based on that clustering and assigned a taxonomic novelty category (step 4). 
-This analysis is partly automated with codes available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline. A dockerized version is available at https://hub.docker.com/r/cami/emsep/.
+This analysis is partly automated with code available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline. A dockerized version is available at https://hub.docker.com/r/cami/emsep/.
 
 ## Step 1. Reference data preparation
 This is a manual step.
@@ -198,12 +200,12 @@ The N99 subset of the ARB-SILVA database includes representative sequences that 
 Furthermore, we recommend excluding eukaryotic, artificial and unidentified sequences.
 
 Practical advice:  
-While it is possible to search for and use marker genes in reference genomes and use these for classification, too. It is likely unnecessary and substantially increases calculation time (alignment/clustering).
+While it is possible to search for and use marker genes in reference genomes and use these for classification, it is probably unnecessary and substantially increases calculation time (alignment/clustering).
 A silva reference database is likely to already contain the majority of marker genes.
 
 #### _SILVA taxonomy to NCBI taxonomy mapping_  
 The ARB-SILVA database offers its own taxonomic classification, along with NCBI taxonomic identifiers.
-Their analysis determined a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers are assigned to closely related sequences, in conflict with the SILVA taxonomic assignments.
+Their analysis resulted in a small fraction of taxonomic inconsistencies, where distantly related NCBI taxonomic identifiers are assigned to closely related sequences, in conflict with the SILVA taxonomic assignments.
 
 Taxonomic inconsistency example (EMBL classification):  
 ```
@@ -263,7 +265,7 @@ Recommended processing:
 Sequence names should be replaced with short unique ids before using mothur.
 Replacing the names drastically reduced the memory and hard drive space requirement.  
 
-##Step 2. Finding and extracting marker genes
+## Step 2. Finding and extracting marker genes
 This is the first automated step in the [taxonomic annotation pipeline](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) which is applied to newly sequenced microbial genomes.
 Marker genes are detected in the input genome sequences using [HMMER](www.hmmer.org) and extracted based on the found locations within a genome.
 '[RNAmmer 1.2](www.cbs.dtu.dk/services/RNAmmer)' using HMMER2.0 ([10,11](#references)) with 16S profiles from 2006 can be used, which we found to be more sensitive than using HMMER 3.0 ([9,10,11](#references)) with a reference collection from 2010.
@@ -326,7 +328,7 @@ The output of the taxonomic classification pipeline is a metadata table mapping 
 * Quality control  
 Genome entries with multiple 16S marker gene assignments are an indication that a genome is not pure but rather a combination of two or more genomes and are ignored in the further processing.
 
-#Metagenome simulation 
+# Metagenome simulation 
 Multiple kinds of simulated metagenome data sets can be created, 
 single sample, differential abundance or time series data sets with 
 different insert sizes and complexities. 
@@ -336,9 +338,9 @@ After genome data validation (step 1), the community composition is designed acc
 Creation of the gold standards (step 4) represents the last part of the pipeline. 
 This analysis is automated with codes available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline.
 
-##Step 1. Data preprocessing and validation
+## Step 1. Data preprocessing and validation
 All sequences shorter than 1000 base pairs are removed from the provided genome assemblies and sequences validated to contain only valid characters.
-The input genomes can be draft genomes in fasta format and as such contain beside the bases GATC also ambiguous DNA characters such as 'RYWSMKHBVDN'.
+The input genomes can be draft genomes in fasta format and as such contain beside the bases ACGT also ambiguous DNA characters such as 'RYWSMKHBVDN'.
 
 ## Step 2. Community Design
 
@@ -365,7 +367,7 @@ For consecutive samples of a time series, abundances for the next sample are cal
 The absolute abundance of the circular elements can be set to be like 15 times as high as the abundance of the microbial genomes, to replicate high natural plasmid abundances. 
 For each sample, a taxonomic profile for higher ranking taxa is calculated based on the genome abundance values and their taxonomic IDs.
 
-##Step 3. Metagenome sample simulation
+## Step 3. Metagenome sample simulation
 Based on the genome abundance distribution, the genome sizes and the specified metagenome sample output size, for every genome, the coverage in the simulated samples is calculated. 
 The ART read simulator 13 then generates tandem-oriented paired-end reads, sampling each genome proportionally to the specified abundance in the community. 
 Paired end reads are simulated to represent Illumina data using a read profile chosen by the user. 
@@ -375,7 +377,7 @@ The size of every sample of each dataset can be set to any size.
 
 Outputs of this step are for every sample of a data set, a FASTQ and a BAM file, which specifies the location of every read in the input sequences.
 
-##Step 4. Creation of the gold standards and anonymization
+## Step 4. Creation of the gold standards and anonymization
 A gold standard assembly is made with SAMtools 14 for each sample individually and for all samples of each dataset together, which included every sequence position with a coverage of at least one, respectively. 
 Specifically, the SAM file obtained from the read simulation specifying the location of each read on the reference genomes is used with SAMtools for calculation of the per-site coverage. 
 Sequences are then broken into gold standard contig sequences at zero coverage sites. 
@@ -393,10 +395,10 @@ Both require an extensive [[configuration file|User-manual#Configuration-File-Op
 The first argument must be a path to such a [[file|User-manual#Configuration-File-Options]].
 All other arguments are optional but some can be used to overwrite some of the configuration file options.
 
-###required:
+### required:
     config_file           path to the configuration file
 
-###optional arguments:  
+### optional arguments:  
     -h, --help            show this help message and exit  
     -v, --version         show program's version number and exit  
     -verbose, --verbose   display more information  
@@ -405,7 +407,7 @@ All other arguments are optional but some can be used to overwrite some of the c
     -log LOGFILE, --logfile LOGFILE  
                           output will also be written to this log file  
 
-###optional config arguments:  
+### optional config arguments:  
     -seed SEED            seed for random number generators  
     -s {0,1,2}, --phase {0,1,2}  
                           available options: 0,1,2
@@ -428,9 +430,9 @@ Some options can be overruled by alternative [[command line arguments|User-manua
 * [[Genome Annotation Config|User-manual#genome-annotation]]
 * [[Metagenome Simulation Config|User-manual#metagenome-simulation-1]]
 
-##Genome Annotation
+## Genome Annotation
 
-###[Main]
+### [Main]
 
 phase=
 - Run all, or only a specific part
@@ -455,7 +457,7 @@ validate_genomes=
 - Set True if the file format of genomes should be validated before running the pipeline.  
 - recommended to run once
 
-###[MarkerGeneExtraction]
+### [MarkerGeneExtraction]
 
 [hmmer](http://hmmer.janelia.org/)=
 - available choices:  
@@ -503,7 +505,7 @@ minSeqLen=900
 - Minimum length of a sequence, shorter sequences will be ignored
 - Default: 900
 
-###[MarkerGeneClustering]
+### [MarkerGeneClustering]
 
 [mothur](http://www.mothur.org/)=
 - Path to the [mothur](http://www.mothur.org/) binary file
@@ -542,7 +544,7 @@ classification_distance=0.02
 - Minimum distance threshold classification starts at.
 
 
-###[MarkerGeneAnnotation]
+### [MarkerGeneAnnotation]
 ncbi_reference_directory=
 - Path to a directory containing the ncbi taxonomy reference.
 - Directory must contain the following files:
@@ -570,9 +572,9 @@ ani=
 - Default: True
 - Calculate average nucleotide identity
 
-##Metagenome Simulation
+## Metagenome Simulation
 
-###[Main]
+### [Main]
 
 phase=
 - Starting point of the simulation  
@@ -612,7 +614,7 @@ compress=
 seed=
 - An optional seed to get consistent results
 
-###[ReadSimulator]
+### [ReadSimulator]
 samtools=
 - Path to executable
 - [Samtools](http://www.htslib.org/) takes care of sam/bam files.
@@ -646,7 +648,7 @@ fragments_size_mean=
 fragment_size_standard_deviation=
 - Standard deviation of the insert size, parameter for the read simulator.
 
-###[CommunityDesign]
+### [CommunityDesign]
 ncbi_taxdump=
 - Directory with files of a [ncbi taxdump](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/)
 - 'merged.dmp', 'names.dmp' and 'nodes.dmp'
@@ -663,7 +665,7 @@ number_of_communities=
 - A sample can be made from several (sub)communities.  
   For example: Eukaryote / Bacteria / Archaea / Virus / Plasmid
 
-###[community0]
+### [community0]
 Has to start with 0. Increment number to define more communities, but 'number_of_communities' has to be incremented , too.
 
 [[metadata|User-manual#meta_datatsv]]=
@@ -730,9 +732,9 @@ File Formats
 ===========
 The following file format definitions are used in data exchange between stages of the CAMI pipeline.
 
-##Genome annotation
-###\#Input
-####[[Configuration File|User-manual#annotation]]
+## Genome annotation
+### \#Input
+#### [[Configuration File|User-manual#annotation]]
 This [[file|Configuration-File-Options#annotation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 The following arguments from this file expect a file path.
 
@@ -780,10 +782,10 @@ It maps internal ids with original sequence ids and taxonomic ids if available.
   - Column 3: NCBI taxnonomic ID (Silva), if known
   - Column 4: NCBI taxnonomic ID (EMBL), if known
 
-###\#Output
+### \#Output
 Files available when finished.
 
-####meta_data.tsv
+#### meta_data.tsv
 Tab separated data table with the annotation of genomes. It is the only file later used for the metagenome simulation.  
 Column have no fixed order. First row must have column names.
 * genome_ID: Original genome id
@@ -797,22 +799,22 @@ Column have no fixed order. First row must have column names.
 * ANI_TAXONOMIC_COMPARE: Taxonomic id of closest reference genome
 * ANI_SCIENTIFIC_NAME: Scientific name of closest reference genome
 
-####16S_rRNA.fna
+#### 16S_rRNA.fna
 Fasta formated file. Contains accepted marker genes.  
 Sequence ids are internal ids found in the 'id_mapping.tsv' file.
 
-####16S_rRNA.fna.rejected.fna
+#### 16S_rRNA.fna.rejected.fna
 Fasta formated file. Contains rejected marker genes.  
 Sequence ids are internal ids found in the 'id_mapping.tsv' file.
 
-####id_mapping.tsv
+#### id_mapping.tsv
 Tab separated data table. It maps internal ids with original sequence ids and taxonomic ids if available.
 * Column 1: Internal id
 * Column 2: Original id
 * Column 3: NCBI taxnonomic ID (Silva), if known
 * Column 4: NCBI taxnonomic ID (EMBL), if known
 
-####mothur_cluster_16S_rRNA.list
+#### mothur_cluster_16S_rRNA.list
 Tab separated data table. This is a output of [mothur](http://www.mothur.org/).
 First row must have column names.
 * Column 1 'label': Relative genome distance thresholds. Example: unique, 0.01, 0.02, 0.03
@@ -825,9 +827,9 @@ Example:
 `0.001	469	SR_517,SR_518,SR_462  `  
 
 
-##Metagenome Simulation
-###\#Input
-####[[Configuration File|User-manual#annotation]]
+## Metagenome Simulation
+### \#Input
+#### [[Configuration File|User-manual#annotation]]
 This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 The following arguments from this file expect a file path.
 
@@ -847,8 +849,8 @@ It maps genome ids with the file path to the gene annotation of a genome.
   - Column 1: Genome id
   - Column 2: file path
 
-###\#Output
-####{out}/distributions/distribution_{i}.txt
+### \#Output
+#### {out}/distributions/distribution_{i}.txt
 '{i}' is the index for each sample that is to be generated.
 * Column 1: genome_ID
 * Column 2: abundance
@@ -857,37 +859,37 @@ It maps genome ids with the file path to the gene annotation of a genome.
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
-####{out}/source_genomes/*.fna
+#### {out}/source_genomes/*.fna
 All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed.
 
-####{out}/source_genomes/sequence_id_map.txt
+#### {out}/source_genomes/sequence_id_map.txt
 This file contains a list of replaced sequence ids.
 
 * Column 1: genome_ID
 * Column 2: original sequence id
 * Column 3: new sequence id
 
-####{out}/internal/genome_locations.tsv
+#### {out}/internal/genome_locations.tsv
 List of genomes paths to the copies in the output directory in the 'source_genomes' folder.
 * Column 1: genome_ID
 * Column 2: file path
 
-####{out}/internal/meta_data.tsv
+#### {out}/internal/meta_data.tsv
 Merged [[meta data|User-manual#meta_datatsv]] of genomes of each community that are actually used for the simulation.
 
-####{out}/internal/unused_c{i}_{original_name}.tsv
+#### {out}/internal/unused_c{i}_{original_name}.tsv
 Unused [[meta data|User-manual#meta_datatsv]] of genomes of every community.
 
-####{out}/sample_{i}/bam/{genome_id}.bam
+#### {out}/sample_{i}/bam/{genome_id}.bam
 bam files generated based on reads generated from the read simulator
 
-####{out}/sample_{i}/fastq/*.fq
+#### {out}/sample_{i}/fastq/*.fq
 If no anonymization is not done in which case the original fastq files will be here.
 
-####{out}/sample_{i}/fastq/anonymous_reads.fq
+#### {out}/sample_{i}/fastq/anonymous_reads.fq
 If anonymization is done, this will be the only fastq file.
 
-####{out}/sample_{i}/fastq/reads_mapping.tsv
+#### {out}/sample_{i}/fastq/reads_mapping.tsv
 Mapping of reads for evaluation
 
 * Column 1: anonymous read id
@@ -895,10 +897,10 @@ Mapping of reads for evaluation
 * Column 3: taxonomic id
 * Column 4: read id
 
-####{out}/sample_{i}/anonymous_gsa.fasta
+#### {out}/sample_{i}/anonymous_gsa.fasta
 Fasta file with perfect assembly of reads of this sample
 
-####{out}/sample_{i}/gsa_mapping.tsv
+#### {out}/sample_{i}/gsa_mapping.tsv
 Mapping of contigs for evaluation
 
 * Column 1: anonymous contig id
@@ -909,10 +911,10 @@ Mapping of contigs for evaluation
 * Column 6: start position
 * Column 7: end position
 
-####{out}/anonymous_gsa_pooled.fasta
+#### {out}/anonymous_gsa_pooled.fasta
 Fasta file with perfect assembly of reads from all samples
 
-####{out}/gsa_pooled_mapping.tsv
+#### {out}/gsa_pooled_mapping.tsv
 Mapping of contigs from pooled reads for evaluation.
 
 * Column 1: anonymous_contig_id
@@ -923,10 +925,10 @@ Mapping of contigs from pooled reads for evaluation.
 * Column 6: start position
 * Column 7: end position
 
-####{out}/taxonomic_profile_{i}.txt
+#### {out}/taxonomic_profile_{i}.txt
 Taxonomic profile for each sample
 
-####{out}/taxonomic_profile_{i}.txt
+#### {out}/taxonomic_profile_{i}.txt
 
 
 
