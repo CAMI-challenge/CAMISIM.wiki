@@ -7,26 +7,26 @@ The [[configuration file|Configuration-File-Options]] of the pipeline has five o
 **gauss_sigma** influences the deviation to the mean of a log normal distribution.
 **mode** is only important if more than one sample is simulated.
 
-##Mode
+## Mode
 There are four possible options for **mode**:  
 'differential', 'replicates', 'timeseries_normal', 'timeseries_lognormal'  
 
-####Differential:
+#### Differential:
 With a mean and a standard deviation given, a distribution for each sample is independently drawn from a log normal distribution.
 
-####Replicates:
+#### Replicates:
 Using the values of the initial log normal distribution as basis, each consecutive sample will have a gauss distribution added to this initial distribution.
 
-####Timeseries normal:
+#### Timeseries normal:
 The initial samples distribution is drawn from a log normal distribution.
 Using the distribution of the previous sample, a gauss distribution is added to each consecutive sample.
 
-####Timeseries lognormal:
+#### Timeseries lognormal:
 With a mean and a standard deviation given, initial samples distribution is drawn from a log normal distribution.
 Using the distribution of the previous sample, a log normal distribution is added and the sum divided by 2 for each consecutive sample.
 The division by two is done to archive a smoother transition from one sample to another.
 
-##Extinction
+## Extinction
 Since the initial values are drawn from log normal, there are many genomes with a low abundance.
 There is a chance, if a gauss distribution is added, that a genome will have a negative abundance.
 This would mean many genomes die off over time and the last sample in a time series using gauss to have far fewer genomes.
