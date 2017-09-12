@@ -403,42 +403,37 @@ The Pipeline is split into two parts. The annotation of genomes, and the simulat
 
 Both require a [[configuration file|User-manual#Configuration-File-Options]], and while a default config is provided, altering it offers vast possibilities for personalization.
 
-### usage: metagenome_from_profile.py [-h] [-p PROFILE] [-s SAMPLES] [-o OUT PATH]
-                                  [-tmp TMP] [-ref REFERENCE_GENOMES]
-                                  [-c CONFIG FILE] [--ncbi NCBI] [--seed SEED]
-                                  [--debug]
-
-### optional arguments:
-  -h, --help            show this help message and exit
-  -p PROFILE, --profile PROFILE
+### usage: metagenome_from_profile.py 
+    -h, --help          show this help message and exit
+    -p PROFILE, --profile PROFILE
                         16S profile to create metagenome from. Can either be
                         CAMI-format or biom-format.
-  -s SAMPLES, --samples SAMPLES
+    -s SAMPLES, --samples SAMPLES
                         Number of samples to be generated. If nothing is
                         given, this defaults to 1 (CAMI format) or the number
                         of samples present in the biom file. If a specific
                         number is given, the samples are simulated using the
                         first sample of the biom file
-  -o OUT PATH           Output directory, default: out/
-  -tmp TMP              Path where temporary files are stored (gets deleted
+    -o OUT PATH         Output directory, default: out/
+    -tmp TMP            Path where temporary files are stored (gets deleted
                         after pipeline is finished)
-  -ref REFERENCE_GENOMES, --reference-genomes REFERENCE_GENOMES
+    -ref REFERENCE_GENOMES, --reference-genomes REFERENCE_GENOMES
                         File pointing to reference genomes of the format: NCBI
                         id Scientific name NCBI ftp address of full genome.
                         Default: tools/assembly_summary_complete_genomes.txt
-  -c CONFIG FILE, --config CONFIG FILE
+    -c CONFIG FILE, --config CONFIG FILE
                         Path to config file. Careful when setting "metadata",
                         "id_to_genome_file", "distribution_file_paths"(they
                         will be set by the pipeline) and the out path
                         differently from the command line out path, default:
                         defaults/default_config.ini
-  --ncbi NCBI           Path to the NCBI taxdump for finding corresponding
+    --ncbi NCBI         Path to the NCBI taxdump for finding corresponding
                         reference genomes, default = tools/ncbi-
                         taxonomy_20170222.tar.gz
-  --seed SEED           Seed for the random generator
-  --debug               get more debug information
+    --seed SEED         Seed for the random generator
+    --debug             get more debug information
 
-metagenomesimulation.py:
+### metagenomesimulation.py:
 ### required:
     config_file           path to the configuration file
 
