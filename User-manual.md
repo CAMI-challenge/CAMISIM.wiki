@@ -403,12 +403,12 @@ The Pipeline is split into two parts. The annotation of genomes, and the simulat
 
 Both require a [[configuration file|User-manual#Configuration-File-Options]], and while a default config is provided, altering it offers vast possibilities for personalization.
 
-usage: metagenome_from_profile.py [-h] [-p PROFILE] [-s SAMPLES] [-o OUT PATH]
+### usage: metagenome_from_profile.py [-h] [-p PROFILE] [-s SAMPLES] [-o OUT PATH]
                                   [-tmp TMP] [-ref REFERENCE_GENOMES]
                                   [-c CONFIG FILE] [--ncbi NCBI] [--seed SEED]
                                   [--debug]
 
-optional arguments:
+### optional arguments:
   -h, --help            show this help message and exit
   -p PROFILE, --profile PROFILE
                         16S profile to create metagenome from. Can either be
