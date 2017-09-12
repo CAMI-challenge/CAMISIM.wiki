@@ -113,7 +113,6 @@ Schloss, P.D., et al., Introducing mothur: Open-source, platform-independent, co
 
 A genome alignment software
   
-##### Metagenome simulation:
 #### [Perl 5](https://www.perl.org/) and the library XML::Simple
 
 Perl 5 is a programming language, used in the script that generates a perfect assembly from bam files.
@@ -123,6 +122,18 @@ The perl library XML::Simple can be installed from the unix package 'libxml-simp
 
 ART is a set of simulation tools to generate synthetic next-generation sequencing reads.  
 ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
+
+#### [wgsim](https://github.com/lh3/wgsim)
+
+Read simulator which offers error-free and uniform error rates
+
+#### [NanoSim](https://github.com/bcgsc/NanoSim)
+
+Read simulator for the generation of Oxford Nanopore Technologies (ONT) reads
+
+#### [PBsim](https://github.com/pfaucon/PBSIM-PacBio-Simulator)
+
+Read simulator for generating Pacific Biosciences (PacBio) reads
 
 #### [SAMtools 1.0](http://www.htslib.org/)
 
@@ -136,7 +147,7 @@ Required hard drive space and RAM can vary a lot. Very small simulations can be 
 
 ## Resources
 
-A database dump of the [NCBI](http://www.ncbi.nlm.nih.gov/guide/taxonomy/) taxonomy is required and can be downloaded from the NCBI [FTP-Server](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/).
+A database dump of the [NCBI](http://www.ncbi.nlm.nih.gov/guide/taxonomy/) taxonomy is included, current versions can be downloaded from the NCBI [FTP-Server](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/).
 Furthermore, the genome annotation requires a modified [[Arb-Silva|Silva]] SSU sequence alignment file.
 These resources are required to be set in the [[configuration files|Configuration-File-Options]].
 
@@ -296,7 +307,7 @@ If 'remove.seqs' is not executed, then the second merge will fail but commands w
 All files are copied to local before run, 
 not only because some are overwritten, but also giving file paths not in the local directory sometimes cause bugs.
 
-The 'method' paramter can be 'average', 'furthest' and 'nearest'. The 'average' algorithm seems to only work with a cutoff value of 1.0, which is why the 'furthest' method is used as default.
+The 'method' parameter can be 'average', 'furthest' and 'nearest'. The 'average' algorithm seems to only work with a cutoff value of 1.0, which is why the 'furthest' method is used as default.
 
 The outputs of this procedure are clusters of 16S genes at multiple distances thresholds, up to the cutoff value. 
 The precision parameter (set to 1000) specifies the distance steps that are considered, which meant that clusters are generated for every 0.001 increase in distance.
@@ -329,24 +340,25 @@ The output of the taxonomic classification pipeline is a metadata table mapping 
 Genome entries with multiple 16S marker gene assignments are an indication that a genome is not pure but rather a combination of two or more genomes and are ignored in the further processing.
 
 # Metagenome simulation 
-Multiple kinds of simulated metagenome data sets can be created, 
-single sample, differential abundance or time series data sets with 
+Multiple kinds of simulated metagenome data sets can be created, either using an existing 16S rRNA profile or _de novo_: Single sample, differential abundance or time series data sets with 
 different insert sizes and complexities. 
-All simulated as paired-end sequencing with an Illumina HiSeq. 
+All data sets can be simulated as paired-end sequencing from Illumina HiSeq or other machines as well as other technologies (like ONT or PacBio) and error rates. 
 For generation of data sets and their samples, the following steps are undertaken:  
-After genome data validation (step 1), the community composition is designed according to specified criteria (step 2) and the metagenome data sets simulated (step 3). 
+After genome data validation (step 1), the community composition is designed according to specified criteria or the given taxonomic profile (step 2) and the metagenome data sets simulated (step 3). 
 Creation of the gold standards (step 4) represents the last part of the pipeline. 
-This analysis is automated with codes available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline.
+This analysis is automated with code available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline.
 
 ## Step 1. Data preprocessing and validation
-All sequences shorter than 1000 base pairs are removed from the provided genome assemblies and sequences validated to contain only valid characters.
+For the _de novo_ metagenome simulation, all sequences shorter than 1000 base pairs are removed from the provided genome assemblies and sequences validated to contain only valid characters.
 The input genomes can be draft genomes in fasta format and as such contain beside the bases ACGT also ambiguous DNA characters such as 'RYWSMKHBVDN'.
 
 ## Step 2. Community Design
 
 ### Genome selection
 
-In this step, a specified number of sequences (either circular elements or genomes) is selected according to certain criteria, see below, from all input sequences (e.g. circular elements or genomes) to generate a specific data set. 
+If the input is a taxonomic profile in [CAMI](https://github.com/CAMI-challenge/contest_information/blob/master/file_formats/CAMI_TP_specification.mkd) or [BIOM](http://biom-format.org/) format, the taxa appearing in it, are matched to closely related, complete genomes from the NCBI RefSeq, such that the simulated metagenome (genomes and their abundances) reflects the input profile as closely as possible. For algorithm details, please refer to the CAMISIM publication.
+ 
+For the _de novo_ community design, a specified number of sequences (either circular elements or genomes) is selected according to certain criteria, see below, from all input sequences (e.g. circular elements or genomes) to generate a specific data set. 
 The random selection of genomes for a particular data set is guided based on their membership in novelty category (Taxonomic annotation step 4.) and OTUs: 
 To increase taxonomic spread, for a specified overall number of genomes to be included in a particular data set, the selection algorithm attempts to draw the same number of genomes from each novelty category (new strain, new species, new genus, new family, new order). 
 If a category does not have enough genomes to thus enable coming up with the specified genome number, more genomes are drawn from the other categories, in equal amounts, if possible. 
@@ -369,16 +381,14 @@ For each sample, a taxonomic profile for higher ranking taxa is calculated based
 
 ## Step 3. Metagenome sample simulation
 Based on the genome abundance distribution, the genome sizes and the specified metagenome sample output size, for every genome, the coverage in the simulated samples is calculated. 
-The ART read simulator 13 then generates tandem-oriented paired-end reads, sampling each genome proportionally to the specified abundance in the community. 
-Paired end reads are simulated to represent Illumina data using a read profile chosen by the user. 
-All reads can be generated with a user given mean insert size and a standard deviation. 
+The chosen read simulator then generates reads, using the technology and properties (like read length, insert size or error rates if applicable) as specified by the user, sampling each genome proportionally to the specified abundance in the community. 
 A read simulation of a dataset can be run a second time using a different mean insert size using the same genome abundances as before to replicate the use of a mix of technologies on the same samples. 
 The size of every sample of each dataset can be set to any size.
 
 Outputs of this step are for every sample of a data set, a FASTQ and a BAM file, which specifies the location of every read in the input sequences.
 
 ## Step 4. Creation of the gold standards and anonymization
-A gold standard assembly is made with SAMtools 14 for each sample individually and for all samples of each dataset together, which included every sequence position with a coverage of at least one, respectively. 
+A gold standard assembly is made with SAMtools for each sample individually and for all samples of each dataset together (pooled gold standard), which included every sequence position with a coverage of at least one, respectively. 
 Specifically, the SAM file obtained from the read simulation specifying the location of each read on the reference genomes is used with SAMtools for calculation of the per-site coverage. 
 Sequences are then broken into gold standard contig sequences at zero coverage sites. 
 The contig sequences are then labeled with a unique dataset and sample identifying prefix and an increasing index as suffix. 
@@ -388,13 +398,47 @@ In the last step, sequences of the simulated data sets are shuffled using the un
 Command line Arguments
 ===========
 The Pipeline is split into two parts. The annotation of genomes, and the simulation of a metagenome.
-* metagenomesimulation.py
+* metagenomesimulation.py or metagenome_from_profile.py
 * genomeannotation.py
 
-Both require an extensive [[configuration file|User-manual#Configuration-File-Options]].
-The first argument must be a path to such a [[file|User-manual#Configuration-File-Options]].
-All other arguments are optional but some can be used to overwrite some of the configuration file options.
+Both require a [[configuration file|User-manual#Configuration-File-Options]], and while a default config is provided, altering it offers vast possibilities for personalization.
 
+usage: metagenome_from_profile.py [-h] [-p PROFILE] [-s SAMPLES] [-o OUT PATH]
+                                  [-tmp TMP] [-ref REFERENCE_GENOMES]
+                                  [-c CONFIG FILE] [--ncbi NCBI] [--seed SEED]
+                                  [--debug]
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -p PROFILE, --profile PROFILE
+                        16S profile to create metagenome from. Can either be
+                        CAMI-format or biom-format.
+  -s SAMPLES, --samples SAMPLES
+                        Number of samples to be generated. If nothing is
+                        given, this defaults to 1 (CAMI format) or the number
+                        of samples present in the biom file. If a specific
+                        number is given, the samples are simulated using the
+                        first sample of the biom file
+  -o OUT PATH           Output directory, default: out/
+  -tmp TMP              Path where temporary files are stored (gets deleted
+                        after pipeline is finished)
+  -ref REFERENCE_GENOMES, --reference-genomes REFERENCE_GENOMES
+                        File pointing to reference genomes of the format: NCBI
+                        id Scientific name NCBI ftp address of full genome.
+                        Default: tools/assembly_summary_complete_genomes.txt
+  -c CONFIG FILE, --config CONFIG FILE
+                        Path to config file. Careful when setting "metadata",
+                        "id_to_genome_file", "distribution_file_paths"(they
+                        will be set by the pipeline) and the out path
+                        differently from the command line out path, default:
+                        defaults/default_config.ini
+  --ncbi NCBI           Path to the NCBI taxdump for finding corresponding
+                        reference genomes, default = tools/ncbi-
+                        taxonomy_20170222.tar.gz
+  --seed SEED           Seed for the random generator
+  --debug               get more debug information
+
+metagenomesimulation.py:
 ### required:
     config_file           path to the configuration file
 
@@ -574,6 +618,7 @@ ani=
 
 ## Metagenome Simulation
 
+Options which are required/important not only for the _de novo_ community design but also for the taxonomic profile based community design, are marked with an asterisk. 
 ### [Main]
 
 phase=
@@ -582,10 +627,10 @@ phase=
   1: Only community design  
   2: Start with read simulation  
 
-max_processors=
+max_processors=\*
 - Maximum number of available processors
 
-dataset_id=
+dataset_id=\*
 - Identifier used as prefix for sequence names and sample folder.
 
 output_directory=
@@ -596,19 +641,19 @@ output_directory=
 temp_directory=
 - Directory for temporary data
 
-gsa=
+gsa=\*
 - Generate perfect assembly based on simulated reads of each sample
 - True/False/Yes/No
 
-pooled_gsa=
+pooled_gsa=\*
 - Generate perfect assembly based on simulated reads of all samples
 - True/False/Yes/No
 
-anonymous=
+anonymous=\*
 - Anonymize all sequences
 - True/False/Yes/No
 
-compress=
+compress=\*
 - Compress output data (0-9) with 9 being the strongest compression, but slow.
 
 seed=
@@ -620,32 +665,25 @@ samtools=
 - [Samtools](http://www.htslib.org/) takes care of sam/bam files.
 - Version 1.0 or higher required!
 
-art_illumina=
-- Path to executable
-- [ART_Illumina](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/) (2008-2015) (Weichun Huang at whduke@gmail.com).
-- Version 2.3.6 recommended!
+readsim=
+- Path to read simulation executable (ART is shipped within CAMISIM)
 
-art_error_profiles=
-- Directory containing error profiles for ART_Illumina
+error_profiles=\*
+- Directory containing specific error profiles for the different read simulators
 
-profile=
-- Supported ART Illumina profiles:  
-  'mi': EmpMiSeq250R  
-  'hi': EmpHiSeq2kR  
-  'hi150': HiSeq2500L150R  
+profile=\*
+- The explicit profile which is used by CAMISIM 
 
-size=
+size=\*
 - Simulated samples size in giga base pairs
 
-type=
-- Read simulator type (only ART is currently supported)
-- The simulator to be used for the read simulation  
-  'pacbio', 'art' (Illumina) or 'pirs' (Illumina).
+type=\*
+- Read simulator type (only ART is currently supported), choose from 'art', 'wgsim', 'nanosim' or 'pbsim'
 
-fragments_size_mean=
-- Mean size of fragment simulated by ART (read length depends on error profile)
+fragments_size_mean=\*
+- Mean size of fragment simulated (relevant for 'art' and 'wgsim', while the other read simulators have built-in read and fragment sizes)
 
-fragment_size_standard_deviation=
+fragment_size_standard_deviation=\*
 - Standard deviation of the insert size, parameter for the read simulator.
 
 ### [CommunityDesign]
@@ -657,8 +695,8 @@ strain_simulation_template=
 - Directory of strain simulation template  
 - optional and required if strains are to be simulated
 
-number_of_samples=
-- The amount of samples to be simulated.
+number_of_samples=\*
+- The amount of samples to be simulated. For the taxonomic profile based community design, the number of samples in the profile is taken, or the first if number_of_samples is set 1
 
 number_of_communities=
 - The amount of (sub)communities used for a sample.
