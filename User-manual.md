@@ -30,13 +30,9 @@ Contents
 
 Introduction
 ===========
-With this Metagenome-Simulation Pipeline you can create a simulated metagenome dataset out of a
-list with genomes. It uses 16S Marker gene comparison to classify these genomes
-and predict a novelty category to improve the generation of a simulated community. 
-For the community design the program draws from different taxonomic ranks genomes to get a community complexity chosen by the user.
-Then the ART readsimulator generates paired-end reads which get anonymized.
+With CAMISIM you can create simulated metagenome data sets out of taxonomic profiles or *de novo* from a list of genomes. If a taxonomic profile is used as input, the output data set is created from the NCBI complete genomes, reflecting the input profile as closely as possible and will contain the same number of samples as the input profile, if not specified otherwise. If the community is desgined *de novo*, a user-defined number of the complete genomes is used for creating a community which maximizes genome novelty as well as phylogenetic spread.
 
-This software can generate four types of simulated metagenome samples:
+CAMISIM can generate four types of simulated metagenome samples *de novo*:
 - Individual simulate metagenome sample.  
   Uses a taxonomic profile sampled from a log-normal distribution
 - A time series of simulated metagenome samples.  
@@ -49,35 +45,23 @@ This software can generate four types of simulated metagenome samples:
 
 ### Output:
 
-The 'genomeannotation.py' script produces taxonomically annotated genomes that are placed into novelty categories.
-Fasta formated paired reads files, idealized contig files as simulated metagenome and Bam files to enable reproduction, are produced by the 'metagenomesimulation.py' script.
+The output of CAMISIM is the read files in fastq format, a mapping of these reads to the used genomes in BAM format, "gold standards" for assembly (fasta), binning (CAMI format) and profiling (CAMI format).
 All files are described [[here|User-manual#File-Formats]].
-
-
 
 Installation:
 ===========
 ### From Source
-Download the emSEP metagenome simulation pipeline from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and then make sure the following [[Dependencies|Dependencies]] are fullfilled.
+Download CAMISIM from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and make sure the following [[Dependencies|Dependencies]] are fullfilled.
 The metagenome simulation pipeline can be downloaded using git:
 
     git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
 
-Or downloaded directly from [github](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline)
-The pipeline requires several [[tools|Dependencies#software]], which can be found under the following links [[here|Dependencies#software]].
-Please make sure that a software is of the specified version, as outdated software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
-
-### As a Docker container
-Alternatively a Docker container is available with everything installed that is required:
-
-    docker pull cami/emsep
-
-Or from the Docker Hub [repository](https://hub.docker.com/r/cami/emsep/).
+Please make sure that a software is of the specified version, as outdated (or sadly sometimes too new) software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
 
 # Dependencies
 ## Operation system
 
-The pipeline currently can only be run on [UNIX](https://en.wikipedia.org/wiki/Unix) systems.
+The pipeline has only been tested on [UNIX](https://en.wikipedia.org/wiki/Unix) systems and might fail to run on any other systems (and no support for these will be provided).
 
 ## Software
 The following software is required for the simulation pipeline to run:
@@ -143,18 +127,18 @@ Microbial ecology software.
 
 The simulation will be conducted primarily in the temporary folder declared in the [[configuration file|Configuration-File-Options]] or system tmp location by default.
 The results will then be moved to the output directory. Be sure to have enough space at both locations.
-Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can require several hundreds of gigabyte of both RAM and HD space, the chosen metagenome size being the relevant factor.
+Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can easily require several hundreds of gigabyte of both RAM and HD space, the chosen metagenome size being the relevant factor.
 
 ## Resources
 
 A database dump of the [NCBI](http://www.ncbi.nlm.nih.gov/guide/taxonomy/) taxonomy is included, current versions can be downloaded from the NCBI [FTP-Server](ftp://ftp.ncbi.nlm.nih.gov/pub/taxonomy/).
-Furthermore, the genome annotation requires a modified [[Arb-Silva|Silva]] SSU sequence alignment file.
+Furthermore, genome annotation requires a modified [[Arb-Silva|Silva]] SSU sequence alignment file.
 These resources are required to be set in the [[configuration files|Configuration-File-Options]].
 
 ### Genomes
-Genomes in [fasta](https://en.wikipedia.org/wiki/FASTA) format to be sampled from are needed.
+If the community design should be performed *de novo*, genomes in [fasta](https://en.wikipedia.org/wiki/FASTA) format to be sampled from are needed. Otherwise they will be downloaded from the NCBI complete genomes.
 
-The pipeline needs three files relevant to these genomes. 
+The *de novo* community design needs three files to run: 
 
 - A file containing, tab separated, a genome identifier and that path to the file of the genome.
 - A file containing, tab separated, a genome identifier and that path to the gen annotation of genome.
@@ -168,23 +152,25 @@ At minimum the following files are required: "nodes.dmp", "merged.dmp", "names.d
 USAGE:
 ===========
 
-    >> python metagenome_from_profile.py path/to/16Sprofile
-
-    >> python genomeannotation.py configuration/genome_annotation
+    >> python metagenome_from_profile.py -p path/to/16Sprofile
 
     >> python metagenomesimulation.py configuration/metagenome_simulation
+
+    >> python genomeannotation.py configuration/genome_annotation
  
 
 Overview
 ===========
 
-The Pipeline connects several steps:  
+The taxonomic annotation pipeline is currently not under development and might be deprecated. The information on this part of the pipeline might not be accurate.
 
 * [[Taxonomic annotation, OTU inference and novelty category assignment for bacterial and archaeal genomes|User-manual#taxonomic-annotation-otu-inference-and-novelty-category-assignment-for-bacterial-and-archaeal-genomes]]
 	1. [[Reference data preparation|User-manual#step-1-reference-data-preparation]]
 	2. [[Finding and extracting marker genes|User-manual#step-2-finding-and-extracting-marker-genes]]
 	3. [[Alignment and clustering|User-manual#step-3-alignment-and-clustering]]
 	4. [[Annotation|User-manual#step-4-annotation]]
+
+CAMISIM proceeds in the following four steps:
 
 * [[Metagenome simulation|User-manual#metagenome-simulation]]
 	1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]
@@ -342,11 +328,10 @@ Genome entries with multiple 16S marker gene assignments are an indication that 
 # Metagenome simulation 
 Multiple kinds of simulated metagenome data sets can be created, either using an existing 16S rRNA profile or _de novo_: Single sample, differential abundance or time series data sets with 
 different insert sizes and complexities. 
-All data sets can be simulated as paired-end sequencing from Illumina HiSeq or other machines as well as other technologies (like ONT or PacBio) and error rates. 
+All data sets can be simulated as paired-end sequencing from Illumina HiSeq or other machines as well as other technologies (like ONT or PacBio) and error rates.
 For generation of data sets and their samples, the following steps are undertaken:  
 After genome data validation (step 1), the community composition is designed according to specified criteria or the given taxonomic profile (step 2) and the metagenome data sets simulated (step 3). 
 Creation of the gold standards (step 4) represents the last part of the pipeline. 
-This analysis is automated with code available at https://github.com/CAMI-challenge/MetagenomeSimulationPipeline.
 
 ## Step 1. Data preprocessing and validation
 For the _de novo_ metagenome simulation, all sequences shorter than 1000 base pairs are removed from the provided genome assemblies and sequences validated to contain only valid characters.
