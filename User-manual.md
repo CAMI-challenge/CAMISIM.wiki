@@ -74,6 +74,10 @@ Python is the programming language most scripts were written in.
 
 Python package used in the Pipeline for reading/writing sequence files.
 
+##### [BIOM](https://pypi.python.org/pypi/biom-format)
+
+Python package for the handling of BIOM files
+
 ##### [NumPy](http://www.numpy.org/)
 
 Python package offering methods for scientific computing.
