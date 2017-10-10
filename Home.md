@@ -1,6 +1,6 @@
 With the CAMISIM metagenome simulation pipeline you can create different kinds of metagenome datasets (single sample, differential abundance, time series) from bacterial and archaeal genomes, including viral and plasmid data sets.
 
-##[[User Manual|User-manual]]
+## [[User Manual|User-manual]]
 
 * [[Introduction|User-manual#introduction]]  
 * [[Installation|User-manual#installation]]  
