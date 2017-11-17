@@ -58,6 +58,16 @@ The metagenome simulation pipeline can be downloaded using git:
 
 Please make sure that a software is of the specified version, as outdated (or sadly sometimes too new) software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
 
+### Docker
+
+You can also use Docker image with necessary tools installed:
+
+~~~BASH
+docker pull cami/camisim:latest
+~~~
+
+Please see [[usage section|User-manual#usage]] for usage instructions.
+
 # Dependencies
 ## Operation system
 
@@ -162,6 +172,23 @@ USAGE:
 
     >> python genomeannotation.py configuration/genome_annotation
  
+### Docker
+
+You can also use the camisim docker image
+
+Example call:
+
+~~~BASH
+docker run -it -v "/path/to/input/directory:/input:rw" -v "/path/to/output/directory:/output:rw"  cami/camisim:latest  metagenome_from_profile.py -p /input/mini.biom -o /output
+~~~
+
+where
+
+ * /path/to/input/directory contains a biom file.
+
+ * /path/to/output/directory is the output directory.
+
+**Note!** You can replace the latest tag with any release number listed on the releases [page](https://github.com/CAMI-challenge/CAMISIM/releases).
 
 Overview
 ===========
