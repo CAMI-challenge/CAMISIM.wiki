@@ -119,19 +119,19 @@ The perl library XML::Simple can be installed from the unix package 'libxml-simp
 #### [ART](http://www.niehs.nih.gov/research/resources/software/biostatistics/art/)
 
 ART is a set of simulation tools to generate synthetic next-generation sequencing reads.  
-ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com).
+ART_Illumina (2008-2015) (Weichun Huang at whduke@gmail.com). It is shipped within CAMISIM and does not have to be installed manually.
 
 #### [wgsim](https://github.com/lh3/wgsim)
 
-Read simulator which offers error-free and uniform error rates
+Read simulator which offers error-free and uniform error rates. wgsim is also shipped within CAMISIM and does not have to be installed manually.
 
-#### [NanoSim](https://github.com/bcgsc/NanoSim)
+#### [NanoSim](https://github.com/abremges/NanoSim)
 
-Read simulator for the generation of Oxford Nanopore Technologies (ONT) reads
+Read simulator for the generation of Oxford Nanopore Technologies (ONT) reads. Does not have a random seed in the original version, so cloning and installing the fork by [abremges](https://github.com/abremges) is advised if NanoPore reads should be simulated.
 
 #### [PBsim](https://github.com/pfaucon/PBSIM-PacBio-Simulator)
 
-Read simulator for generating Pacific Biosciences (PacBio) reads
+Read simulator for generating Pacific Biosciences (PacBio) reads. Has to be cloned/installed manually if PacBio reads should be simulated.
 
 #### [SAMtools 1.0](http://www.htslib.org/)
 
