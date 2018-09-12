@@ -20,7 +20,8 @@ It maps genome ids with additional information of their classification
   - Column 1: Genome id
   - Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
   - Column 3: NCBI taxonomy identifier
-  - Column 4: novelty category - if a genome is not in the database, how "new" is it in comparison to genomes in the NCBI (new_strain, new_species, new_genus, ...)
+  - Column 4: novelty category - if a genome is not in the database, how "new" is it in comparison to genomes in the NCBI (new_strain, new_species, new_genus, ...)  
+Also see more information on this file here: [[Genome selection|Genome-Selection]]
 
 * [[id_to_gff_file|Configuration-File-Options#community0]]  
 Optional, tab separated data table.
