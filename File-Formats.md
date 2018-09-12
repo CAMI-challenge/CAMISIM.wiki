@@ -2,10 +2,9 @@ The following file format definitions are used in data exchange between stages o
 
 ### Input
 
-#### [[Configuration File|Configuration-File-Options#annotation]]
-
-This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
-The following arguments from this file expect a file path.
+* [[Configuration File|Configuration-File-Options]]
+This  contains the options and values required for the pipeline to run and a path to this file is a required program argument for the _de novo_ simulation and, if not the [default config](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/default_config.ini) is supposed to be used, also for the _from profile_ mode. 
+The following arguments from the config file expect a file path:
 
 * [[id_to_genome_file|Configuration-File-Options#community0]]  
 Tab separated data table.
@@ -28,6 +27,12 @@ Optional, tab separated data table.
 It maps genome ids with the file path to the gene annotation of a genome.
   - Column 1: Genome id
   - Column 2: file path
+
+* [[distributions_file_path|Configuration-File-Options#CommunityDesign]]
+Optional, tab separated data table. If this option is not blank, no distribution will be drawn, but the abundance values provided within this file are used.
+It maps genome ids to their abundance in a certain sample, one file for each sample is required
+  - Column 1: Genome id
+  - Column 2: Abundance (float)
 
 ### Output
 
