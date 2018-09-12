@@ -7,18 +7,23 @@ The following file format definitions are used in data exchange between stages o
 This [[file|Configuration-File-Options#simulation]] contains the options and values required for the pipeline to run and a path to this file is a required program argument.
 The following arguments from this file expect a file path.
 
-<!--
-* [[strain_simulation_template|Configuration-File-Options#communitydesign]]  
-N/A
--->
 * [[id_to_genome_file|Configuration-File-Options#community0]]  
 Tab separated data table.
 It maps genome ids with the file path to genomes.
   - Column 1: Genome id
   - Column 2: file path
 
+* [[metadata|Configuration-File-Options#community0]]
+Tab separated data table
+It maps genome ids with additional information of their classification
+  - Row 1 (header): genome_ID\tOTU\NCBI_ID\tnovelty_category   
+  - Column 1: Genome id
+  - Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
+  - Column 3: NCBI taxonomy identifier
+  - Column 4: novelty category - if a genome is not in the database, how "new" is it in comparison to genomes in the NCBI (new_strain, new_species, new_genus, ...)
+
 * [[id_to_gff_file|Configuration-File-Options#community0]]  
-Tab separated data table.
+Optional, tab separated data table.
 It maps genome ids with the file path to the gene annotation of a genome.
   - Column 1: Genome id
   - Column 2: file path
