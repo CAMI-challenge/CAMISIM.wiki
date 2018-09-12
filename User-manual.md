@@ -8,12 +8,12 @@ Contents
 * [[File Formats|User-manual#file-formats]]  
 * [[Output|User-manual#output]]
 * [[Metagenome simulation|User-manual#metagenome-simulation]]  
-		1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]  
-		2. [[Community Design|User-manual#step-2-community-design]]  
-			- [[Genome selection|User-manual#genome-selection]]  
-			- [[Creating the community abundances|User-manual#creating-the-community-abundances]]  
-		3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]  
-		4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]] 
+  1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]  
+  2. [[Community Design|User-manual#step-2-community-design]]  
+      - [[Genome selection|User-manual#genome-selection]]
+      -  [[Creating the community abundances|User-manual#creating-the-community-abundances]]  
+  3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]  
+  4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]] 
 
 Introduction
 ===========
