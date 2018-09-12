@@ -82,7 +82,7 @@ fragment_size_standard_deviation=
 
 [CommunityDesign]  
 _distribution_file_paths_=  
-- optional path to input [abundance]() files
+- optional path to input [abundance files|https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats]
 - files are tsv files of the format _genome_`Tab`_abundance_
 - One per sample to be created
 
@@ -99,17 +99,17 @@ number_of_samples=
 
 [community0]  
 metadata=  
-- Path of the input [metadata]() tsv file
+- Path of the input [metadata](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) tsv file
 - file has to be in the format: genome_ID`Tab`OTU`Tab`NCBI_ID`Tab`novelty_category
 - And this line as a header
 
 id_to_genome_file=  
-- Path to the input [genome_to_id]() tsv file
+- Path to the input [genome_to_id](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) tsv file
 - format is: genome_ID`Tab`genome path
 - No header
 
 _id_to_gff_file_=  
-- Optional file used by the sgEvolver
+- Optional file used by the sgEvolver, mapping to [gene annotations](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) of the input genomes
 
 genomes_total=  
 - Total number of simulated genomes
@@ -120,7 +120,7 @@ genomes_real=
 
 max_strains_per_otu=  
 - Maximum number of strains drawn from genomes belonging to a single OTU
-- OTU is taken from the [metadata]() file
+- OTU is taken from the [metadata](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) file
 
 ratio=  
 - ratio between different communities
