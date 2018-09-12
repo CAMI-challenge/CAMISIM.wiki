@@ -1,7 +1,7 @@
 These is a list of all configuration options that are required for `CAMISIM` to run. Optional arguments are written in _italic_. The sections, denoted by the words in [brackets] are also required.
 
 [Main]  
-_seed_=223812857  
+_seed_= 
 - An optional seed to get consistent results, if None is used, random seed is chosen  
 
 phase=  
