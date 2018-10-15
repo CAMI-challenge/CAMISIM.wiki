@@ -15,7 +15,7 @@ It maps genome ids with the file path to genomes.
 * [[metadata|Configuration-File-Options#community0]]
 Tab separated data table
 It maps genome ids with additional information of their classification
-  - Row 1 (header): genome_ID\tOTU\NCBI_ID\tnovelty_category   
+  - Row 1 (header): genome_ID\tOTU\tNCBI_ID\tnovelty_category   
   - Column 1: Genome id
   - Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
   - Column 3: NCBI taxonomy identifier
