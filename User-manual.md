@@ -38,10 +38,10 @@ All files are described [[here|User-manual#File-Formats]].
 Installation:
 ===========
 ### From Source
-Download CAMISIM from the [github repository](https://github.com/CAMI-challenge/MetagenomeSimulationPipeline) into any directory and make sure the following [[Dependencies|Dependencies]] are fullfilled.
+Download CAMISIM from the [github repository](https://github.com/CAMI-challenge/CAMISIM) into any directory and make sure the following [[Dependencies|Dependencies]] are fullfilled.
 The metagenome simulation pipeline can be downloaded using git:
 
-    git clone https://github.com/CAMI-challenge/MetagenomeSimulationPipeline
+    git clone https://github.com/CAMI-challenge/CAMISIM
 
 Please make sure that a software is of the specified version, as outdated (or sadly sometimes too new) software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
 
