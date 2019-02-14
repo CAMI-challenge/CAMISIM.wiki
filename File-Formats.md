@@ -2,7 +2,10 @@ The following file format definitions are used in data exchange between stages o
 
 ### Input
 
-* [[Configuration File|Configuration-File-Options]]
+* [BIOM file](http://biom-format.org)  
+For running the _from\_profile_ mode, a BIOM file is required. For details on this format, please consult the link given above. Also make sure that the id column of your OTUs do not contain special characters (for example &, | or ;) and that the taxonomy field is in the "greengenes taxonomy format", e.g. ["g__Escherichia"," s__Escherichia coli"]
+
+* [[Configuration File|Configuration-File-Options]]  
 This  contains the options and values required for the pipeline to run and a path to this file is a required program argument for the _de novo_ simulation and, if not the [default config](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/default_config.ini) is supposed to be used, also for the _from profile_ mode. 
 The following arguments from the config file expect a file path:
 
