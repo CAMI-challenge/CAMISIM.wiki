@@ -132,7 +132,7 @@ USAGE:
 ===========
 _from\_profile_:
 
-    >> python metagenome_from_profile.py -p path/to/16Sprofile
+    >> python metagenome_from_profile.py -p defaults/mini.biom
 
 or _de novo_:
 
