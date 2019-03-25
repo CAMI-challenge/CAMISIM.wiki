@@ -130,12 +130,17 @@ At minimum the following files are required: "nodes.dmp", "merged.dmp", "names.d
 
 USAGE:
 ===========
+_from\_profile_:
 
     >> python metagenome_from_profile.py -p path/to/16Sprofile
 
-    >> python metagenomesimulation.py configuration/metagenome_simulation
+or _de novo_:
 
-    >> python genomeannotation.py configuration/genome_annotation
+    >> python metagenomesimulation.py defaults/mini_config.ini
+ 
+To check CAMISIM is working properly, you can perform a test run using the second command above:
+
+It takes about one hour and creates a ~2.4GB folder "out/" in your CAMISIM directory of a small 10 samples, 24 genomes data set. The [configuration file](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/mini_config.ini) as well as the used mapping files [genome_to_id](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/genome_to_id.tsv) and [metadata](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/metadata.tsv) are available in the `defaults` directory.
  
 ### Docker
 
