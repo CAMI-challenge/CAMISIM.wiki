@@ -32,7 +32,7 @@ It maps genome ids with the file path to the gene annotation of a genome.
   - Column 2: file path
 
 * [[distributions_file_path|Configuration-File-Options#CommunityDesign]]
-Optional, tab separated data table. If this option is not blank, no distribution will be drawn, but the abundance values provided within this file are used.
+Path to optional, tab separated data tables. If this option is not blank, no distribution will be drawn, but the abundance values provided within this file are used.
 It maps genome ids to their abundance in a certain sample, one file for each sample is required. The individual files per sample should be comma-separated
   - Column 1: Genome id
   - Column 2: Abundance (float)
