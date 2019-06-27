@@ -225,7 +225,7 @@ Sequences are then broken into gold standard contig sequences at zero coverage s
 The contig sequences are then labeled with a unique dataset and sample identifying prefix and an increasing index as suffix. 
 In the last step, sequences of the simulated data sets are shuffled using the unix command 'shuf' and anonymized, thus creating the challenge data sets. 
 
-### \#Output
+### Output
 #### {out}/distributions/distribution_{i}.txt
 '{i}' is the index for each sample that is to be generated.
 * Column 1: genome_ID
@@ -235,11 +235,11 @@ In the last step, sequences of the simulated data sets are shuffled using the un
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
-#### {out}/source_genomes/*.fna
-All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed.
+#### {out}/source_genomes/*.fa
+All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed. Also index files *.fai will be present after simulation
 
 #### {out}/source_genomes/sequence_id_map.txt
-This file contains a list of replaced sequence ids.
+This file contains a list of replaced sequence ids, may be empty if none where replaced.
 
 * Column 1: genome_ID
 * Column 2: original sequence id
@@ -259,13 +259,13 @@ Unused [[meta data|User-manual#meta_datatsv]] of genomes of every community.
 #### {out}/sample_{i}/bam/{genome_id}.bam
 bam files generated based on reads generated from the read simulator
 
-#### {out}/sample_{i}/fastq/*.fq
+#### {out}/sample_{i}/reads/*.fq
 If no anonymization is not done in which case the original fastq files will be here.
 
-#### {out}/sample_{i}/fastq/anonymous_reads.fq
+#### {out}/sample_{i}/reads/anonymous_reads.fq
 If anonymization is done, this will be the only fastq file.
 
-#### {out}/sample_{i}/fastq/reads_mapping.tsv
+#### {out}/sample_{i}/reads/reads_mapping.tsv
 Mapping of reads for evaluation
 
 * Column 1: anonymous read id
@@ -273,10 +273,10 @@ Mapping of reads for evaluation
 * Column 3: taxonomic id
 * Column 4: read id
 
-#### {out}/sample_{i}/anonymous_gsa.fasta
+#### {out}/sample_{i}/contigs/anonymous_gsa.fasta
 Fasta file with perfect assembly of reads of this sample
 
-#### {out}/sample_{i}/gsa_mapping.tsv
+#### {out}/sample_{i}/contigs/gsa_mapping.tsv
 Mapping of contigs for evaluation
 
 * Column 1: anonymous contig id
@@ -303,5 +303,3 @@ Mapping of contigs from pooled reads for evaluation.
 
 #### {out}/taxonomic_profile_{i}.txt
 Taxonomic profile for each sample
-
-#### {out}/taxonomic_profile_{i}.txt
