@@ -1,11 +1,11 @@
 The distribution will reflect the relative amount genomes will have in a sample.
 A log normal distribution is always used to drawn genome abundances for the first sample.
 The [[configuration file|Configuration-File-Options]] of the pipeline has five options that influence the distribution.
-**log_mu** is the mean used for a log normal distribution.
-**log_sigma** influences the deviation to the mean of a log normal distribution.
-**gauss_mu** is the mean used for a log normal distribution.
-**gauss_sigma** influences the deviation to the mean of a log normal distribution.
-**mode** is only important if more than one sample is simulated.
+* **log_mu** is the mean used for a log normal distribution.
+* **log_sigma** influences the deviation to the mean of a log normal distribution.
+* **gauss_mu** is the mean used for a normal distribution.
+* **gauss_sigma** influences the deviation to the mean of a normal distribution.
+* **mode** is only important if more than one sample is simulated.
 
 ## Mode
 There are four possible options for **mode**:  
