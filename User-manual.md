@@ -63,7 +63,7 @@ The pipeline has only been tested on UNIX systems and might fail to run on any o
 ## Software
 The following software is required for the simulation pipeline to run:
 
-#### [python 2.7.10](https://www.python.org/)
+#### [python >=3](https://www.python.org/)
 
 Python is the programming language most scripts were written in.
 
