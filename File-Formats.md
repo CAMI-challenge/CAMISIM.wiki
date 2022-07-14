@@ -11,7 +11,7 @@ The following arguments from the config file expect a file path:
 
 * [[id_to_genome_file|Configuration-File-Options#community0]]  
 Tab separated data table.
-It maps genome ids with the file path to genomes. If strain simulation is used, the paths gave to be _absolute_
+It maps genome ids with the file path to genomes. If strain simulation is used, the paths have to be _absolute_
   - Column 1: Genome id
   - Column 2: file path
 
