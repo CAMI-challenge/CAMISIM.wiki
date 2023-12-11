@@ -1,149 +1,200 @@
-These is a list of all configuration options that are required for `CAMISIM` to run. Optional arguments are written in _italic_. The sections, denoted by the words in [brackets] are also required.
+CAMISIM is configured via various configuration files. Initially, these are filled with default data. The individual configuration files and their parameters are documented below. Optional arguments are written in _italic_. 
 
-[Main]  
-_seed_= 
-- An optional seed to get consistent results, if None is used, random seed is chosen  
+To facilitate the switch from CAMISIM version 1.3 to CAMISIM 2.0, it is possible to convert outdated configuration files. To do this, use the script convert_config.py like this: 
 
-phase=  
-- Starting point of the simulation  
-  0: Full run  
-  1: Only community design  
-  2: Start with read simulation
-
-max_processors=  
-- Maximum number of processors used  
-
-dataset_id=  
-- Name of the created sample
+    >> python convert_config.py ./defaults/mini_config.ini
 
 
-output_directory=
-- Output directory
-- Will be created if it does not exist.
-- Make sure directory is empty before running `CAMISIM`
+The configuration file must be structured like the defaults/mini_config.ini. You can then use the converted configuration file like this:
 
-temp_directory=
-- Path for storing temporary files of `CAMISIM`
-- Make sure enough space is available
+    >> nextflow run workflow.nf -c converted_nextflow.config
 
-gsa=
-- Whether a gold standard assembly should be created
-- May be True/False or Yes/No
+### nextflow.config:
 
-pooled_gsa=
-- Whether a pooled gold standard over all samples is created
-- True/False/Yes/No
+This configuration file allows you to make some general settings.
 
-anonymous=
-- Whether the output is anonymized
-- Also True/False/Yes/No
-- Can be computationally expensive
+-  outdir  
+   The directory to save all output files to.   
+   If the directory does not exist, it will be created.
 
-compress=
-- Whether the data should be compressed or not
-- 0 is for no comrepssion, 9 is maximum comporession
-- recommended is using compression level 1 at least
+-  size   
+   Size of a single sample in Gigabasepairs (Gbp).  
+   The actual size, including mapping files, might be larger.
 
-[ReadSimulator]  
-readsim=tools/art_illumina-2.3.6/art_illumina
-- path to the executable of the chosen read simulator
-- ART is shipped within `CAMISIM` at the above relative path
+-  type   
+   Type of the used read simulator. Choose from "art"/"nanosim3"/"wgsim".
 
-error_profiles=tools/art_illumina-2.3.6/profiles
-- Folder containing error profiles for the read simulators
-- Might be emoty for some simulators (e.g. NanoSim)
+-  number_of_samples   
+   The number of samples to simualate reads for.
 
-samtools=tools/samtools-1.3/samtools
-- Path to samtools executable
-- Version 1.3 (recommended) is shipped within `CAMISIM`
+-  gsa   
+   This boolean parameter specifies whether to do the gold standard assembly per sample. 
 
-profile=mbarc
-- used read simulator error profile
-- mbarc is recommended for bacterial communities
-- choose for ART: mi/hi/hi150/mbarc
-- ignored by other read simulators
+-  pooled_gsa   
+   The samples to do the gold standard assembly for ("[0,1]").  
+   If the list is empty ("[]") the pooled gsa will be skipped.   
+   If the parameter is set to true, all samples will be considered.
 
-size=
-- size of a single sample in Gigabasepairs (Gbp)
-- actual size, including mapping files, might be larger
+-  anonymization    
+   This boolean parameter specifies whether the data should be anonymized.
 
-type=
-- type of the used read simulator
-- choose from art/wgsim/nanosim/pbsim
+-  _seed_   
+   An optional seed to get consistent results.   
+   If None is used, a random seed is chosen.
 
-fragments_size_mean=
-- mean size of the fragments to be created
-- will be ignored by NanoSim
+-  _biom_profile_    
+   If a [BIOM file](http://biom-format.org) is given, the metagenome simulation will be exectuted from profile (biom_profile="${projectDir}/defaults/mini.biom"). For details on this format, please consult the link given above. Also make sure that the id column of your OTUs do not contain special characters (for example &, | or ;) and that the taxonomy field is in the "greengenes taxonomy format", e.g. ["g__Escherichia"," s__Escherichia coli"]
 
-fragment_size_standard_deviation=
-- standard deviation of fragments to be created
-- will be ignored by NanoSim
+-  genome_locations_file    
+   A tab-sperated file mapping genome ids with the file path to genomes.    
+   - Column 1: Genome id
+   - Column 2: file path
+   Use either an absolute path to reference fasta file or a relative one.   
+   Note, that if a relative path is used, CAMISIM will expect the reference fasta file(s) to be in the project directory.    
+
+-  _ncbi_taxdump_file  
+   Taxonomy dump from the NCBI.
+   If no Taxonomy dump is set, CAMISIM will download a new one.
+
+-  metadata_file  
+    Path to the tab separated input metadata tsv file.    
+    It maps genome ids with additional information of their classification:
+    - Row 1 (header): genome_ID\tOTU\tNCBI_ID\tnovelty_category   
+    - Column 1: Genome id
+    - Column 2: Operational taxonomic unit (OTU) - membership in some taxonomic unit
+    - Column 3: NCBI taxonomy identifier
+    - Column 4: novelty category - if a genome is not in the database, how "new" is it in comparison to genomes in the NCBI (new_strain, new_species, new_genus, ...)  
+   Also see more information on this file here: [[Genome selection|Genome-Selection]]
 
 
-[CommunityDesign]  
-_distribution_file_paths_=  
-- optional path to input [abundance files|https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats]
-- files are tsv files of the format _genome_`Tab`_abundance_
-- One per sample to be created
+### art.config:
 
-ncbi_taxdump=tools/ncbi-taxonomy_20170222.tar.gz  
-- Taxonomy dump form the NCBI
-- Working version can be found at the relative path above
+This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "art", this file is used.
 
-strain_simulation_template=scripts/StrainSimulationWrapper/sgEvolver/simulation_dir
-- Path to a template.tree for the sgEvolver from the mauve suite
-- Example tree is shipped along the sgEvolver itself within `CAMISIM`
+-  profile_read_length   
+   The length of reads to be simulated.
 
-number_of_samples=
-- Number of samples to be created
+-  fragment_size_mean   
+   The mean size of the fragments to be created.
 
-[community0]  
-metadata=  
-- Path of the input [metadata](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) tsv file
-- file has to be in the format: genome_ID`Tab`OTU`Tab`NCBI_ID`Tab`novelty_category
-- And this line as a header
+-  fragment_size_sd   
+   The standard deviation of fragments to be created.
+ 
+-  base_profile_name   
+   Folder containing error profiles for the read simulators.
+   
 
-id_to_genome_file=  
-- Path to the input [genome_to_id](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) tsv file
-- format is: genome_ID`Tab`genome path
-- No header
+### nanosim.config:
 
-_id_to_gff_file_=  
-- Optional file used by the sgEvolver, mapping to [gene annotations](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) of the input genomes
+This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "nanosim3", this file is used.
 
-genomes_total=  
-- Total number of simulated genomes
-- Difference between `genomes_total` and `genomes_real` are simulated by sgEvolver
+-  base_profile_name
+   Folder containing error profiles for the read simulators.
 
-genomes_real=  
-- Number of genomes used from the input genomes
+-  _read_length_   
+   This parameter is optional
+   The default value is: 4508
+   Is the parameter is not set, CAMISIM will calculate the read length
+ 
+-  simulate_fastq_directly   
+   This parameter indicates, whether nanosim simulates reads in fastq format directly with "real" quality score.
+    If false, nanosim will simulate reads in fasta format and CAMISIM will convert it to fastq.
+    If true, there needs to be selected a basecaller.
+    Note, that directly simulating fastq may take longer.
 
-max_strains_per_otu=  
-- Maximum number of strains drawn from genomes belonging to a single OTU
-- OTU is taken from the [metadata](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) file
+-  basecaller   
+   The basecaller to use for the read simulation in fastq format.
+    It has to be one of these: {albacore,guppy,guppy-flipflop}  
 
-ratio=  
-- ratio between different communities
-- default: 1, i.e. if only one community is present
 
-mode=
-- mode for changing the abundances in different samples
-- one of replicates/timeseries_lognormal/timeseries_normal/differential
+### wgsim.config:
 
-log_mu=
-- Mean of the used log-normal distribution
-- 1 is an empirically good mean
+This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "wgsim", this file is used.
 
-log_sigma=  
-- standard deviation of the used log-normal distribution
-- 2 is an empirically good sd
+-  profile_read_length   
+   The length of reads to be simulated.
 
-gauss_mu=  
-- mean of the used normal distribution
+-  fragment_size_mean    
+   The mean size of the fragments to be created.
 
-gauss_sigma=
-- standard deviation of the used normal distribution
+-  fragment_size_sd     
+   The standard deviation of fragments to be created.
 
-view=
-- Show the used distribution of genomes before simulating
-- default: False
+-  base_error_rate    
+   The base error rate.
+
+-  create_cigar          
+   This flag indicates, whether to create a "real" CIGAR string in the sam file. Note that this may take a while.
+   If this is set to false, the CIGAR will be a default one: "<Length of read>M"
+
+
+### profile.config:
+
+This configuration file configures the metagenome simulation from profile. This file is used, when a biom_profile in the nextflow.config is set.
+
+-  max_strains_per_otu    
+   Maximum number of strains drawn from genomes belonging to a single OTU.
+   OTU is taken from the [metadata](https://github.com/CAMI-challenge/CAMISIM/wiki/File-Formats) file.
+   Max strains need to be greater or equal to 2.
+
+-  reference_genomes    
+   File pointing to reference genomes of the format: NCBI id\tScientific name\tNCBI ftp address of full genome.
+
+-  no_replace    
+   Use sampling without replacing, so genomes are used for exactly one OTU only (decreases accuracy).
+
+-  fill_up    
+   If no genomes are found for certain OTUs, fill up with previously unused genomes
+
+-  _additional_references_  
+   This parameter is optional.        
+   File containing additional reference genomes, mapped to OTUs from the input profile. 
+
+-  verbose     
+   Show the used distribution of genomes before simulating.
+
+
+### distribution.config:
+
+This configuration file configures the creation of the abundance distribution.
+
+-  _distribution_files_    
+   The paths to the distribution files to use for the read simulation.
+   Use wildcard or a list of paths to the distribution files ([path1, path2])
+   If this parameter is empty, CAMISIM will calculate new distributions.
+   The file has to map genome ids to their abundance in a certain sample, one file for each sample is required. The individual files per sample should be comma-separated
+   - Column 1: Genome id
+   - Column 2: Abundance (float)
+
+-  mode     
+   Mode for changing the abundances in different samples.
+   Has to be one of "replicates"/"timeseries_lognormal"/"timeseries_normal"/"differential".
+
+-  log_mu      
+   Mean of the used log-normal distribution  
+   1 is an empirically good mean
+
+-  log_sigma     
+   Standard deviation of the used log-normal distribution.  
+   2 is an empirically good sd.
+
+-  gauss_mu     
+   Mean of the used normal distribution.
+
+-  gauss_sigma     
+   Standard deviation of the used normal distribution.
+
+
+### conda.config:
+
+-  conda.enabled     
+   This is parameter enables conda to install and configure all needed software packages.  
+
+-  conda.useMamba    
+   This is parameter lets CAMISIM use mamba instead of conda to install and configure all needed software packages.
+   This is recommended for performance reasons.
+
+-  _conda.cacheDir_   
+   This parameter can be used to define a custom conda cache.
+   If none is defined, nextflow will create it in the work directory.
+   Note, that the directory has to exist before running the pipeline.
