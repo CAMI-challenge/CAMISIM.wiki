@@ -8,7 +8,7 @@ Contents
 * [[Installation|CAMISIM-1.3#installation]]  
 	* [[Dependencies|CAMISIM-1.3#dependencies]]
 * [[Usage|CAMISIM-1.3#usage]]    
-* [[File Formats || CAMISIM-1.3#file-formats]]
+* [[File Formats|CAMISIM-1.3#file-formats]]   
 * [[Output|CAMISIM-1.3#output]]
 * [[Metagenome simulation|CAMISIM-1.3#metagenome-simulation]]  
   1. [[Data preprocessing and validation|CAMISIM-1.3#step-1-data-preprocessing-and-validation]]  
@@ -41,7 +41,7 @@ All files are described [[here|CAMISIM-1.3#File-Formats]].
 Installation:
 ===========
 ### From Source
-Download CAMISIM from the [github repository](https://github.com/CAMI-challenge/CAMISIM) into any directory and make sure the following [[Dependencies|Dependencies]] are fullfilled.
+Download CAMISIM from the [github repository](https://github.com/CAMI-challenge/CAMISIM) into any directory and make sure the following [[Dependencies|CAMISIM-1.3#Dependencies]] are fullfilled.
 The metagenome simulation pipeline can be downloaded using git:
 
     git clone https://github.com/CAMI-challenge/CAMISIM
