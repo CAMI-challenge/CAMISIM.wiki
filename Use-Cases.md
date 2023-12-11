@@ -46,6 +46,16 @@ To calculate distributions with CAMISIM specify this in thedistribution.config f
 
     >> distribution_files=""
 
+### NCBI taxonomy dump:
+To use a custom NCBI taxonomy dump, specify the path in the nextflow.config file like this:    
+
+    >> ncbi_taxdump_file = "${projectDir}/tools/ncbi-taxonomy_20170222.tar.gz"
+
+To download and use a new NCBI taxonomy dump:
+
+    >> ncbi_taxdump_file = "" 
+
+
 ### NanoSim read length calculation:
 If simulating with the NanoSim, it is possible to set a custom read length in the nanosim.config like this (4508 is the calculated default value):
 
