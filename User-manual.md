@@ -5,7 +5,6 @@ Contents
 * [[Installation|User-manual#installation]]  
 	* [[Dependencies|User-manual#dependencies]]
 * [[Usage|User-manual#usage]]    
-* [[File Formats|User-manual#file-formats]]  
 * [[Output|User-manual#output]]
 * [[Metagenome simulation|User-manual#metagenome-simulation]]  
   1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]  
@@ -32,7 +31,7 @@ CAMISIM can generate four types of simulated metagenome samples *de novo*:
 
 ### Output:
 
-The output of CAMISIM is the read files in fastq format, a mapping of these reads to the used genomes in BAM format, "gold standards" for assembly (fasta), binning (CAMI format) and profiling (CAMI format).
+The output of CAMISIM is the read files in fastq format, a mapping of these reads to the used genomes in BAM format, "gold standards" for assembly (fasta), binning and profiling.
 All files are described [[here|User-manual#File-Formats]].
 
 Installation:
@@ -45,16 +44,6 @@ The metagenome simulation pipeline can be downloaded using git:
 
 Please make sure that a software is of the specified version, as outdated (or sadly sometimes too new) software can cause errors. The path to the binaries of those tools can be set in the [[configuration file|Configuration-File-Options]].
 
-### Docker
-
-You can also use Docker image with necessary tools installed:
-
-~~~BASH
-docker pull cami/camisim:latest
-~~~
-
-Please see [[usage section|User-manual#usage]] for usage instructions.
-
 # Dependencies
 ## Operation system
 
@@ -63,51 +52,24 @@ The pipeline has only been tested on UNIX systems and might fail to run on any o
 ## Software
 The following software is required for the simulation pipeline to run:
 
-#### [python >=3](https://www.python.org/)
+#### [nextflow](https://github.com/nextflow-io/nextflow/releases)
 
-Python is the programming language most scripts were written in.
+Nextflow is the workflow framework used for this software. Nextflow can also be installed via conda (https://anaconda.org/bioconda/nextflow).
 
-##### [Biopython](http://biopython.org/wiki/Main_Page)
+#### [mamba](https://github.com/mamba-org/mamba)
 
-Python package used in the Pipeline for reading/writing sequence files.
+CAMISIM uses mamba to install and configure all needed software packages. Mamba can also be installed via conda (https://anaconda.org/conda-forge/mamba).
 
-##### [BIOM](https://pypi.python.org/pypi/biom-format)
 
-Python package for the handling of BIOM files
+#### [conda](https://docs.conda.io/en/latest/) optional
 
-##### [NumPy](http://www.numpy.org/)
+CAMISIM can also use conda instead of mamba to install and configure all needed software packages. This is not recommended for performance reasons. If it is still needed to use conda, adjust it in the config files ([[configuration file|Configuration-File-Options]]).
 
-Python package offering methods for scientific computing.
-
-##### [Matplotlib](http://matplotlib.org/)
-  
-Python package offering methods for plotting graphs.
-  
-#### [Perl 5](https://www.perl.org/) and the library XML::Simple
-
-Perl 5 is a programming language, used in the script that generates a perfect assembly from bam files.
-The perl library XML::Simple can be installed from the unix package 'libxml-simple-perl'
-
-#### [wgsim](https://github.com/lh3/wgsim)
-
-Read simulator which offers error-free and uniform error rates. wgsim is also shipped within CAMISIM and does not have to be installed manually.
-
-#### [NanoSim](https://github.com/abremges/NanoSim)
-
-Read simulator for the generation of Oxford Nanopore Technologies (ONT) reads. Does not have a random seed in the original version, so cloning and installing the fork by [abremges](https://github.com/abremges) is advised if NanoPore reads should be simulated.
-
-#### [PBsim](https://github.com/pfaucon/PBSIM-PacBio-Simulator)
-
-Read simulator for generating Pacific Biosciences (PacBio) reads. Has to be cloned/installed manually if PacBio reads should be simulated.
-
-#### [SAMtools 1.0](http://www.htslib.org/)
-
-Microbial ecology software.
 
 ## Hardware
 
-The simulation will be conducted primarily in the temporary folder declared in the [[configuration file|Configuration-File-Options]] or system tmp location by default.
-The results will then be moved to the output directory. Be sure to have enough space at both locations.
+The simulation will be conducted primarily in the work directory created by the pipeline.
+The results will then be copied to the specified output directory. Be sure to have enough space at both locations.
 Required hard drive space and RAM can vary a lot. Very small simulations can be run on a laptop with 4GB RAM, while realistic simulations of several hundred genomes, given a realistic metagenome size, can easily require several hundreds of gigabyte of both RAM and HD space, the chosen metagenome size being the relevant factor.
 
 ## Resources
@@ -117,11 +79,9 @@ A database dump of the [NCBI](http://www.ncbi.nlm.nih.gov/guide/taxonomy/) taxon
 ### Genomes
 If the community design should be performed *de novo*, genomes in [fasta](https://en.wikipedia.org/wiki/FASTA) format to be sampled from are needed. Otherwise they will be downloaded from the NCBI complete genomes.
 
-The *de novo* community design needs three files to run: 
+The *de novo* community design needs two files to run: 
 
 - A file containing, tab separated, a genome identifier and that path to the file of the genome.
-- A file containing, tab separated, a genome identifier and that path to the gen annotation of genome.
-  This one is uses in case strains are simulated based on a genome
 
 - A [[meta data file|meta-data-file-format] that contains, tab separated and with header, genome identifier, novelty categorization, otu assignment and a taxonomic classification.
 
@@ -130,45 +90,17 @@ At minimum the following files are required: "nodes.dmp", "merged.dmp", "names.d
 
 USAGE:
 ===========
-_from\_profile_:
 
-    >> python metagenome_from_profile.py -p defaults/mini.biom
+_de novo_:
 
-or _de novo_:
+    >> nextflow run workflow.nf
 
-    >> python metagenomesimulation.py defaults/mini_config.ini
+or _from\_profile_:
+
+    >> nextflow run workflow.nf --params.biom_profile "${projectDir}/defaults/mini.biom"
+   
+Further use cases can be found [[here|Use-Cases]].
  
-To check CAMISIM is working properly, you can perform a test run using the second command above:
-
-It takes about one hour and creates a ~2.4GB folder "out/" in your CAMISIM directory of a small 10 samples, 24 genomes data set. The [configuration file](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/mini_config.ini) as well as the used mapping files [genome_to_id](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/genome_to_id.tsv) and [metadata](https://github.com/CAMI-challenge/CAMISIM/blob/master/defaults/metadata.tsv) are available in the `defaults` directory.
- 
-### Docker
-
-You can also use the camisim docker image
-
-Example call:
-
-~~~BASH
-docker run -it -v "/path/to/input/directory:/input:rw" -v "/path/to/output/directory:/output:rw"  cami/camisim:latest  metagenome_from_profile.py -p /input/mini.biom -o /output
-~~~
-
-where
-
- * /path/to/input/directory contains a biom file.
-
- * /path/to/output/directory is the output directory.
-
-**Note!** You can replace the latest tag with any release number listed on the releases [page](https://github.com/CAMI-challenge/CAMISIM/releases).
-
-CAMISIM proceeds in the following four steps:
-
-* [[Metagenome simulation|User-manual#metagenome-simulation]]
-	1. [[Data preprocessing and validation|User-manual#step-1-data-preprocessing-and-validation]]
-	2. [[Community Design|User-manual#step-2-community-design]]
-		- [[Genome selection|User-manual#genome-selection]]
-		- [[Creating the community abundances|User-manual#creating-the-community-abundances]]
-	3. [[Metagenome sample simulation|User-manual#step-3-metagenome-sample-simulation]]
-	4. [[Creation of the gold standards and anonymization|User-manual#step-4-creation-of-the-gold-standards-and-anonymization]] 
 
 # Metagenome simulation 
 Multiple kinds of simulated metagenome data sets can be created, either using an existing 16S rRNA profile or _de novo_: Single sample, differential abundance or time series data sets with 
@@ -186,7 +118,7 @@ The input genomes can be draft genomes in fasta format and as such contain besid
 
 ### Genome selection
 
-If the input is a taxonomic profile in [CAMI](https://github.com/CAMI-challenge/contest_information/blob/master/file_formats/CAMI_TP_specification.mkd) or [BIOM](http://biom-format.org/) format, the taxa appearing in it, are matched to closely related, complete genomes from the NCBI RefSeq or additional reference files with e.g. new genoems, such that the simulated metagenome (genomes and their abundances) reflects the input profile as closely as possible. This is done via the matching of scientific names in the input profile. Given the taxonomic names of the OTUs in the BIOM profile (this is required), a NCBI taxonomy ID is inferred. For all reference genomes, a taxonomy ID is also required. In the next step, the lineages between the OTUs and the genomes are compared and an OTU is mapped to a genome which has the smallest path between OTU taxonomy ID and genome taxonomy ID. Since the shortest path might be really long, a threshold is set to family level: An OTU will not get mapped to a genome, which is not in the same family, i.e. for every mapped genome it is guaranteed that they are at least of the same family.
+If the input is a taxonomic profile in [BIOM](http://biom-format.org/) format, the taxa appearing in it, are matched to closely related, complete genomes from the NCBI RefSeq or additional reference files with e.g. new genomes, such that the simulated metagenome (genomes and their abundances) reflects the input profile as closely as possible. This is done via the matching of scientific names in the input profile. Given the taxonomic names of the OTUs in the BIOM profile (this is required), a NCBI taxonomy ID is inferred. For all reference genomes, a taxonomy ID is also required. In the next step, the lineages between the OTUs and the genomes are compared and an OTU is mapped to a genome which has the smallest path between OTU taxonomy ID and genome taxonomy ID. Since the shortest path might be really long, a threshold is set to family level: An OTU will not get mapped to a genome, which is not in the same family, i.e. for every mapped genome it is guaranteed that they are at least of the same family.
 Usually this leaves some OTUs unassigned, either because their scientific name did not yield a NCBI taxonomy ID or because for the taxonomy ID no complete genomes are available. It is possible to assign "random" genomes from the reference collection(s) to the unmapped OTUs to increase complexity via an extra option.
  
 For the _de novo_ community design, a specified number of sequences (either circular elements or genomes) is selected according to certain criteria, see below, from all input sequences (e.g. circular elements or genomes) to generate a specific data set. 
@@ -195,12 +127,7 @@ To increase taxonomic spread, for a specified overall number of genomes to be in
 If a category does not have enough genomes to thus enable coming up with the specified genome number, more genomes are drawn from the other categories, in equal amounts, if possible. 
 This is repeated until the specified number of genomes has been sampled. 
 To model strain level diversity within a species, for every OTU, all available genomes are included in one particular data set up to five genomes at most. 
-More than five genomes per OTU are only included, if the specified data set size requires more genomes to be added, that are not available otherwise. 
-
-To increase strain level diversity in the data sets, a number of additional genomes can be simulated with sgEvolver12, representing related strains to the genomes selected above (see below). 
-To this end, a genome is randomly chosen, and a strain number is drawn from a geometric distribution (p=0.3), which represented the number of related strains to be created for that particular genome.
-This is repeated, until the specified overall number strains to be generated is reached. 
-For each of these genomes, sgEvolver simulates 40 strains, with an increasing genetic distance (in steps of 0.1%) to the preceding ones, up to a total distance of 4%. From the 40 strains, the specified strain number is randomly selected and added to the genome set.
+More than five genomes per OTU are only included, if the specified data set size requires more genomes to be added, that are not available otherwise.
 
 ### Creating the community abundances  
 For data set simulation, genome and circular element abundance distributions are required for every data set. 
@@ -235,32 +162,31 @@ In the last step, sequences of the simulated data sets are shuffled using the un
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
-#### {out}/source_genomes/*.fa
-All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed. Also index files *.fai will be present after simulation
-
-#### {out}/source_genomes/sequence_id_map.txt
-This file contains a list of replaced sequence ids, may be empty if none where replaced.
-
-* Column 1: genome_ID
-* Column 2: original sequence id
-* Column 3: new sequence id
-
-#### {out}/internal/genome_locations.tsv
-List of genomes paths to the copies in the output directory in the 'source_genomes' folder.
+#### {out}/internal/genome_to_id.tsv
+If the metagenome is simulated from profile this file is present.
+It contains a list of genomes paths to the copies in the output directory in the 'genomes' folder.
 * Column 1: genome_ID
 * Column 2: file path
 
 #### {out}/internal/meta_data.tsv
+If the metagenome is simulated from profile this file is present.
 Merged [[meta data|User-manual#meta_datatsv]] of genomes of each community that are actually used for the simulation.
 
-#### {out}/internal/unused_c{i}_{original_name}.tsv
-Unused [[meta data|User-manual#meta_datatsv]] of genomes of every community.
+#### {out}/internal/genomes/*.fa
+If the metagenome is simulated from profile this files are present.
+The used genomes are stored here.
 
-#### {out}/sample_{i}/bam/{genome_id}.bam
-bam files generated based on reads generated from the read simulator
+#### {out}/internal/genomes/taxdump.tar.gz
+If no Taxonomy dump from the NCBI was specified in the nextflow.config, the downloaded and used one by CAMISIM will be stored here.
 
-#### {out}/sample_{i}/reads/*.fq
-If no anonymization is not done in which case the original fastq files will be here.
+#### {out}/sample_{i}/bam/sample{i}_{genome_id}.bam
+The bam files generated based on reads generated from the read simulator.
+
+#### {out}/sample_{i}/reads/sample{i}_{genome_id}_*.fq
+The simulated reads.
+
+#### {out}/sample_{i}/reads/sample{i}_*.fq
+A file containing all reads of this sample.
 
 #### {out}/sample_{i}/reads/anonymous_reads.fq
 If anonymization is done, this will be the only fastq file.
@@ -291,7 +217,7 @@ Mapping of contigs for evaluation
 Fasta file with perfect assembly of reads from all samples
 
 #### {out}/gsa_pooled_mapping.tsv
-Mapping of contigs from pooled reads for evaluation.
+Mapping of contigs from pooled reads fo_validate_raw_genomesr evaluation.
 
 * Column 1: anonymous_contig_id
 * Column 2: genome id
@@ -303,3 +229,8 @@ Mapping of contigs from pooled reads for evaluation.
 
 #### {out}/taxonomic_profile_{i}.txt
 Taxonomic profile for each sample
+
+#### {out}/seed/seed*.txt
+The seeds used for the metagenomesimulation.
+If the results of the simulation need to be reproduced, use the used_initial_seed from the {out}/seed/seed.txt in the next run.
+The seed can be [[configured|Configuration-File-Options]] in the nextflow.config file.
