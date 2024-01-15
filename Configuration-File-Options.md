@@ -161,7 +161,9 @@ This configuration file configures the creation of the abundance distribution.
 -  _distribution_files_    
    The paths to the distribution files to use for the read simulation.
    Use wildcard or a list of paths to the distribution files ([path1, path2])
-   If this parameter is empty, CAMISIM will calculate new distributions.
+   If this parameter is empty, CAMISIM will calculate new distributions.       
+   The file names must look like this: `"<name>_<sample_id>"`.
+   The sample ID must be numerical, starting at 0 in ascending order (example: "distribution_0", "distribution_1", "distribution_2", ...).     
    The file has to map genome ids to their abundance in a certain sample, one file for each sample is required. The individual files per sample should be comma-separated
    - Column 1: Genome id
    - Column 2: Abundance (float)
