@@ -47,7 +47,7 @@ Please make sure that a software is of the specified version, as outdated (or sa
 # Dependencies
 ## Operation system
 
-The pipeline has only been tested on UNIX systems and might fail to run on any other systems (and no support for these will be provided).
+The pipeline has only been tested on LINUX systems and might fail to run on any other systems (and no support for these will be provided).
 
 ## Software
 The following software is required for the simulation pipeline to run:
