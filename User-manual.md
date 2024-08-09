@@ -128,6 +128,10 @@ If a category does not have enough genomes to thus enable coming up with the spe
 This is repeated until the specified number of genomes has been sampled. 
 To model strain level diversity within a species, for every OTU, all available genomes are included in one particular data set up to five genomes at most. 
 More than five genomes per OTU are only included, if the specified data set size requires more genomes to be added, that are not available otherwise.
+To increase strain level diversity in the data sets, a number of additional genomes can be simulated with sgEvolver12, representing related strains to the genomes selected above (see below). 
+To this end, a genome is randomly chosen, and a strain number is drawn from a geometric distribution (p=0.3), which represented the number of related strains to be created for that particular genome.
+This is repeated, until the specified overall number strains to be generated is reached. 
+For each of these genomes, sgEvolver simulates 40 strains, with an increasing genetic distance (in steps of 0.1%) to the preceding ones, up to a total distance of 4%. From the 40 strains, the specified strain number is randomly selected and added to the genome set.
 
 ### Creating the community abundances  
 For data set simulation, genome and circular element abundance distributions are required for every data set. 
