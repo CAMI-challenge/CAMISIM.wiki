@@ -93,11 +93,11 @@ USAGE:
 
 _de novo_:
 
-    >> nextflow run workflow.nf
+    >> nextflow run main.nf
 
 or _from\_profile_:
 
-    >> nextflow run workflow.nf --params.biom_profile "${projectDir}/defaults/mini.biom"
+    >> nextflow run main.nf --params.biom_profile "${projectDir}/defaults/mini.biom"
    
 Further use cases can be found [[here|Use-Cases]].
  
