@@ -168,6 +168,14 @@ This configuration file configures the creation of the abundance distribution.
    - Column 1: Genome id
    - Column 2: Abundance (float)
 
+-  just_community_design
+
+   In case a community design is performed (see parameter distribution_files), it is possible to stop the pipeline after the community design.
+
+   Is this parameter set to true, the simulation will stop after the community design and output the distribution files. The user can inspect and modify those and input them again.
+
+   Is this parameter set to false, the pipeline will execute all steps.
+
 -  mode     
    Mode for changing the abundances in different samples.
    Has to be one of "replicates"/"timeseries_lognormal"/"timeseries_normal"/"differential".
