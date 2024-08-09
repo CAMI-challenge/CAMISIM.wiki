@@ -9,7 +9,7 @@ The configuration file must be structured like the defaults/mini_config.ini. You
 
     >> nextflow run workflow.nf -c converted_nextflow.config
 
-### nextflow.config:
+### pipelines/metagenomic/config/metagenomic.config:
 
 This configuration file allows you to make some general settings.
 
@@ -67,7 +67,7 @@ This configuration file allows you to make some general settings.
    Also see more information on this file here: [[Genome selection|Genome-Selection]]
 
 
-### art.config:
+### pipelines/metagenomic/config/art.config:
 
 This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "art", this file is used.
 
@@ -84,7 +84,7 @@ This configuration file configures one of the three readsimulators. If the param
    Folder containing error profiles for the read simulators.
    
 
-### nanosim.config:
+### pipelines/metagenomic/config/nanosim.config:
 
 This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "nanosim3", this file is used.
 
@@ -107,7 +107,7 @@ This configuration file configures one of the three readsimulators. If the param
     It has to be one of these: {albacore,guppy,guppy-flipflop}  
 
 
-### wgsim.config:
+### pipelines/metagenomic/config/wgsim.config:
 
 This configuration file configures one of the three readsimulators. If the parameter "type" in the nextflow.config file is set to "wgsim", this file is used.
 
@@ -128,7 +128,7 @@ This configuration file configures one of the three readsimulators. If the param
    If this is set to false, the CIGAR will be a default one: "<Length of read>M"
 
 
-### profile.config:
+### pipelines/metagenomic/config/profile.config:
 
 This configuration file configures the metagenome simulation from profile. This file is used, when a biom_profile in the nextflow.config is set.
 
@@ -154,7 +154,7 @@ This configuration file configures the metagenome simulation from profile. This 
    Show the used distribution of genomes before simulating.
 
 
-### distribution.config:
+### pipelines/metagenomic/config/distribution.config:
 
 This configuration file configures the creation of the abundance distribution.
 
@@ -186,8 +186,23 @@ This configuration file configures the creation of the abundance distribution.
 -  gauss_sigma     
    Standard deviation of the used normal distribution.
 
+-  genomes_total
+   Total number of simulated genomes
+   Difference between genomes_total and genomes_real are simulated by sgEvolver
+   Needs to be bigger or equal to genomes_real. If it is equal to genomes_total there will be no strain simulation.
 
-### conda.config:
+-  genomes_real
+   Number of genomes used from the input genomes
+
+-  id_to_gff_file
+   Optional file used by the sgEvolver, mapping togene annotations of the input genomes
+
+-  strain_simulation_template
+   Path to a template.tree for the sgEvolver from the mauve suite
+   Example tree is shipped along the sgEvolver itself within CAMISIM
+
+
+### pipelines/shared/config/conda.config:
 
 -  conda.enabled     
    This is parameter enables conda to install and configure all needed software packages.  
