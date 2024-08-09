@@ -167,6 +167,16 @@ In the last step, sequences of the simulated data sets are shuffled using the un
 'abundance' is the relative abundance of a genome to be simulated. 'abundance' does not reflect the amount of genetic data of a genome, but the amount of genomes.  
 In a set of two genomes, with both having a abundance of 0.5 but one genome is double the size of the other, the bigger genome will be 66% of the genetic data in the simulated metagenome.
 
+#### {out}/source_genomes/*.fa
+All given genomes will be copied and placed in this folder. Doing this, sequence names are made sure to be unique and renamed if required. Comments and descriptions of sequences are removed. Also index files *.fai will be present after simulation
+
+#### {out}/source_genomes/sequence_id_map.txt
+This file contains a list of replaced sequence ids, may be empty if none where replaced.
+
+* Column 1: genome_ID
+* Column 2: original sequence id
+* Column 3: new sequence id
+
 #### {out}/internal/genome_to_id.tsv
 If the metagenome is simulated from profile this file is present.
 It contains a list of genomes paths to the copies in the output directory in the 'genomes' folder.
@@ -176,10 +186,6 @@ It contains a list of genomes paths to the copies in the output directory in the
 #### {out}/internal/meta_data.tsv
 If the metagenome is simulated from profile this file is present.
 Merged [[meta data|User-manual#meta_datatsv]] of genomes of each community that are actually used for the simulation.
-
-#### {out}/internal/genomes/*.fa
-If the metagenome is simulated from profile this files are present.
-The used genomes are stored here.
 
 #### {out}/internal/genomes/taxdump.tar.gz
 If no Taxonomy dump from the NCBI was specified in the nextflow.config, the downloaded and used one by CAMISIM will be stored here.
