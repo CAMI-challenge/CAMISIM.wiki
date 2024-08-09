@@ -3,17 +3,17 @@ The following page contains a list of different use cases for CAMISIM. All param
 ### de novo:    
  If the community is designed de novo, a user-defined number of the complete genomes is used for creating a community which maximizes genome novelty as well as phylogenetic spread.
 
-    >> nextflow run workflow.nf
+    >> nextflow run main.nf
 
 ### from profile:
 If a taxonomic profile is used as input, the output data set is created from the NCBI complete genomes, reflecting the input profile as closely as possible and will contain the same number of samples as the input profile, if not specified otherwise.
 
-    >> nextflow run workflow.nf --params.biom_profile "${projectDir}/defaults/mini.biom" 
+    >> nextflow run main.nf --params.biom_profile "${projectDir}/defaults/mini.biom" 
 
 ### read simulator:
 It is also possible to define the read simulator in the command. Choose from "art"/"nanosim3"/"wgsim".
 
-    >> nextflow run workflow.nf --type "nanosim3"
+    >> nextflow run main.nf --type "nanosim3"
 
 ### pooled gold standard assembly:
 To do a pooled gold standard assembly for specific samples, set them in the nextflow.config file:
